@@ -1,0 +1,129 @@
+# 1. Truoc khi khoa: t_xmax = 0
+[A] SELECT lp, t_ctid, t_xmin, t_xmax, (heap_tuple_infomask_flags(t_infomask, t_infomask2)).raw_flags FROM heap_page_items(get_raw_page('invoices', 0));
+[A]  lp | t_ctid | t_xmin | t_xmax |              raw_flags
+[A] ----+--------+--------+--------+--------------------------------------
+[A]   1 | (0,1)  |  36696 |      0 | {HEAP_HASVARWIDTH,HEAP_XMAX_INVALID}
+[A]   2 | (0,2)  |  36696 |      0 | {HEAP_HASVARWIDTH,HEAP_XMAX_INVALID}
+[A]   3 | (0,3)  |  36696 |      0 | {HEAP_HASVARWIDTH,HEAP_XMAX_INVALID}
+[A] (3 rows)
+[A] Time: 1.267 ms
+# 2. Session A khoa id = 2 bang FOR UPDATE, khong sua gi, chua commit
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.185 ms
+[A] SELECT id FROM invoices WHERE id = 2 FOR UPDATE;
+[A]  id
+[A] ----
+[A]   2
+[A] (1 row)
+[A] Time: 0.867 ms
+[A] SELECT pg_current_xact_id();
+[A]  pg_current_xact_id
+[A] --------------------
+[A]               36697
+[A] (1 row)
+[A] Time: 0.343 ms
+[B] SELECT id, shop_id, status, xmax FROM invoices ORDER BY id;
+[B]  id | shop_id | status | xmax
+[B] ----+---------+--------+-------
+[B]   1 |      10 | draft  |     0
+[B]   2 |      20 | draft  | 36697
+[B]   3 |      30 | draft  |     0
+[B] (3 rows)
+[B] Time: 0.990 ms
+[B] SELECT lp, t_ctid, t_xmin, t_xmax, (heap_tuple_infomask_flags(t_infomask, t_infomask2)).raw_flags FROM heap_page_items(get_raw_page('invoices', 0));
+[B]  lp | t_ctid | t_xmin | t_xmax |                                            raw_flags
+[B] ----+--------+--------+--------+--------------------------------------------------------------------------------------------------
+[B]   1 | (0,1)  |  36696 |      0 | {HEAP_HASVARWIDTH,HEAP_XMIN_COMMITTED,HEAP_XMAX_INVALID}
+[B]   2 | (0,2)  |  36696 |  36697 | {HEAP_HASVARWIDTH,HEAP_XMAX_EXCL_LOCK,HEAP_XMAX_LOCK_ONLY,HEAP_XMIN_COMMITTED,HEAP_KEYS_UPDATED}
+[B]   3 | (0,3)  |  36696 |      0 | {HEAP_HASVARWIDTH,HEAP_XMIN_COMMITTED,HEAP_XMAX_INVALID}
+[B] (3 rows)
+[B] Time: 0.780 ms
+[B] SELECT * FROM pgrowlocks('invoices');
+[B]  locked_row | locker | multi |  xids   |     modes      |  pids
+[B] ------------+--------+-------+---------+----------------+--------
+[B]  (0,2)      |  36697 | f     | {36697} | {"For Update"} | {3584}
+[B] (1 row)
+[B] Time: 0.824 ms
+[B] SELECT locktype, relation::regclass AS rel, page, tuple, mode, granted FROM pg_locks l JOIN pg_stat_activity a USING (pid) WHERE a.application_name = 'session_A' AND locktype <> 'virtualxid' ORDER BY 1, 2;
+[B]    locktype    |        rel        | page | tuple |     mode      | granted
+[B] ---------------+-------------------+------+-------+---------------+---------
+[B]  relation      | invoices          |      |       | RowShareLock  | t
+[B]  relation      | invoices_pkey     |      |       | RowShareLock  | t
+[B]  relation      | invoices_code_key |      |       | RowShareLock  | t
+[B]  relation      | idx_invoices_shop |      |       | RowShareLock  | t
+[B]  transactionid |                   |      |       | ExclusiveLock | t
+[B] (5 rows)
+[B] Time: 2.124 ms
+# 3. A commit: xmax van con, nhung khong con chan ai
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.868 ms
+[B] SELECT id, xmax FROM invoices WHERE id = 2;
+[B]  id | xmax
+[B] ----+-------
+[B]   2 | 36697
+[B] (1 row)
+[B] Time: 0.503 ms
+[B] SELECT id FROM invoices WHERE id = 2 FOR UPDATE NOWAIT;
+[B]  id
+[B] ----
+[B]   2
+[B] (1 row)
+[B] Time: 2.038 ms
+# 4. A khoa lai roi rollback
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.134 ms
+[A] SELECT id FROM invoices WHERE id = 3 FOR UPDATE;
+[A]  id
+[A] ----
+[A]   3
+[A] (1 row)
+[A] Time: 0.485 ms
+[A] SELECT pg_current_xact_id();
+[A]  pg_current_xact_id
+[A] --------------------
+[A]               36699
+[A] (1 row)
+[A] Time: 0.233 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.213 ms
+[B] SELECT id, xmax FROM invoices WHERE id = 3;
+[B]  id | xmax
+[B] ----+-------
+[B]   3 | 36699
+[B] (1 row)
+[B] Time: 0.293 ms
+[B] SELECT id FROM invoices WHERE id = 3 FOR UPDATE NOWAIT;
+[B]  id
+[B] ----
+[B]   3
+[B] (1 row)
+[B] Time: 1.696 ms
+# 5. UPDATE: ban cu co xmax va t_ctid tro sang ban moi
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.177 ms
+[A] UPDATE invoices SET status = 'paid' WHERE id = 2;
+[A] UPDATE 1
+[A] Time: 0.473 ms
+[A] SELECT pg_current_xact_id();
+[A]  pg_current_xact_id
+[A] --------------------
+[A]               36701
+[A] (1 row)
+[A] Time: 0.221 ms
+[B] SELECT lp, t_ctid, t_xmin, t_xmax, (heap_tuple_infomask_flags(t_infomask, t_infomask2)).raw_flags FROM heap_page_items(get_raw_page('invoices', 0));
+[B]  lp | t_ctid | t_xmin | t_xmax |                                            raw_flags
+[B] ----+--------+--------+--------+--------------------------------------------------------------------------------------------------
+[B]   1 | (0,1)  |  36696 |      0 | {HEAP_HASVARWIDTH,HEAP_XMIN_COMMITTED,HEAP_XMAX_INVALID}
+[B]   2 | (0,4)  |  36696 |  36701 | {HEAP_HASVARWIDTH,HEAP_XMIN_COMMITTED,HEAP_HOT_UPDATED}
+[B]   3 | (0,3)  |  36696 |  36700 | {HEAP_HASVARWIDTH,HEAP_XMAX_EXCL_LOCK,HEAP_XMAX_LOCK_ONLY,HEAP_XMIN_COMMITTED,HEAP_KEYS_UPDATED}
+[B]   4 | (0,4)  |  36701 |      0 | {HEAP_HASVARWIDTH,HEAP_XMAX_INVALID,HEAP_UPDATED,HEAP_ONLY_TUPLE}
+[B] (4 rows)
+[B] Time: 0.383 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.198 ms

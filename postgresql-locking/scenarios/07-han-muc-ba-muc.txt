@@ -1,0 +1,46 @@
+# Han muc 2 hoa don, shop 20 dang co 1. Hai request cung dem roi cung INSERT.
+# 1. READ COMMITTED
+A> BEGIN ISOLATION LEVEL READ COMMITTED;
+B> BEGIN ISOLATION LEVEL READ COMMITTED;
+A> SELECT count(*) FROM invoices WHERE shop_id = 20;
+B> SELECT count(*) FROM invoices WHERE shop_id = 20;
+A> INSERT INTO invoices (shop_id, code) VALUES (20, 'RC-A');
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'RC-B');
+A> COMMIT;
+B> COMMIT;
+M> SELECT count(*) FROM invoices WHERE shop_id = 20;
+M> DELETE FROM invoices WHERE code LIKE 'RC-%';
+# 2. REPEATABLE READ
+A> BEGIN ISOLATION LEVEL REPEATABLE READ;
+B> BEGIN ISOLATION LEVEL REPEATABLE READ;
+A> SELECT count(*) FROM invoices WHERE shop_id = 20;
+B> SELECT count(*) FROM invoices WHERE shop_id = 20;
+A> INSERT INTO invoices (shop_id, code) VALUES (20, 'RR-A');
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'RR-B');
+A> COMMIT;
+B> COMMIT;
+M> SELECT count(*) FROM invoices WHERE shop_id = 20;
+M> DELETE FROM invoices WHERE code LIKE 'RR-%';
+# 3. SERIALIZABLE
+B> \set VERBOSITY verbose
+A> BEGIN ISOLATION LEVEL SERIALIZABLE;
+B> BEGIN ISOLATION LEVEL SERIALIZABLE;
+A> SELECT count(*) FROM invoices WHERE shop_id = 20;
+B> SELECT count(*) FROM invoices WHERE shop_id = 20;
+M> SELECT a.application_name AS session, locktype, relation::regclass AS rel, page, tuple, mode FROM pg_locks l JOIN pg_stat_activity a USING (pid) WHERE mode = 'SIReadLock' ORDER BY 1, 2;
+A> INSERT INTO invoices (shop_id, code) VALUES (20, 'SE-A');
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'SE-B');
+A> COMMIT;
+B> COMMIT;
+M> SELECT count(*) FROM invoices WHERE shop_id = 20;
+M> DELETE FROM invoices WHERE code LIKE 'SE-%';
+# 4. SERIALIZABLE chi o mot ben: khong bao ve duoc
+A> BEGIN ISOLATION LEVEL SERIALIZABLE;
+B> BEGIN ISOLATION LEVEL READ COMMITTED;
+A> SELECT count(*) FROM invoices WHERE shop_id = 20;
+B> SELECT count(*) FROM invoices WHERE shop_id = 20;
+A> INSERT INTO invoices (shop_id, code) VALUES (20, 'MX-A');
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'MX-B');
+A> COMMIT;
+B> COMMIT;
+M> SELECT count(*) FROM invoices WHERE shop_id = 20;

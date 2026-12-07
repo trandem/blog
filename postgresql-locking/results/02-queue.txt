@@ -1,0 +1,48 @@
+# A sua id = 2, B va C cung muon sua id = 2
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.132 ms
+[A] UPDATE invoices SET amount = amount + 1 WHERE id = 2;
+[A] UPDATE 1
+[A] Time: 1.103 ms
+[A] SELECT pg_current_xact_id();
+[A]  pg_current_xact_id
+[A] --------------------
+[A]               36708
+[A] (1 row)
+[A] Time: 0.355 ms
+[B] UPDATE invoices SET amount = amount + 10 WHERE id = 2;
+[C] UPDATE invoices SET amount = amount + 100 WHERE id = 2;
+[M] SELECT a.application_name AS session, locktype, relation::regclass AS rel, page, tuple, transactionid, mode, granted FROM pg_locks l JOIN pg_stat_activity a USING (pid) WHERE locktype IN ('tuple','transactionid') AND a.application_name LIKE 'session%' ORDER BY 1, 2, granted DESC;
+[M]   session  |   locktype    |   rel    | page | tuple | transactionid |     mode      | granted
+[M] -----------+---------------+----------+------+-------+---------------+---------------+---------
+[M]  session_A | transactionid |          |      |       |         36708 | ExclusiveLock | t
+[M]  session_B | transactionid |          |      |       |         36709 | ExclusiveLock | t
+[M]  session_B | transactionid |          |      |       |         36708 | ShareLock     | f
+[M]  session_B | tuple         | invoices |    0 |     2 |               | ExclusiveLock | t
+[M]  session_C | transactionid |          |      |       |         36710 | ExclusiveLock | t
+[M]  session_C | tuple         | invoices |    0 |     2 |               | ExclusiveLock | f
+[M] (6 rows)
+[M] Time: 3.147 ms
+[M] SELECT pid, application_name, pg_blocking_pids(pid) AS blocked_by, wait_event_type, wait_event, state FROM pg_stat_activity WHERE application_name LIKE 'session_%' ORDER BY 2;
+[M]  pid  | application_name | blocked_by | wait_event_type |  wait_event   |        state
+[M] ------+------------------+------------+-----------------+---------------+---------------------
+[M]  3674 | session_A        | {}         | Client          | ClientRead    | idle in transaction
+[M]  3691 | session_B        | {3674}     | Lock            | transactionid | active
+[M]  3698 | session_C        | {3691}     | Lock            | tuple         | active
+[M]  3705 | session_M        | {}         |                 |               | active
+[M] (4 rows)
+[M] Time: 0.723 ms
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.881 ms
+[B] UPDATE 1
+[B] Time: 2213.990 ms (00:02.214)
+[C] UPDATE 1
+[C] Time: 1511.609 ms (00:01.512)
+[M] SELECT id, amount FROM invoices WHERE id = 2;
+[M]  id | amount
+[M] ----+--------
+[M]   2 |    311
+[M] (1 row)
+[M] Time: 0.775 ms

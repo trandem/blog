@@ -1,0 +1,79 @@
+# 1. Trung unique key voi dong chua commit: B cho, A commit thi B loi 23505
+[B] \set VERBOSITY verbose
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.146 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-99');
+[A] INSERT 0 1
+[A] Time: 1.823 ms
+[B] BEGIN;
+[B] BEGIN
+[B] Time: 0.150 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'HD-99');
+[M] SELECT a.application_name AS session, pg_blocking_pids(a.pid) <> '{}' AS bi_chan, a.wait_event_type, a.wait_event FROM pg_stat_activity a WHERE a.application_name IN ('session_A', 'session_B') ORDER BY 1;
+[M]   session  | bi_chan | wait_event_type |  wait_event
+[M] -----------+---------+-----------------+---------------
+[M]  session_A | f       | Client          | ClientRead
+[M]  session_B | t       | Lock            | transactionid
+[M] (2 rows)
+[M] Time: 2.314 ms
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.635 ms
+[B] ERROR:  23505: duplicate key value violates unique constraint "invoices_code_key"
+[B] DETAIL:  Key (code)=(HD-99) already exists.
+[B] SCHEMA NAME:  public
+[B] TABLE NAME:  invoices
+[B] CONSTRAINT NAME:  invoices_code_key
+[B] LOCATION:  _bt_check_unique, nbtinsert.c:666
+[B] Time: 1106.872 ms (00:01.107)
+# 2. Sau loi, transaction cua B da bi huy: moi cau sau deu loi 25P02
+[B] SELECT 1;
+[B] ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+[B] LOCATION:  exec_simple_query, postgres.c:1140
+[B] Time: 0.229 ms
+[B] COMMIT;
+[B] ROLLBACK
+[B] Time: 0.198 ms
+# 3. A rollback thi B INSERT duoc
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.089 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-98');
+[A] INSERT 0 1
+[A] Time: 0.457 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'HD-98');
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.216 ms
+[B] INSERT 0 1
+[B] Time: 403.509 ms
+# 4. Hai transaction INSERT hai key nguoc thu tu: deadlock du khong dong nao ton tai tu truoc
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.153 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (10, 'K1');
+[A] INSERT 0 1
+[A] Time: 0.440 ms
+[B] BEGIN;
+[B] BEGIN
+[B] Time: 0.169 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (10, 'K2');
+[B] INSERT 0 1
+[B] Time: 0.403 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (10, 'K2');
+[B] INSERT INTO invoices (shop_id, code) VALUES (10, 'K1');
+[A] ERROR:  deadlock detected
+[A] DETAIL:  Process 4256 waits for ShareLock on transaction 36807; blocked by process 4249.
+[A] Process 4249 waits for ShareLock on transaction 36806; blocked by process 4256.
+[A] HINT:  See server log for query details.
+[A] CONTEXT:  while inserting index tuple (0,10) in relation "invoices_code_key"
+[A] Time: 1000.599 ms (00:01.001)
+[B] INSERT 0 1
+[B] Time: 599.434 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.195 ms
+[B] ROLLBACK;
+[B] ROLLBACK
+[B] Time: 0.177 ms

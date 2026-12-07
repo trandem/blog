@@ -1,0 +1,26 @@
+# 1. Dong het khop sau khi cho: UPDATE 0, khong loi, va van giu khoa
+A> BEGIN;
+A> UPDATE invoices SET status = 'cancelled' WHERE id = 2;
+B> BEGIN;
+B> UPDATE invoices SET status = 'paid' WHERE id = 2 AND status = 'draft';
+A> COMMIT;
+B> SELECT pg_current_xact_id_if_assigned();
+M> SELECT * FROM pgrowlocks('invoices');
+M> SELECT id FROM invoices WHERE id = 2 FOR UPDATE NOWAIT;
+B> COMMIT;
+M> SELECT id, status, amount FROM invoices WHERE id = 2;
+# 2. Dong van khop sau khi cho: UPDATE 1, ghi len ban moi nhat
+A> UPDATE invoices SET status = 'draft', amount = 300 WHERE id = 3;
+A> BEGIN;
+A> UPDATE invoices SET amount = amount + 50 WHERE id = 3;
+B> UPDATE invoices SET status = 'paid' WHERE id = 3 AND status = 'draft';
+A> COMMIT;
+M> SELECT id, status, amount FROM invoices WHERE id = 3;
+# 3. Cau lenh den sau bo sot dong vua chuyen thanh khop (vi du website.hits trong tai lieu PostgreSQL)
+M> UPDATE invoices SET amount = id * 100, status = 'draft';
+M> SELECT id, amount FROM invoices ORDER BY id;
+A> BEGIN;
+A> UPDATE invoices SET amount = amount + 100;
+B> DELETE FROM invoices WHERE amount = 200;
+A> COMMIT;
+M> SELECT id, amount FROM invoices ORDER BY id;

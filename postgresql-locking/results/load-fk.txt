@@ -1,0 +1,8 @@
+fk-1-insert-for-update (lan 1)                | thanh cong    640 | deadlock   160 | tps 4.121857
+fk-2-insert-for-no-key-update (lan 1)         | thanh cong    800 | deadlock     0 | tps 732.598049
+fk-3-for-update-insert (lan 1)                | thanh cong    800 | deadlock     0 | tps 471.390431
+fk-4-for-no-key-update-insert (lan 1)         | thanh cong    800 | deadlock     0 | tps 449.364991
+fk-1-insert-for-update (lan 2)                | thanh cong    638 | deadlock   162 | tps 4.278109
+fk-2-insert-for-no-key-update (lan 2)         | thanh cong    800 | deadlock     0 | tps 907.172446
+fk-3-for-update-insert (lan 2)                | thanh cong    800 | deadlock     0 | tps 512.361686
+fk-4-for-no-key-update-insert (lan 2)         | thanh cong    800 | deadlock     0 | tps 476.431244

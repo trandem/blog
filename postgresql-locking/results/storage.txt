@@ -1,0 +1,261 @@
+== Bang big
+ so_dong | so_page | dung_luong 
+---------+---------+------------
+ 1000000 |   12346 | 96 MB
+(1 row)
+
+== Khoa 1 dong, full_page_writes sau CHECKPOINT
+CHECKPOINT
+Timing is on.
+BEGIN
+Time: 0.208 ms
+                          QUERY PLAN                           
+---------------------------------------------------------------
+ Index Only Scan using big_pkey on big (actual rows=1 loops=1)
+   Index Cond: (id <= 1)
+   Heap Fetches: 0
+   Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=70
+(6 rows)
+
+Time: 0.874 ms
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ LockRows (actual rows=1 loops=1)
+   Buffers: shared hit=6 dirtied=2
+   WAL: records=1 fpi=1 bytes=8183
+   ->  Index Scan using big_pkey on big (actual rows=1 loops=1)
+         Index Cond: (id <= 1)
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=7
+(8 rows)
+
+Time: 0.282 ms
+ lock_theo_dong | tong_pg_locks 
+----------------+---------------
+              0 |             7
+(1 row)
+
+Time: 0.508 ms
+   locktype    |   rel    |      mode       
+---------------+----------+-----------------
+ relation      | pg_locks | AccessShareLock
+ relation      | big      | AccessShareLock
+ relation      | big      | RowShareLock
+ relation      | big_pkey | AccessShareLock
+ relation      | big_pkey | RowShareLock
+ transactionid |          | ExclusiveLock
+ virtualxid    |          | ExclusiveLock
+(7 rows)
+
+Time: 0.535 ms
+COMMIT
+Time: 1.356 ms
+== Khoa 1 dong, full_page_writes khong CHECKPOINT truoc
+Timing is on.
+BEGIN
+Time: 0.133 ms
+                          QUERY PLAN                           
+---------------------------------------------------------------
+ Index Only Scan using big_pkey on big (actual rows=1 loops=1)
+   Index Cond: (id <= 1)
+   Heap Fetches: 0
+   Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=70
+(6 rows)
+
+Time: 0.732 ms
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ LockRows (actual rows=1 loops=1)
+   Buffers: shared hit=6
+   WAL: records=1 bytes=54
+   ->  Index Scan using big_pkey on big (actual rows=1 loops=1)
+         Index Cond: (id <= 1)
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=7
+(8 rows)
+
+Time: 0.299 ms
+ lock_theo_dong | tong_pg_locks 
+----------------+---------------
+              0 |             7
+(1 row)
+
+Time: 0.415 ms
+   locktype    |   rel    |      mode       
+---------------+----------+-----------------
+ relation      | pg_locks | AccessShareLock
+ relation      | big      | AccessShareLock
+ relation      | big      | RowShareLock
+ relation      | big_pkey | AccessShareLock
+ relation      | big_pkey | RowShareLock
+ transactionid |          | ExclusiveLock
+ virtualxid    |          | ExclusiveLock
+(7 rows)
+
+Time: 0.518 ms
+COMMIT
+Time: 1.442 ms
+== Khoa 1000000 dong, full_page_writes sau CHECKPOINT
+CHECKPOINT
+Timing is on.
+BEGIN
+Time: 0.133 ms
+                  QUERY PLAN                   
+-----------------------------------------------
+ Seq Scan on big (actual rows=1000000 loops=1)
+   Filter: (id <= 1000000)
+   Buffers: shared hit=12346
+ Planning:
+   Buffers: shared hit=70
+(5 rows)
+
+Time: 83.846 ms
+                     QUERY PLAN                      
+-----------------------------------------------------
+ LockRows (actual rows=1000000 loops=1)
+   Buffers: shared hit=2012346 dirtied=12347
+   WAL: records=1000000 fpi=12346 bytes=154358034
+   ->  Seq Scan on big (actual rows=1000000 loops=1)
+         Filter: (id <= 1000000)
+         Buffers: shared hit=12346
+ Planning:
+   Buffers: shared hit=7
+(8 rows)
+
+Time: 720.504 ms
+ lock_theo_dong | tong_pg_locks 
+----------------+---------------
+              0 |             7
+(1 row)
+
+Time: 0.678 ms
+   locktype    |   rel    |      mode       
+---------------+----------+-----------------
+ relation      | pg_locks | AccessShareLock
+ relation      | big      | AccessShareLock
+ relation      | big      | RowShareLock
+ relation      | big_pkey | AccessShareLock
+ relation      | big_pkey | RowShareLock
+ transactionid |          | ExclusiveLock
+ virtualxid    |          | ExclusiveLock
+(7 rows)
+
+Time: 0.556 ms
+COMMIT
+Time: 51.034 ms
+== Khoa 1000000 dong, full_page_writes khong CHECKPOINT truoc
+Timing is on.
+BEGIN
+Time: 0.145 ms
+                  QUERY PLAN                   
+-----------------------------------------------
+ Seq Scan on big (actual rows=1000000 loops=1)
+   Filter: (id <= 1000000)
+   Buffers: shared hit=12346
+ Planning:
+   Buffers: shared hit=70
+(5 rows)
+
+Time: 84.097 ms
+                     QUERY PLAN                      
+-----------------------------------------------------
+ LockRows (actual rows=1000000 loops=1)
+   Buffers: shared hit=2012346
+   WAL: records=1000000 bytes=54000000
+   ->  Seq Scan on big (actual rows=1000000 loops=1)
+         Filter: (id <= 1000000)
+         Buffers: shared hit=12346
+ Planning:
+   Buffers: shared hit=7
+(8 rows)
+
+Time: 601.907 ms
+ lock_theo_dong | tong_pg_locks 
+----------------+---------------
+              0 |             7
+(1 row)
+
+Time: 0.660 ms
+   locktype    |   rel    |      mode       
+---------------+----------+-----------------
+ relation      | pg_locks | AccessShareLock
+ relation      | big      | AccessShareLock
+ relation      | big      | RowShareLock
+ relation      | big_pkey | AccessShareLock
+ relation      | big_pkey | RowShareLock
+ transactionid |          | ExclusiveLock
+ virtualxid    |          | ExclusiveLock
+(7 rows)
+
+Time: 0.614 ms
+COMMIT
+Time: 52.204 ms
+== Sau COMMIT: bao nhieu dong con xmax, va co ai bi chan khong
+Timing is on.
+ dong_con_xmax 
+---------------
+       1000000
+(1 row)
+
+Time: 146.726 ms
+ dong_dang_bi_khoa 
+-------------------
+                 0
+(1 row)
+
+Time: 55.426 ms
+== ROLLBACK sau khi khoa 1 trieu dong
+Timing is on.
+BEGIN
+Time: 0.200 ms
+  count  
+---------
+ 1000000
+(1 row)
+
+Time: 520.115 ms
+ROLLBACK
+Time: 0.202 ms
+== FOR UPDATE trong transaction read-only
+BEGIN
+ERROR:  25006: cannot execute SELECT FOR UPDATE in a read-only transaction
+LOCATION:  PreventCommandIfReadOnly, utility.c:414
+ROLLBACK
+== Kill -9 database khi dang giu khoa
+ id 
+----
+  2
+(1 row)
+
+ pg_current_xact_id 
+--------------------
+                936
+(1 row)
+
+ id | xmax 
+----+------
+  1 |    0
+  2 |  936
+  3 |    0
+(3 rows)
+
+ERROR:  could not obtain lock on row in relation "invoices"
+-- khoi dong lai xong
+ id | xmax 
+----+------
+  1 |    0
+  2 |  936
+  3 |    0
+(3 rows)
+
+ id 
+----
+  2
+(1 row)
+

@@ -1,0 +1,31 @@
+# 1. A cho truoc, B khep vong sau 0,5 giay: A toi han kiem tra truoc va bi huy
+A> BEGIN;
+A> UPDATE invoices SET amount = 1 WHERE id = 1;
+B> BEGIN;
+B> UPDATE invoices SET amount = 1 WHERE id = 3;
+A> UPDATE invoices SET amount = 1 WHERE id = 3;
+@sleep 0.1
+B> UPDATE invoices SET amount = 1 WHERE id = 1;
+@sleep 2
+A> ROLLBACK;
+B> ROLLBACK;
+# 2. A cho truoc, B khep vong sau 2 giay: A da kiem tra xong luc chua co vong, B bi huy
+A> BEGIN;
+A> UPDATE invoices SET amount = 1 WHERE id = 1;
+B> BEGIN;
+B> UPDATE invoices SET amount = 1 WHERE id = 3;
+A> UPDATE invoices SET amount = 1 WHERE id = 3;
+@sleep 1.6
+B> UPDATE invoices SET amount = 1 WHERE id = 1;
+@sleep 2
+A> ROLLBACK;
+B> ROLLBACK;
+# 3. lock_timeout mac dinh
+A> SHOW lock_timeout;
+A> SHOW deadlock_timeout;
+A> BEGIN;
+A> UPDATE invoices SET amount = 1 WHERE id = 1;
+B> \set VERBOSITY verbose
+B> SET lock_timeout = '200ms';
+B> UPDATE invoices SET amount = 2 WHERE id = 1;
+A> ROLLBACK;

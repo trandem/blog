@@ -1,0 +1,14 @@
+# Lab cho bai "PostgreSQL locking deep dive". Cach chay: xem README.md.
+# Khong mount thu muc, khong mo cong: moi thu di qua docker compose exec.
+services:
+  postgres:
+    image: postgres:16.14
+    command: ["postgres", "-c", "shared_buffers=512MB", "-c", "max_parallel_workers_per_gather=0", "-c", "log_lock_waits=on"]
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: demo
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U demo -d demo"]
+      interval: 2s
+      retries: 30

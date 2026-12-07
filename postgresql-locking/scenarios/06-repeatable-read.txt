@@ -1,0 +1,29 @@
+# 1. Dong bi sua sau snapshot: loi 40001, ke ca khi WHERE van khop
+B> \set VERBOSITY verbose
+B> BEGIN ISOLATION LEVEL REPEATABLE READ;
+B> SELECT id, status, amount FROM invoices WHERE id = 2;
+A> BEGIN;
+A> UPDATE invoices SET amount = amount + 50 WHERE id = 2;
+B> UPDATE invoices SET status = 'paid' WHERE id = 2 AND status = 'draft';
+A> COMMIT;
+B> ROLLBACK;
+# 2. A rollback thi B chay tiep binh thuong
+B> BEGIN ISOLATION LEVEL REPEATABLE READ;
+B> SELECT id, status, amount FROM invoices WHERE id = 2;
+A> BEGIN;
+A> UPDATE invoices SET amount = amount + 50 WHERE id = 2;
+B> UPDATE invoices SET status = 'paid' WHERE id = 2 AND status = 'draft';
+A> ROLLBACK;
+B> ROLLBACK;
+# 3. Dong chi bi khoa (FOR UPDATE) roi commit: khong loi
+B> BEGIN ISOLATION LEVEL REPEATABLE READ;
+B> SELECT count(*) FROM invoices;
+A> BEGIN;
+A> SELECT id FROM invoices WHERE id = 2 FOR UPDATE;
+B> UPDATE invoices SET status = 'paid' WHERE id = 2 AND status = 'draft';
+A> COMMIT;
+B> ROLLBACK;
+# 4. Dong da khong khop ngay tu snapshot: UPDATE 0, khong loi
+B> BEGIN ISOLATION LEVEL REPEATABLE READ;
+B> UPDATE invoices SET status = 'paid' WHERE id = 2 AND status = 'cancelled';
+B> ROLLBACK;

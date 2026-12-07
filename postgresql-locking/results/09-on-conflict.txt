@@ -1,0 +1,135 @@
+# 1. DO UPDATE co WHERE sai: khong sua nhung van khoa dong
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.135 ms
+[A] INSERT INTO invoices (shop_id, code, amount) VALUES (20, 'HD-02', 999) ON CONFLICT (code) DO UPDATE SET amount = EXCLUDED.amount WHERE invoices.amount < 0;
+[A] INSERT 0 0
+[A] Time: 1.358 ms
+[M] SELECT * FROM pgrowlocks('invoices');
+[M]  locked_row | locker | multi |  xids   |         modes         |  pids
+[M] ------------+--------+-------+---------+-----------------------+--------
+[M]  (0,2)      |  36818 | f     | {36818} | {"For No Key Update"} | {4345}
+[M] (1 row)
+[M] Time: 1.128 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.238 ms
+# 2. DO NOTHING tren dong da commit: khong khoa
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.126 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (20, 'HD-02') ON CONFLICT (code) DO NOTHING;
+[A] INSERT 0 0
+[A] Time: 0.402 ms
+[M] SELECT * FROM pgrowlocks('invoices');
+[M]  locked_row | locker | multi | xids | modes | pids
+[M] ------------+--------+-------+------+-------+------
+[M] (0 rows)
+[M] Time: 0.330 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.152 ms
+# 3. DO NOTHING trung voi dong chua commit: van phai cho
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.131 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-77');
+[A] INSERT 0 1
+[A] Time: 0.874 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'HD-77') ON CONFLICT (code) DO NOTHING RETURNING id;
+[M] SELECT application_name, wait_event_type, wait_event FROM pg_stat_activity WHERE application_name = 'session_B';
+[M]  application_name | wait_event_type |  wait_event
+[M] ------------------+-----------------+---------------
+[M]  session_B        | Lock            | transactionid
+[M] (1 row)
+[M] Time: 1.577 ms
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.675 ms
+[B]  id
+[B] ----
+[B] (0 rows)
+[B] INSERT 0 0
+[B] Time: 804.542 ms
+# 4. DO UPDATE trung voi dong chua commit (READ COMMITTED): cho roi sua dong vua commit
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.177 ms
+[A] INSERT INTO invoices (shop_id, code, amount) VALUES (10, 'HD-76', 1);
+[A] INSERT 0 1
+[A] Time: 0.360 ms
+[B] INSERT INTO invoices (shop_id, code, amount) VALUES (20, 'HD-76', 2) ON CONFLICT (code) DO UPDATE SET amount = invoices.amount + EXCLUDED.amount RETURNING id, shop_id, amount;
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.624 ms
+[B]  id | shop_id | amount
+[B] ----+---------+--------
+[B]   8 |      10 |      3
+[B] (1 row)
+[B] INSERT 0 1
+[B] Time: 404.087 ms
+# 5. Nhu 4 nhung o REPEATABLE READ
+[B] \set VERBOSITY verbose
+[B] BEGIN ISOLATION LEVEL REPEATABLE READ;
+[B] BEGIN
+[B] Time: 0.219 ms
+[B] SELECT count(*) FROM invoices;
+[B]  count
+[B] -------
+[B]      5
+[B] (1 row)
+[B] Time: 0.565 ms
+[A] INSERT INTO invoices (shop_id, code, amount) VALUES (10, 'HD-75', 1);
+[A] INSERT 0 1
+[A] Time: 1.941 ms
+[B] INSERT INTO invoices (shop_id, code, amount) VALUES (20, 'HD-75', 2) ON CONFLICT (code) DO UPDATE SET amount = EXCLUDED.amount;
+[B] ERROR:  40001: could not serialize access due to concurrent update
+[B] LOCATION:  ExecCheckTupleVisible, nodeModifyTable.c:335
+[B] Time: 0.481 ms
+[B] ROLLBACK;
+[B] ROLLBACK
+[B] Time: 0.162 ms
+# 6. Trung o unique khac voi cot trong ON CONFLICT: van loi
+[B] INSERT INTO invoices (id, shop_id, code) VALUES (1, 20, 'HD-MOI') ON CONFLICT (code) DO NOTHING;
+[B] ERROR:  23505: duplicate key value violates unique constraint "invoices_pkey"
+[B] DETAIL:  Key (id)=(1) already exists.
+[B] SCHEMA NAME:  public
+[B] TABLE NAME:  invoices
+[B] CONSTRAINT NAME:  invoices_pkey
+[B] LOCATION:  _bt_check_unique, nbtinsert.c:666
+[B] Time: 0.632 ms
+# 7. Mot cau co hai dong cung key
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'HD-02'), (20, 'HD-02') ON CONFLICT (code) DO UPDATE SET amount = 1;
+[B] ERROR:  21000: ON CONFLICT DO UPDATE command cannot affect row a second time
+[B] HINT:  Ensure that no rows proposed for insertion within the same command have duplicate constrained values.
+[B] LOCATION:  ExecOnConflictUpdate, nodeModifyTable.c:2619
+[B] Time: 0.411 ms
+# 8. Upsert nguoc thu tu: deadlock
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.091 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-01') ON CONFLICT (code) DO UPDATE SET amount = 1;
+[A] INSERT 0 1
+[A] Time: 0.368 ms
+[B] BEGIN;
+[B] BEGIN
+[B] Time: 0.109 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-03') ON CONFLICT (code) DO UPDATE SET amount = 1;
+[B] INSERT 0 1
+[B] Time: 0.346 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-03') ON CONFLICT (code) DO UPDATE SET amount = 1;
+[B] INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-01') ON CONFLICT (code) DO UPDATE SET amount = 1;
+[A] ERROR:  deadlock detected
+[A] DETAIL:  Process 4345 waits for ShareLock on transaction 36827; blocked by process 4392.
+[A] Process 4392 waits for ShareLock on transaction 36826; blocked by process 4345.
+[A] HINT:  See server log for query details.
+[A] CONTEXT:  while inserting index tuple (0,3) in relation "invoices"
+[A] Time: 1000.555 ms (00:01.001)
+[B] INSERT 0 1
+[B] Time: 599.427 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.143 ms
+[B] ROLLBACK;
+[B] ROLLBACK
+[B] Time: 0.350 ms

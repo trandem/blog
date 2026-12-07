@@ -1,0 +1,88 @@
+# 1. A cho truoc, B khep vong sau 0,5 giay: A toi han kiem tra truoc va bi huy
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.148 ms
+[A] UPDATE invoices SET amount = 1 WHERE id = 1;
+[A] UPDATE 1
+[A] Time: 1.065 ms
+[B] BEGIN;
+[B] BEGIN
+[B] Time: 0.157 ms
+[B] UPDATE invoices SET amount = 1 WHERE id = 3;
+[B] UPDATE 1
+[B] Time: 1.089 ms
+[A] UPDATE invoices SET amount = 1 WHERE id = 3;
+[B] UPDATE invoices SET amount = 1 WHERE id = 1;
+[A] ERROR:  deadlock detected
+[A] DETAIL:  Process 4705 waits for ShareLock on transaction 36865; blocked by process 4721.
+[B] UPDATE 1
+[A] Process 4721 waits for ShareLock on transaction 36864; blocked by process 4705.
+[B] Time: 498.303 ms
+[A] HINT:  See server log for query details.
+[A] CONTEXT:  while updating tuple (0,3) in relation "invoices"
+[A] Time: 1000.579 ms (00:01.001)
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.223 ms
+[B] ROLLBACK;
+[B] ROLLBACK
+[B] Time: 0.219 ms
+# 2. A cho truoc, B khep vong sau 2 giay: A da kiem tra xong luc chua co vong, B bi huy
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.142 ms
+[A] UPDATE invoices SET amount = 1 WHERE id = 1;
+[A] UPDATE 1
+[A] Time: 0.380 ms
+[B] BEGIN;
+[B] BEGIN
+[B] Time: 0.199 ms
+[B] UPDATE invoices SET amount = 1 WHERE id = 3;
+[B] UPDATE 1
+[B] Time: 0.431 ms
+[A] UPDATE invoices SET amount = 1 WHERE id = 3;
+[B] UPDATE invoices SET amount = 1 WHERE id = 1;
+[B] ERROR:  deadlock detected
+[B] DETAIL:  Process 4721 waits for ShareLock on transaction 36866; blocked by process 4705.
+[A] UPDATE 1
+[A] Time: 3002.924 ms (00:03.003)
+[B] Process 4705 waits for ShareLock on transaction 36867; blocked by process 4721.
+[B] HINT:  See server log for query details.
+[B] CONTEXT:  while updating tuple (0,1) in relation "invoices"
+[B] Time: 1000.578 ms (00:01.001)
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.180 ms
+[B] ROLLBACK;
+[B] ROLLBACK
+[B] Time: 0.217 ms
+# 3. lock_timeout mac dinh
+[A] SHOW lock_timeout;
+[A]  lock_timeout
+[A] --------------
+[A]  0
+[A] (1 row)
+[A] Time: 0.294 ms
+[A] SHOW deadlock_timeout;
+[A]  deadlock_timeout
+[A] ------------------
+[A]  1s
+[A] (1 row)
+[A] Time: 0.189 ms
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.117 ms
+[A] UPDATE invoices SET amount = 1 WHERE id = 1;
+[A] UPDATE 1
+[A] Time: 0.585 ms
+[B] \set VERBOSITY verbose
+[B] SET lock_timeout = '200ms';
+[B] Time: 0.208 ms
+[B] UPDATE invoices SET amount = 2 WHERE id = 1;
+[B] ERROR:  55P03: canceling statement due to lock timeout
+[B] CONTEXT:  while updating tuple (0,1) in relation "invoices"
+[B] LOCATION:  ProcessInterrupts, postgres.c:3387
+[B] Time: 200.544 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.185 ms

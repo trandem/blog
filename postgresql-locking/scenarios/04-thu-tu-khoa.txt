@@ -1,0 +1,23 @@
+# RETURNING in dong theo dung thu tu cau UPDATE khoa dong
+A> DROP TABLE IF EXISTS stock;
+A> CREATE TABLE stock (id int PRIMARY KEY, shop_id int NOT NULL, price int NOT NULL, qty int NOT NULL);
+A> INSERT INTO stock SELECT n, 7, (n * 7) % 10, 0 FROM generate_series(1, 5) n;
+A> CREATE INDEX idx_stock_price ON stock (price);
+A> ANALYZE stock;
+# 1. Bang vua nap: thu tu vat ly trung thu tu id
+A> UPDATE stock SET qty = qty + 1 WHERE shop_id = 7 RETURNING id;
+# 2. Sua rieng id = 2 va 1: ban moi nam cuoi bang, thu tu khoa doi theo
+A> UPDATE stock SET qty = qty + 1 WHERE id = 2;
+A> UPDATE stock SET qty = qty + 1 WHERE id = 1;
+A> SELECT ctid, id FROM stock;
+A> EXPLAIN (COSTS OFF) UPDATE stock SET qty = qty + 1 WHERE shop_id = 7 RETURNING id;
+A> UPDATE stock SET qty = qty + 1 WHERE shop_id = 7 RETURNING id;
+# 3. Cung tap dong, viet WHERE id IN (...) theo thu tu tang
+A> SELECT ctid, id FROM stock;
+A> UPDATE stock SET qty = qty + 1 WHERE id IN (1, 2, 3, 4, 5) RETURNING id;
+# 4. Cung cau do nhung planner di index
+A> SET enable_seqscan = off;
+A> SET enable_bitmapscan = off;
+A> UPDATE stock SET qty = qty + 1 WHERE id = 3;
+A> UPDATE stock SET qty = qty + 1 WHERE id IN (5, 4, 3, 2, 1) RETURNING id;
+A> UPDATE stock SET qty = qty + 1 WHERE price >= 0 RETURNING id, price;

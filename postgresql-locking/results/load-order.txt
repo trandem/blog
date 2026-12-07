@@ -1,0 +1,24 @@
+UPDATE theo shop_id (lan 1)                   | thanh cong    175 | deadlock    25 | tps 8.702028
+    kiem tra: tong qty / 50 = 175
+UPDATE theo id IN (lan 1)                     | thanh cong    200 | deadlock     0 | tps 1086.195005
+    kiem tra: tong qty / 50 = 200
+tron hai cau (lan 1)                          | thanh cong    174 | deadlock    26 | tps 9.103044
+    kiem tra: tong qty / 50 = 174
+shop_id, SELECT ORDER BY id khoa truoc (lan 1) | thanh cong    200 | deadlock     0 | tps 1018.112216
+    kiem tra: tong qty / 50 = 200
+shop_id, khoa truoc trong CTE (lan 1)         | thanh cong    200 | deadlock     0 | tps 765.916707
+    kiem tra: tong qty / 50 = 200
+tron hai cau, khoa truoc (lan 1)              | thanh cong    200 | deadlock     0 | tps 1009.626791
+    kiem tra: tong qty / 50 = 200
+UPDATE theo shop_id (lan 2)                   | thanh cong    177 | deadlock    23 | tps 10.974344
+    kiem tra: tong qty / 50 = 177
+UPDATE theo id IN (lan 2)                     | thanh cong    200 | deadlock     0 | tps 925.771631
+    kiem tra: tong qty / 50 = 200
+tron hai cau (lan 2)                          | thanh cong    168 | deadlock    32 | tps 9.274599
+    kiem tra: tong qty / 50 = 168
+shop_id, SELECT ORDER BY id khoa truoc (lan 2) | thanh cong    200 | deadlock     0 | tps 1024.957720
+    kiem tra: tong qty / 50 = 200
+shop_id, khoa truoc trong CTE (lan 2)         | thanh cong    200 | deadlock     0 | tps 575.393857
+    kiem tra: tong qty / 50 = 200
+tron hai cau, khoa truoc (lan 2)              | thanh cong    200 | deadlock     0 | tps 957.230922
+    kiem tra: tong qty / 50 = 200

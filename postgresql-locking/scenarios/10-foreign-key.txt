@@ -1,0 +1,36 @@
+# 1. INSERT dong con khoa dong cha bang FOR KEY SHARE
+A> BEGIN;
+A> INSERT INTO invoices (shop_id, code) VALUES (20, 'FK-1');
+M> SELECT * FROM pgrowlocks('shops');
+# UPDATE cot thuong cua dong cha: khong cho
+B> UPDATE shops SET invoice_used = invoice_used + 1 WHERE id = 20;
+B> SELECT id FROM shops WHERE id = 20 FOR NO KEY UPDATE NOWAIT;
+# FOR UPDATE dong cha: bi chan
+B> SELECT id FROM shops WHERE id = 20 FOR UPDATE NOWAIT;
+# DELETE dong cha: bi chan
+B> SET lock_timeout = '300ms';
+B> DELETE FROM shops WHERE id = 20;
+B> UPDATE shops SET id = 21 WHERE id = 20;
+B> RESET lock_timeout;
+A> ROLLBACK;
+# 2. FOR UPDATE dong cha chan moi INSERT dong con cua shop do
+A> BEGIN;
+A> SELECT id FROM shops WHERE id = 20 FOR UPDATE;
+B> SET lock_timeout = '300ms';
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'FK-2');
+B> INSERT INTO invoices (shop_id, code) VALUES (10, 'FK-3');
+A> ROLLBACK;
+# 3. FOR NO KEY UPDATE thi khong chan
+A> BEGIN;
+A> SELECT id FROM shops WHERE id = 20 FOR NO KEY UPDATE;
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'FK-4');
+A> ROLLBACK;
+# 4. Nhieu transaction cung giu mot dong: multixact
+A> BEGIN;
+A> INSERT INTO invoices (shop_id, code) VALUES (30, 'FK-5');
+B> BEGIN;
+B> INSERT INTO invoices (shop_id, code) VALUES (30, 'FK-6');
+M> SELECT id, xmax FROM shops WHERE id = 30;
+M> SELECT * FROM pgrowlocks('shops');
+A> ROLLBACK;
+B> ROLLBACK;

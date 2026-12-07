@@ -1,0 +1,171 @@
+# Han muc 2 hoa don, shop 20 dang co 1. Hai request cung dem roi cung INSERT.
+# 1. READ COMMITTED
+[A] BEGIN ISOLATION LEVEL READ COMMITTED;
+[A] BEGIN
+[A] Time: 0.173 ms
+[B] BEGIN ISOLATION LEVEL READ COMMITTED;
+[B] BEGIN
+[B] Time: 0.196 ms
+[A] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[A]  count
+[A] -------
+[A]      1
+[A] (1 row)
+[A] Time: 0.965 ms
+[B] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[B]  count
+[B] -------
+[B]      1
+[B] (1 row)
+[B] Time: 0.919 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (20, 'RC-A');
+[A] INSERT 0 1
+[A] Time: 1.062 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'RC-B');
+[B] INSERT 0 1
+[B] Time: 0.655 ms
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.460 ms
+[B] COMMIT;
+[B] COMMIT
+[B] Time: 1.762 ms
+[M] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[M]  count
+[M] -------
+[M]      3
+[M] (1 row)
+[M] Time: 1.040 ms
+[M] DELETE FROM invoices WHERE code LIKE 'RC-%';
+[M] DELETE 2
+[M] Time: 1.890 ms
+# 2. REPEATABLE READ
+[A] BEGIN ISOLATION LEVEL REPEATABLE READ;
+[A] BEGIN
+[A] Time: 0.148 ms
+[B] BEGIN ISOLATION LEVEL REPEATABLE READ;
+[B] BEGIN
+[B] Time: 0.136 ms
+[A] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[A]  count
+[A] -------
+[A]      1
+[A] (1 row)
+[A] Time: 0.375 ms
+[B] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[B]  count
+[B] -------
+[B]      1
+[B] (1 row)
+[B] Time: 0.362 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (20, 'RR-A');
+[A] INSERT 0 1
+[A] Time: 0.417 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'RR-B');
+[B] INSERT 0 1
+[B] Time: 0.429 ms
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.580 ms
+[B] COMMIT;
+[B] COMMIT
+[B] Time: 1.772 ms
+[M] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[M]  count
+[M] -------
+[M]      3
+[M] (1 row)
+[M] Time: 0.366 ms
+[M] DELETE FROM invoices WHERE code LIKE 'RR-%';
+[M] DELETE 2
+[M] Time: 1.884 ms
+# 3. SERIALIZABLE
+[B] \set VERBOSITY verbose
+[A] BEGIN ISOLATION LEVEL SERIALIZABLE;
+[A] BEGIN
+[A] Time: 0.165 ms
+[B] BEGIN ISOLATION LEVEL SERIALIZABLE;
+[B] BEGIN
+[B] Time: 0.173 ms
+[A] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[A]  count
+[A] -------
+[A]      1
+[A] (1 row)
+[A] Time: 0.361 ms
+[B] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[B]  count
+[B] -------
+[B]      1
+[B] (1 row)
+[B] Time: 0.334 ms
+[M] SELECT a.application_name AS session, locktype, relation::regclass AS rel, page, tuple, mode FROM pg_locks l JOIN pg_stat_activity a USING (pid) WHERE mode = 'SIReadLock' ORDER BY 1, 2;
+[M]   session  | locktype |        rel        | page | tuple |    mode
+[M] -----------+----------+-------------------+------+-------+------------
+[M]  session_A | page     | idx_invoices_shop |    1 |       | SIReadLock
+[M]  session_A | tuple    | invoices          |    0 |     2 | SIReadLock
+[M]  session_B | page     | idx_invoices_shop |    1 |       | SIReadLock
+[M]  session_B | tuple    | invoices          |    0 |     2 | SIReadLock
+[M] (4 rows)
+[M] Time: 2.382 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (20, 'SE-A');
+[A] INSERT 0 1
+[A] Time: 0.399 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'SE-B');
+[B] INSERT 0 1
+[B] Time: 0.416 ms
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.639 ms
+[B] COMMIT;
+[B] ERROR:  40001: could not serialize access due to read/write dependencies among transactions
+[B] DETAIL:  Reason code: Canceled on identification as a pivot, during commit attempt.
+[B] HINT:  The transaction might succeed if retried.
+[B] LOCATION:  PreCommit_CheckForSerializationFailure, predicate.c:4662
+[B] Time: 0.223 ms
+[M] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[M]  count
+[M] -------
+[M]      2
+[M] (1 row)
+[M] Time: 0.352 ms
+[M] DELETE FROM invoices WHERE code LIKE 'SE-%';
+[M] DELETE 1
+[M] Time: 1.802 ms
+# 4. SERIALIZABLE chi o mot ben: khong bao ve duoc
+[A] BEGIN ISOLATION LEVEL SERIALIZABLE;
+[A] BEGIN
+[A] Time: 0.227 ms
+[B] BEGIN ISOLATION LEVEL READ COMMITTED;
+[B] BEGIN
+[B] Time: 0.149 ms
+[A] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[A]  count
+[A] -------
+[A]      1
+[A] (1 row)
+[A] Time: 0.343 ms
+[B] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[B]  count
+[B] -------
+[B]      1
+[B] (1 row)
+[B] Time: 0.295 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (20, 'MX-A');
+[A] INSERT 0 1
+[A] Time: 0.442 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'MX-B');
+[B] INSERT 0 1
+[B] Time: 0.556 ms
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.654 ms
+[B] COMMIT;
+[B] COMMIT
+[B] Time: 1.603 ms
+[M] SELECT count(*) FROM invoices WHERE shop_id = 20;
+[M]  count
+[M] -------
+[M]      3
+[M] (1 row)
+[M] Time: 0.354 ms

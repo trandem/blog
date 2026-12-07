@@ -1,0 +1,29 @@
+# 1. Hai request cung shop: INSERT hoa don roi FOR UPDATE dong shop
+A> BEGIN;
+A> INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-A');
+B> BEGIN;
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-B');
+M> SELECT * FROM pgrowlocks('shops');
+A> SELECT invoice_used FROM shops WHERE id = 20 FOR UPDATE;
+B> SELECT invoice_used FROM shops WHERE id = 20 FOR UPDATE;
+@sleep 1.5
+A> ROLLBACK;
+B> ROLLBACK;
+# 2. Doi FOR UPDATE thanh FOR NO KEY UPDATE
+A> BEGIN;
+A> INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-C');
+B> BEGIN;
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-D');
+A> SELECT invoice_used FROM shops WHERE id = 20 FOR NO KEY UPDATE;
+B> SELECT invoice_used FROM shops WHERE id = 20 FOR NO KEY UPDATE;
+A> COMMIT;
+B> COMMIT;
+# 3. Khoa shop truoc roi moi INSERT
+A> BEGIN;
+A> SELECT invoice_used FROM shops WHERE id = 20 FOR UPDATE;
+B> BEGIN;
+B> SELECT invoice_used FROM shops WHERE id = 20 FOR UPDATE;
+A> INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-E');
+A> COMMIT;
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-F');
+B> COMMIT;

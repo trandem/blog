@@ -1,0 +1,42 @@
+# 1. DO UPDATE co WHERE sai: khong sua nhung van khoa dong
+A> BEGIN;
+A> INSERT INTO invoices (shop_id, code, amount) VALUES (20, 'HD-02', 999) ON CONFLICT (code) DO UPDATE SET amount = EXCLUDED.amount WHERE invoices.amount < 0;
+M> SELECT * FROM pgrowlocks('invoices');
+A> ROLLBACK;
+# 2. DO NOTHING tren dong da commit: khong khoa
+A> BEGIN;
+A> INSERT INTO invoices (shop_id, code) VALUES (20, 'HD-02') ON CONFLICT (code) DO NOTHING;
+M> SELECT * FROM pgrowlocks('invoices');
+A> ROLLBACK;
+# 3. DO NOTHING trung voi dong chua commit: van phai cho
+A> BEGIN;
+A> INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-77');
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'HD-77') ON CONFLICT (code) DO NOTHING RETURNING id;
+M> SELECT application_name, wait_event_type, wait_event FROM pg_stat_activity WHERE application_name = 'session_B';
+A> COMMIT;
+# 4. DO UPDATE trung voi dong chua commit (READ COMMITTED): cho roi sua dong vua commit
+A> BEGIN;
+A> INSERT INTO invoices (shop_id, code, amount) VALUES (10, 'HD-76', 1);
+B> INSERT INTO invoices (shop_id, code, amount) VALUES (20, 'HD-76', 2) ON CONFLICT (code) DO UPDATE SET amount = invoices.amount + EXCLUDED.amount RETURNING id, shop_id, amount;
+A> COMMIT;
+# 5. Nhu 4 nhung o REPEATABLE READ
+B> \set VERBOSITY verbose
+B> BEGIN ISOLATION LEVEL REPEATABLE READ;
+B> SELECT count(*) FROM invoices;
+A> INSERT INTO invoices (shop_id, code, amount) VALUES (10, 'HD-75', 1);
+B> INSERT INTO invoices (shop_id, code, amount) VALUES (20, 'HD-75', 2) ON CONFLICT (code) DO UPDATE SET amount = EXCLUDED.amount;
+B> ROLLBACK;
+# 6. Trung o unique khac voi cot trong ON CONFLICT: van loi
+B> INSERT INTO invoices (id, shop_id, code) VALUES (1, 20, 'HD-MOI') ON CONFLICT (code) DO NOTHING;
+# 7. Mot cau co hai dong cung key
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'HD-02'), (20, 'HD-02') ON CONFLICT (code) DO UPDATE SET amount = 1;
+# 8. Upsert nguoc thu tu: deadlock
+A> BEGIN;
+A> INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-01') ON CONFLICT (code) DO UPDATE SET amount = 1;
+B> BEGIN;
+B> INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-03') ON CONFLICT (code) DO UPDATE SET amount = 1;
+A> INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-03') ON CONFLICT (code) DO UPDATE SET amount = 1;
+B> INSERT INTO invoices (shop_id, code) VALUES (10, 'HD-01') ON CONFLICT (code) DO UPDATE SET amount = 1;
+@sleep 1.5
+A> ROLLBACK;
+B> ROLLBACK;

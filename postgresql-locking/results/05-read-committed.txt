@@ -1,0 +1,94 @@
+# 1. Dong het khop sau khi cho: UPDATE 0, khong loi, va van giu khoa
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.142 ms
+[A] UPDATE invoices SET status = 'cancelled' WHERE id = 2;
+[A] UPDATE 1
+[A] Time: 1.105 ms
+[B] BEGIN;
+[B] BEGIN
+[B] Time: 0.173 ms
+[B] UPDATE invoices SET status = 'paid' WHERE id = 2 AND status = 'draft';
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.815 ms
+[B] UPDATE 0
+[B] Time: 403.182 ms
+[B] SELECT pg_current_xact_id_if_assigned();
+[B]  pg_current_xact_id_if_assigned
+[B] --------------------------------
+[B]                           36760
+[B] (1 row)
+[B] Time: 0.342 ms
+[M] SELECT * FROM pgrowlocks('invoices');
+[M]  locked_row | locker | multi |  xids   |         modes         |  pids
+[M] ------------+--------+-------+---------+-----------------------+--------
+[M]  (0,4)      |  36760 | f     | {36760} | {"For No Key Update"} | {3918}
+[M] (1 row)
+[M] Time: 1.197 ms
+[M] SELECT id FROM invoices WHERE id = 2 FOR UPDATE NOWAIT;
+[M] ERROR:  could not obtain lock on row in relation "invoices"
+[M] Time: 0.861 ms
+[B] COMMIT;
+[B] COMMIT
+[B] Time: 4.834 ms
+[M] SELECT id, status, amount FROM invoices WHERE id = 2;
+[M]  id |  status   | amount
+[M] ----+-----------+--------
+[M]   2 | cancelled |    200
+[M] (1 row)
+[M] Time: 0.345 ms
+# 2. Dong van khop sau khi cho: UPDATE 1, ghi len ban moi nhat
+[A] UPDATE invoices SET status = 'draft', amount = 300 WHERE id = 3;
+[A] UPDATE 1
+[A] Time: 1.729 ms
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.147 ms
+[A] UPDATE invoices SET amount = amount + 50 WHERE id = 3;
+[A] UPDATE 1
+[A] Time: 0.366 ms
+[B] UPDATE invoices SET status = 'paid' WHERE id = 3 AND status = 'draft';
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 5.058 ms
+[B] UPDATE 1
+[B] Time: 419.617 ms
+[M] SELECT id, status, amount FROM invoices WHERE id = 3;
+[M]  id | status | amount
+[M] ----+--------+--------
+[M]   3 | paid   |    350
+[M] (1 row)
+[M] Time: 0.341 ms
+# 3. Cau lenh den sau bo sot dong vua chuyen thanh khop (vi du website.hits trong tai lieu PostgreSQL)
+[M] UPDATE invoices SET amount = id * 100, status = 'draft';
+[M] UPDATE 3
+[M] Time: 2.396 ms
+[M] SELECT id, amount FROM invoices ORDER BY id;
+[M]  id | amount
+[M] ----+--------
+[M]   1 |    100
+[M]   2 |    200
+[M]   3 |    300
+[M] (3 rows)
+[M] Time: 0.570 ms
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.157 ms
+[A] UPDATE invoices SET amount = amount + 100;
+[A] UPDATE 3
+[A] Time: 0.291 ms
+[B] DELETE FROM invoices WHERE amount = 200;
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.702 ms
+[B] DELETE 0
+[B] Time: 404.390 ms
+[M] SELECT id, amount FROM invoices ORDER BY id;
+[M]  id | amount
+[M] ----+--------
+[M]   1 |    200
+[M]   2 |    300
+[M]   3 |    400
+[M] (3 rows)
+[M] Time: 0.319 ms

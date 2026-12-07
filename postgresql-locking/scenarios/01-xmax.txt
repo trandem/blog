@@ -1,0 +1,27 @@
+# 1. Truoc khi khoa: t_xmax = 0
+A> SELECT lp, t_ctid, t_xmin, t_xmax, (heap_tuple_infomask_flags(t_infomask, t_infomask2)).raw_flags FROM heap_page_items(get_raw_page('invoices', 0));
+# 2. Session A khoa id = 2 bang FOR UPDATE, khong sua gi, chua commit
+A> BEGIN;
+A> SELECT id FROM invoices WHERE id = 2 FOR UPDATE;
+A> SELECT pg_current_xact_id();
+B> SELECT id, shop_id, status, xmax FROM invoices ORDER BY id;
+B> SELECT lp, t_ctid, t_xmin, t_xmax, (heap_tuple_infomask_flags(t_infomask, t_infomask2)).raw_flags FROM heap_page_items(get_raw_page('invoices', 0));
+B> SELECT * FROM pgrowlocks('invoices');
+B> SELECT locktype, relation::regclass AS rel, page, tuple, mode, granted FROM pg_locks l JOIN pg_stat_activity a USING (pid) WHERE a.application_name = 'session_A' AND locktype <> 'virtualxid' ORDER BY 1, 2;
+# 3. A commit: xmax van con, nhung khong con chan ai
+A> COMMIT;
+B> SELECT id, xmax FROM invoices WHERE id = 2;
+B> SELECT id FROM invoices WHERE id = 2 FOR UPDATE NOWAIT;
+# 4. A khoa lai roi rollback
+A> BEGIN;
+A> SELECT id FROM invoices WHERE id = 3 FOR UPDATE;
+A> SELECT pg_current_xact_id();
+A> ROLLBACK;
+B> SELECT id, xmax FROM invoices WHERE id = 3;
+B> SELECT id FROM invoices WHERE id = 3 FOR UPDATE NOWAIT;
+# 5. UPDATE: ban cu co xmax va t_ctid tro sang ban moi
+A> BEGIN;
+A> UPDATE invoices SET status = 'paid' WHERE id = 2;
+A> SELECT pg_current_xact_id();
+B> SELECT lp, t_ctid, t_xmin, t_xmax, (heap_tuple_infomask_flags(t_infomask, t_infomask2)).raw_flags FROM heap_page_items(get_raw_page('invoices', 0));
+A> ROLLBACK;

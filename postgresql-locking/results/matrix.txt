@@ -1,0 +1,5 @@
+giu \ xin      | KEY SHARE     | SHARE         | NO KEY UPDATE | UPDATE        
+KEY SHARE      | duoc          | duoc          | duoc          | CHO           
+SHARE          | duoc          | duoc          | CHO           | CHO           
+NO KEY UPDATE  | duoc          | CHO           | CHO           | CHO           
+UPDATE         | CHO           | CHO           | CHO           | CHO           

@@ -1,0 +1,100 @@
+# 1. Hai request cung shop: INSERT hoa don roi FOR UPDATE dong shop
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.219 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-A');
+[A] INSERT 0 1
+[A] Time: 1.274 ms
+[B] BEGIN;
+[B] BEGIN
+[B] Time: 0.110 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-B');
+[B] INSERT 0 1
+[B] Time: 1.507 ms
+[M] SELECT * FROM pgrowlocks('shops');
+[M]  locked_row | locker | multi |     xids      |           modes           |    pids
+[M] ------------+--------+-------+---------------+---------------------------+-------------
+[M]  (0,2)      |   5073 | t     | {36852,36853} | {"Key Share","Key Share"} | {4597,4605}
+[M] (1 row)
+[M] Time: 1.032 ms
+[A] SELECT invoice_used FROM shops WHERE id = 20 FOR UPDATE;
+[B] SELECT invoice_used FROM shops WHERE id = 20 FOR UPDATE;
+[A] ERROR:  deadlock detected
+[A] DETAIL:  Process 4597 waits for ShareLock on transaction 36853; blocked by process 4605.
+[B]  invoice_used
+[A] Process 4605 waits for ShareLock on transaction 36852; blocked by process 4597.
+[B] --------------
+[B]             0
+[B] (1 row)
+[A] HINT:  See server log for query details.
+[B] Time: 599.566 ms
+[A] CONTEXT:  while locking tuple (0,2) in relation "shops"
+[A] Time: 1000.568 ms (00:01.001)
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.160 ms
+[B] ROLLBACK;
+[B] ROLLBACK
+[B] Time: 0.224 ms
+# 2. Doi FOR UPDATE thanh FOR NO KEY UPDATE
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.099 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-C');
+[A] INSERT 0 1
+[A] Time: 0.461 ms
+[B] BEGIN;
+[B] BEGIN
+[B] Time: 0.144 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-D');
+[B] INSERT 0 1
+[B] Time: 0.452 ms
+[A] SELECT invoice_used FROM shops WHERE id = 20 FOR NO KEY UPDATE;
+[A]  invoice_used
+[A] --------------
+[A]             0
+[A] (1 row)
+[A] Time: 0.511 ms
+[B] SELECT invoice_used FROM shops WHERE id = 20 FOR NO KEY UPDATE;
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 2.271 ms
+[B]  invoice_used
+[B] --------------
+[B]             0
+[B] (1 row)
+[B] Time: 403.517 ms
+[B] COMMIT;
+[B] COMMIT
+[B] Time: 1.718 ms
+# 3. Khoa shop truoc roi moi INSERT
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.166 ms
+[A] SELECT invoice_used FROM shops WHERE id = 20 FOR UPDATE;
+[A]  invoice_used
+[A] --------------
+[A]             0
+[A] (1 row)
+[A] Time: 0.351 ms
+[B] BEGIN;
+[B] BEGIN
+[B] Time: 0.160 ms
+[B] SELECT invoice_used FROM shops WHERE id = 20 FOR UPDATE;
+[A] INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-E');
+[A] INSERT 0 1
+[A] Time: 0.468 ms
+[A] COMMIT;
+[A] COMMIT
+[A] Time: 1.938 ms
+[B]  invoice_used
+[B] --------------
+[B]             0
+[B] (1 row)
+[B] Time: 804.453 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'DL-F');
+[B] INSERT 0 1
+[B] Time: 0.399 ms
+[B] COMMIT;
+[B] COMMIT
+[B] Time: 1.665 ms

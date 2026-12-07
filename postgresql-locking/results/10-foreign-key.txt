@@ -1,0 +1,114 @@
+# 1. INSERT dong con khoa dong cha bang FOR KEY SHARE
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.151 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (20, 'FK-1');
+[A] INSERT 0 1
+[A] Time: 1.528 ms
+[M] SELECT * FROM pgrowlocks('shops');
+[M]  locked_row | locker | multi |  xids   |       modes       |  pids
+[M] ------------+--------+-------+---------+-------------------+--------
+[M]  (0,2)      |  36834 | f     | {36834} | {"For Key Share"} | {4478}
+[M] (1 row)
+[M] Time: 0.938 ms
+# UPDATE cot thuong cua dong cha: khong cho
+[B] UPDATE shops SET invoice_used = invoice_used + 1 WHERE id = 20;
+[B] UPDATE 1
+[B] Time: 2.519 ms
+[B] SELECT id FROM shops WHERE id = 20 FOR NO KEY UPDATE NOWAIT;
+[B]  id
+[B] ----
+[B]  20
+[B] (1 row)
+[B] Time: 1.964 ms
+# FOR UPDATE dong cha: bi chan
+[B] SELECT id FROM shops WHERE id = 20 FOR UPDATE NOWAIT;
+[B] ERROR:  could not obtain lock on row in relation "shops"
+[B] Time: 0.518 ms
+# DELETE dong cha: bi chan
+[B] SET lock_timeout = '300ms';
+[B] Time: 0.225 ms
+[B] DELETE FROM shops WHERE id = 20;
+[B] ERROR:  canceling statement due to lock timeout
+[B] CONTEXT:  while deleting tuple (0,4) in relation "shops"
+[B] Time: 300.529 ms
+[B] UPDATE shops SET id = 21 WHERE id = 20;
+[B] ERROR:  canceling statement due to lock timeout
+[B] CONTEXT:  while updating tuple (0,4) in relation "shops"
+[B] Time: 300.550 ms
+[B] RESET lock_timeout;
+[B] RESET
+[B] Time: 0.128 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.231 ms
+# 2. FOR UPDATE dong cha chan moi INSERT dong con cua shop do
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.208 ms
+[A] SELECT id FROM shops WHERE id = 20 FOR UPDATE;
+[A]  id
+[A] ----
+[A]  20
+[A] (1 row)
+[A] Time: 0.405 ms
+[B] SET lock_timeout = '300ms';
+[B] Time: 0.214 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'FK-2');
+[B] ERROR:  canceling statement due to lock timeout
+[B] CONTEXT:  while locking tuple (0,4) in relation "shops"
+[B] SQL statement "SELECT 1 FROM ONLY "public"."shops" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+[B] Time: 301.010 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (10, 'FK-3');
+[B] INSERT 0 1
+[B] Time: 1.776 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.156 ms
+# 3. FOR NO KEY UPDATE thi khong chan
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.161 ms
+[A] SELECT id FROM shops WHERE id = 20 FOR NO KEY UPDATE;
+[A]  id
+[A] ----
+[A]  20
+[A] (1 row)
+[A] Time: 0.420 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'FK-4');
+[B] INSERT 0 1
+[B] Time: 1.782 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.232 ms
+# 4. Nhieu transaction cung giu mot dong: multixact
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.129 ms
+[A] INSERT INTO invoices (shop_id, code) VALUES (30, 'FK-5');
+[A] INSERT 0 1
+[A] Time: 0.502 ms
+[B] BEGIN;
+[B] BEGIN
+[B] Time: 0.232 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (30, 'FK-6');
+[B] INSERT 0 1
+[B] Time: 0.465 ms
+[M] SELECT id, xmax FROM shops WHERE id = 30;
+[M]  id | xmax
+[M] ----+------
+[M]  30 | 5072
+[M] (1 row)
+[M] Time: 0.598 ms
+[M] SELECT * FROM pgrowlocks('shops');
+[M]  locked_row | locker | multi |     xids      |           modes           |    pids
+[M] ------------+--------+-------+---------------+---------------------------+-------------
+[M]  (0,3)      |   5072 | t     | {36844,36845} | {"Key Share","Key Share"} | {4478,4501}
+[M] (1 row)
+[M] Time: 0.349 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.198 ms
+[B] ROLLBACK;
+[B] ROLLBACK
+[B] Time: 0.186 ms
