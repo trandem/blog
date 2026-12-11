@@ -1,0 +1,166 @@
+# Nhin truc tiep thu tu khoa: session Z giu san id = 5, session A bi dung lai o id = 5,
+# luc ay pgrowlocks cho biet A da kip khoa nhung dong nao.
+[S] DROP TABLE IF EXISTS stock;
+[S] DROP TABLE
+[S] Time: 2.974 ms
+[S] CREATE TABLE stock (id int PRIMARY KEY, shop_id int NOT NULL, qty int NOT NULL) WITH (autovacuum_enabled = off);
+[S] CREATE TABLE
+[S] Time: 5.459 ms
+[S] INSERT INTO stock SELECT n, 7, 0 FROM generate_series(1, 5) n;
+[S] INSERT 0 5
+[S] Time: 2.119 ms
+[S] UPDATE stock SET qty = qty + 1 WHERE id = 2;
+[S] UPDATE 1
+[S] Time: 1.991 ms
+[S] UPDATE stock SET qty = qty + 1 WHERE id = 1;
+[S] UPDATE 1
+[S] Time: 1.778 ms
+[S] ANALYZE stock;
+[S] ANALYZE
+[S] Time: 2.019 ms
+# Thu tu vat ly cua 5 dong (theo ctid): 3, 4, 5, 2, 1
+[S] SELECT ctid, id FROM stock;
+[S]  ctid  | id
+[S] -------+----
+[S]  (0,3) |  3
+[S]  (0,4) |  4
+[S]  (0,5) |  5
+[S]  (0,6) |  2
+[S]  (0,7) |  1
+[S] (5 rows)
+[S] Time: 0.462 ms
+# --- Ca 1: planner chon Seq Scan. Du doan: khoa 3, 4 roi dung o 5; chua dung toi 2 va 1.
+[A] EXPLAIN (COSTS OFF) UPDATE stock SET qty = qty + 1 WHERE id IN (1, 2, 3, 4, 5);
+[A]                       QUERY PLAN
+[A] -------------------------------------------------------
+[A]  Update on stock
+[A]    ->  Seq Scan on stock
+[A]          Filter: (id = ANY ('{1,2,3,4,5}'::integer[]))
+[A] (3 rows)
+[A] Time: 1.096 ms
+[Z] BEGIN;
+[Z] BEGIN
+[Z] Time: 0.271 ms
+[Z] SELECT id FROM stock WHERE id = 5 FOR UPDATE;
+[Z]  id
+[Z] ----
+[Z]   5
+[Z] (1 row)
+[Z] Time: 0.831 ms
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.191 ms
+[A] UPDATE stock SET qty = qty + 1 WHERE id IN (1, 2, 3, 4, 5);
+[S] SELECT s.id, r.modes, a.application_name FROM pgrowlocks('stock') r JOIN stock s ON s.ctid = r.locked_row JOIN pg_stat_activity a ON a.pid = r.pids[1] ORDER BY s.id;
+[S]  id |       modes       | application_name
+[S] ----+-------------------+------------------
+[S]   3 | {"No Key Update"} | session_A
+[S]   4 | {"No Key Update"} | session_A
+[S]   5 | {"For Update"}    | session_Z
+[S] (3 rows)
+[S] Time: 1.881 ms
+[Z] ROLLBACK;
+[Z] ROLLBACK
+[Z] Time: 0.236 ms
+[A] UPDATE 5
+[A] Time: 802.851 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.216 ms
+# --- Ca 2: ep planner di Index Scan theo id. Du doan: khoa 1, 2, 3, 4 roi dung o 5.
+[A] SET enable_seqscan = off;
+[A] Time: 0.153 ms
+[A] SET enable_bitmapscan = off;
+[A] Time: 0.190 ms
+[A] EXPLAIN (COSTS OFF) UPDATE stock SET qty = qty + 1 WHERE id IN (1, 2, 3, 4, 5);
+[A]                         QUERY PLAN
+[A] -----------------------------------------------------------
+[A]  Update on stock
+[A]    ->  Index Scan using stock_pkey on stock
+[A]          Index Cond: (id = ANY ('{1,2,3,4,5}'::integer[]))
+[A] (3 rows)
+[A] Time: 0.527 ms
+[Z] BEGIN;
+[Z] BEGIN
+[Z] Time: 0.174 ms
+[Z] SELECT id FROM stock WHERE id = 5 FOR UPDATE;
+[Z]  id
+[Z] ----
+[Z]   5
+[Z] (1 row)
+[Z] Time: 0.337 ms
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.217 ms
+[A] UPDATE stock SET qty = qty + 1 WHERE id IN (1, 2, 3, 4, 5);
+[S] SELECT s.id, r.modes, a.application_name FROM pgrowlocks('stock') r JOIN stock s ON s.ctid = r.locked_row JOIN pg_stat_activity a ON a.pid = r.pids[1] ORDER BY s.id;
+[S]  id |       modes       | application_name
+[S] ----+-------------------+------------------
+[S]   1 | {"No Key Update"} | session_A
+[S]   2 | {"No Key Update"} | session_A
+[S]   3 | {"No Key Update"} | session_A
+[S]   4 | {"No Key Update"} | session_A
+[S]   5 | {"For Update"}    | session_Z
+[S] (5 rows)
+[S] Time: 0.912 ms
+[Z] ROLLBACK;
+[Z] ROLLBACK
+[Z] Time: 0.228 ms
+[A] UPDATE 5
+[A] Time: 802.832 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.184 ms
+[A] RESET enable_seqscan;
+[A] RESET
+[A] Time: 0.181 ms
+[A] RESET enable_bitmapscan;
+[A] RESET
+[A] Time: 0.221 ms
+# --- Ca 3: SELECT ... ORDER BY id FOR NO KEY UPDATE, van Seq Scan. Z giu id = 3. Du doan: khoa 1, 2 roi dung o 3.
+[A] EXPLAIN (COSTS OFF) SELECT id FROM stock WHERE shop_id = 7 ORDER BY id FOR NO KEY UPDATE;
+[A]              QUERY PLAN
+[A] -------------------------------------
+[A]  LockRows
+[A]    ->  Sort
+[A]          Sort Key: id
+[A]          ->  Seq Scan on stock
+[A]                Filter: (shop_id = 7)
+[A] (5 rows)
+[A] Time: 0.468 ms
+[Z] BEGIN;
+[Z] BEGIN
+[Z] Time: 0.137 ms
+[Z] SELECT id FROM stock WHERE id = 3 FOR UPDATE;
+[Z]  id
+[Z] ----
+[Z]   3
+[Z] (1 row)
+[Z] Time: 0.347 ms
+[A] BEGIN;
+[A] BEGIN
+[A] Time: 0.133 ms
+[A] SELECT id FROM stock WHERE shop_id = 7 ORDER BY id FOR NO KEY UPDATE;
+[S] SELECT s.id, r.modes, a.application_name FROM pgrowlocks('stock') r JOIN stock s ON s.ctid = r.locked_row JOIN pg_stat_activity a ON a.pid = r.pids[1] ORDER BY s.id;
+[S]  id |         modes         | application_name
+[S] ----+-----------------------+------------------
+[S]   1 | {"For No Key Update"} | session_A
+[S]   2 | {"For No Key Update"} | session_A
+[S]   3 | {"For Update"}        | session_Z
+[S] (3 rows)
+[S] Time: 0.794 ms
+[Z] ROLLBACK;
+[Z] ROLLBACK
+[Z] Time: 0.258 ms
+[A]  id
+[A] ----
+[A]   1
+[A]   2
+[A]   3
+[A]   4
+[A]   5
+[A] (5 rows)
+[A] Time: 803.044 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.184 ms

@@ -1,0 +1,16 @@
+{
+  "connector.class": "lab.bai4.MiniCdcSourceConnector",
+  "tasks.max": "1",
+  "mysql.host": "mysql",
+  "mysql.port": "3306",
+  "mysql.user": "debezium",
+  "mysql.password": "dbz",
+  "mysql.server.id": "187000",
+  "table": "shop.bench",
+  "topic": "minicdc.shop.bench",
+  "producer.count": "4",
+  "producer.bootstrap.servers": "kafka:9092",
+  "producer.acks": "all",
+  "producer.enable.idempotence": "false",
+  "producer.max.in.flight.requests.per.connection": "1"
+}

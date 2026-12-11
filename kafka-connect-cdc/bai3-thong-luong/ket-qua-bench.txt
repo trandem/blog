@@ -1,0 +1,63 @@
+qdisc netem 8008: root refcnt 2 limit 1000 delay 5ms
+   default-p1 run 1: 100000 message sau 136 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=default-p1 run=1 messages=100000 span_ms=135603 msg_per_s=737
+   default run 1: 100000 message sau 25 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=default   run=1 messages=100000 span_ms=24117 msg_per_s=4146
+   inflight5 run 1: 100000 message sau 25 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=inflight5 run=1 messages=100000 span_ms=22252 msg_per_s=4493
+   batch256k run 1: 100000 message sau 21 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=batch256k run=1 messages=100000 span_ms=23458 msg_per_s=4262
+   both run 1: 100000 message sau 20 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=both      run=1 messages=100000 span_ms=21299 msg_per_s=4695
+   default-p1 run 2: 100000 message sau 137 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=default-p1 run=2 messages=100000 span_ms=136721 msg_per_s=731
+   default run 2: 100000 message sau 24 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=default   run=2 messages=100000 span_ms=24251 msg_per_s=4123
+   inflight5 run 2: 100000 message sau 24 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=inflight5 run=2 messages=100000 span_ms=22301 msg_per_s=4484
+   batch256k run 2: 100000 message sau 25 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=batch256k run=2 messages=100000 span_ms=22886 msg_per_s=4369
+   both run 2: 100000 message sau 25 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=both      run=2 messages=100000 span_ms=22051 msg_per_s=4534
+   default-p1 run 3: 100000 message sau 137 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=default-p1 run=3 messages=100000 span_ms=136533 msg_per_s=732
+   default run 3: 100000 message sau 24 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=default   run=3 messages=100000 span_ms=24636 msg_per_s=4059
+   inflight5 run 3: 100000 message sau 25 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=inflight5 run=3 messages=100000 span_ms=22729 msg_per_s=4399
+   batch256k run 3: 100000 message sau 24 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=batch256k run=3 messages=100000 span_ms=23563 msg_per_s=4243
+   both run 3: 100000 message sau 20 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=5ms variant=both      run=3 messages=100000 span_ms=21591 msg_per_s=4631
+qdisc noqueue 0: root refcnt 2 
+   default-p1 run 1: 100000 message sau 10 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=default-p1 run=1 messages=100000 span_ms=10439 msg_per_s=9579
+   default run 1: 100000 message sau 5 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=default   run=1 messages=100000 span_ms=3622 msg_per_s=27609
+   inflight5 run 1: 100000 message sau 5 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=inflight5 run=1 messages=100000 span_ms=4150 msg_per_s=24096
+   batch256k run 1: 100000 message sau 5 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=batch256k run=1 messages=100000 span_ms=4119 msg_per_s=24277
+   both run 1: 100000 message sau 5 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=both      run=1 messages=100000 span_ms=3265 msg_per_s=30627
+   default-p1 run 2: 100000 message sau 10 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=default-p1 run=2 messages=100000 span_ms=10055 msg_per_s=9945
+   default run 2: 100000 message sau 6 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=default   run=2 messages=100000 span_ms=4027 msg_per_s=24832
+   inflight5 run 2: 100000 message sau 5 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=inflight5 run=2 messages=100000 span_ms=3690 msg_per_s=27100
+   batch256k run 2: 100000 message sau 4 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=batch256k run=2 messages=100000 span_ms=4513 msg_per_s=22158
+   both run 2: 100000 message sau 5 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=both      run=2 messages=100000 span_ms=4192 msg_per_s=23854
+   default-p1 run 3: 100000 message sau 10 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=default-p1 run=3 messages=100000 span_ms=9586 msg_per_s=10431
+   default run 3: 100000 message sau 5 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=default   run=3 messages=100000 span_ms=4080 msg_per_s=24509
+   inflight5 run 3: 100000 message sau 5 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=inflight5 run=3 messages=100000 span_ms=3735 msg_per_s=26773
+   batch256k run 3: 100000 message sau 5 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=batch256k run=3 messages=100000 span_ms=4089 msg_per_s=24455
+   both run 3: 100000 message sau 5 giay, OUT_OF_ORDER_SEQUENCE_NUMBER: 0
+delay=0ms variant=both      run=3 messages=100000 span_ms=3935 msg_per_s=25412
+ALLDONE

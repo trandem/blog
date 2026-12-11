@@ -1,0 +1,101 @@
+# Cung mot cau UPDATE o ba isolation level: dong nao bi khoa, che do nao?
+[A] BEGIN ISOLATION LEVEL READ COMMITTED;
+[A] BEGIN
+[A] Time: 0.148 ms
+[A] UPDATE invoices SET status = 'paid' WHERE amount = 200;
+[A] UPDATE 1
+[A] Time: 0.987 ms
+[M] SELECT locked_row, modes FROM pgrowlocks('invoices');
+[M]  locked_row |       modes
+[M] ------------+-------------------
+[M]  (0,2)      | {"No Key Update"}
+[M] (1 row)
+[M] Time: 1.193 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.204 ms
+[A] BEGIN ISOLATION LEVEL REPEATABLE READ;
+[A] BEGIN
+[A] Time: 0.164 ms
+[A] UPDATE invoices SET status = 'paid' WHERE amount = 200;
+[A] UPDATE 1
+[A] Time: 0.336 ms
+[M] SELECT locked_row, modes FROM pgrowlocks('invoices');
+[M]  locked_row |       modes
+[M] ------------+-------------------
+[M]  (0,2)      | {"No Key Update"}
+[M] (1 row)
+[M] Time: 0.310 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.159 ms
+[A] BEGIN ISOLATION LEVEL SERIALIZABLE;
+[A] BEGIN
+[A] Time: 0.139 ms
+[A] UPDATE invoices SET status = 'paid' WHERE amount = 200;
+[A] UPDATE 1
+[A] Time: 0.380 ms
+[M] SELECT locked_row, modes FROM pgrowlocks('invoices');
+[M]  locked_row |       modes
+[M] ------------+-------------------
+[M]  (0,2)      | {"No Key Update"}
+[M] (1 row)
+[M] Time: 0.314 ms
+[M] SELECT locktype, relation::regclass AS rel, page, tuple, mode FROM pg_locks l JOIN pg_stat_activity a USING (pid) WHERE a.application_name = 'session_A' AND (mode = 'SIReadLock' OR locktype IN ('tuple', 'page'));
+[M]  locktype |   rel    | page | tuple |    mode
+[M] ----------+----------+------+-------+------------
+[M]  relation | invoices |      |       | SIReadLock
+[M] (1 row)
+[M] Time: 1.957 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.173 ms
+# Khoa ca tap dong cua shop 20 bang FOR UPDATE roi thu chen dong moi vao tap do, o ba muc
+[A] BEGIN ISOLATION LEVEL READ COMMITTED;
+[A] BEGIN
+[A] Time: 0.232 ms
+[A] SELECT id FROM invoices WHERE shop_id = 20 FOR UPDATE;
+[A]  id
+[A] ----
+[A]   2
+[A] (1 row)
+[A] Time: 0.324 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'G-RC');
+[B] INSERT 0 1
+[B] Time: 2.536 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.187 ms
+[A] BEGIN ISOLATION LEVEL REPEATABLE READ;
+[A] BEGIN
+[A] Time: 0.130 ms
+[A] SELECT id FROM invoices WHERE shop_id = 20 FOR UPDATE;
+[A]  id
+[A] ----
+[A]   2
+[A]   4
+[A] (2 rows)
+[A] Time: 0.484 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'G-RR');
+[B] INSERT 0 1
+[B] Time: 1.776 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.189 ms
+[A] BEGIN ISOLATION LEVEL SERIALIZABLE;
+[A] BEGIN
+[A] Time: 0.175 ms
+[A] SELECT id FROM invoices WHERE shop_id = 20 FOR UPDATE;
+[A]  id
+[A] ----
+[A]   2
+[A]   4
+[A]   5
+[A] (3 rows)
+[A] Time: 0.462 ms
+[B] INSERT INTO invoices (shop_id, code) VALUES (20, 'G-SE');
+[B] INSERT 0 1
+[B] Time: 1.775 ms
+[A] ROLLBACK;
+[A] ROLLBACK
+[A] Time: 0.184 ms

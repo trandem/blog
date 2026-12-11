@@ -1,0 +1,31 @@
+NOTICE:  extension "pg_walinspect" already exists, skipping
+File cua bang invoices   : base/16384/26333
+Dong id = 2 bat dau o byte: 8080 (4 byte dau la xmin, 4 byte sau la xmax)
+
+== Buoc 1. Chua ai khoa
+tren disk: xmin = 47051, xmax = 0
+tren RAM : xmin = 47051, xmax = 0
+
+== Buoc 2. Session A chay SELECT ... FOR UPDATE tren id = 2, KHONG sua du lieu, chua commit
+tren RAM : xmin = 47051, xmax = 47052
+tren disk: xmin = 47051, xmax = 0     <- chua ghi xuong
+
+== Buoc 3. WAL da co ban ghi khoa
+  xid  |  rm  | record_type | len |                                   description                                    
+-------+------+-------------+-----+----------------------------------------------------------------------------------
+ 47052 | Heap | LOCK        | 263 | xmax: 47052, off: 2, infobits: [LOCK_ONLY, EXCL_LOCK, KEYS_UPDATED], flags: 0x00
+(1 row)
+
+== Buoc 4. Sau CHECKPOINT (PostgreSQL ghi page tu RAM xuong disk), A van chua commit
+tren RAM : xmin = 47051, xmax = 47052
+tren disk: xmin = 47051, xmax = 47052
+
+== Buoc 5. Trang thai transaction 47052 (doc tu pg_xact) khi A con mo
+pg_xact_status = in progress
+[A] 2
+[A] transaction ID cua A = 47052
+
+== Buoc 6. A da ROLLBACK
+tren RAM : xmin = 47051, xmax = 47052
+pg_xact_status = aborted
+xin khoa NOWAIT: id = 2 (khoa duoc ngay)

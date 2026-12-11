@@ -1,0 +1,27 @@
+# Cung mot cau UPDATE o ba isolation level: dong nao bi khoa, che do nao?
+A> BEGIN ISOLATION LEVEL READ COMMITTED;
+A> UPDATE invoices SET status = 'paid' WHERE amount = 200;
+M> SELECT locked_row, modes FROM pgrowlocks('invoices');
+A> ROLLBACK;
+A> BEGIN ISOLATION LEVEL REPEATABLE READ;
+A> UPDATE invoices SET status = 'paid' WHERE amount = 200;
+M> SELECT locked_row, modes FROM pgrowlocks('invoices');
+A> ROLLBACK;
+A> BEGIN ISOLATION LEVEL SERIALIZABLE;
+A> UPDATE invoices SET status = 'paid' WHERE amount = 200;
+M> SELECT locked_row, modes FROM pgrowlocks('invoices');
+M> SELECT locktype, relation::regclass AS rel, page, tuple, mode FROM pg_locks l JOIN pg_stat_activity a USING (pid) WHERE a.application_name = 'session_A' AND (mode = 'SIReadLock' OR locktype IN ('tuple', 'page'));
+A> ROLLBACK;
+# Khoa ca tap dong cua shop 20 bang FOR UPDATE roi thu chen dong moi vao tap do, o ba muc
+A> BEGIN ISOLATION LEVEL READ COMMITTED;
+A> SELECT id FROM invoices WHERE shop_id = 20 FOR UPDATE;
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'G-RC');
+A> ROLLBACK;
+A> BEGIN ISOLATION LEVEL REPEATABLE READ;
+A> SELECT id FROM invoices WHERE shop_id = 20 FOR UPDATE;
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'G-RR');
+A> ROLLBACK;
+A> BEGIN ISOLATION LEVEL SERIALIZABLE;
+A> SELECT id FROM invoices WHERE shop_id = 20 FOR UPDATE;
+B> INSERT INTO invoices (shop_id, code) VALUES (20, 'G-SE');
+A> ROLLBACK;

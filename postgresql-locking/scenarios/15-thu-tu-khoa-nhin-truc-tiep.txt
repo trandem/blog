@@ -1,0 +1,41 @@
+# Nhin truc tiep thu tu khoa: session Z giu san id = 5, session A bi dung lai o id = 5,
+# luc ay pgrowlocks cho biet A da kip khoa nhung dong nao.
+S> DROP TABLE IF EXISTS stock;
+S> CREATE TABLE stock (id int PRIMARY KEY, shop_id int NOT NULL, qty int NOT NULL) WITH (autovacuum_enabled = off);
+S> INSERT INTO stock SELECT n, 7, 0 FROM generate_series(1, 5) n;
+S> UPDATE stock SET qty = qty + 1 WHERE id = 2;
+S> UPDATE stock SET qty = qty + 1 WHERE id = 1;
+S> ANALYZE stock;
+# Thu tu vat ly cua 5 dong (theo ctid): 3, 4, 5, 2, 1
+S> SELECT ctid, id FROM stock;
+# --- Ca 1: planner chon Seq Scan. Du doan: khoa 3, 4 roi dung o 5; chua dung toi 2 va 1.
+A> EXPLAIN (COSTS OFF) UPDATE stock SET qty = qty + 1 WHERE id IN (1, 2, 3, 4, 5);
+Z> BEGIN;
+Z> SELECT id FROM stock WHERE id = 5 FOR UPDATE;
+A> BEGIN;
+A> UPDATE stock SET qty = qty + 1 WHERE id IN (1, 2, 3, 4, 5);
+S> SELECT s.id, r.modes, a.application_name FROM pgrowlocks('stock') r JOIN stock s ON s.ctid = r.locked_row JOIN pg_stat_activity a ON a.pid = r.pids[1] ORDER BY s.id;
+Z> ROLLBACK;
+A> ROLLBACK;
+# --- Ca 2: ep planner di Index Scan theo id. Du doan: khoa 1, 2, 3, 4 roi dung o 5.
+A> SET enable_seqscan = off;
+A> SET enable_bitmapscan = off;
+A> EXPLAIN (COSTS OFF) UPDATE stock SET qty = qty + 1 WHERE id IN (1, 2, 3, 4, 5);
+Z> BEGIN;
+Z> SELECT id FROM stock WHERE id = 5 FOR UPDATE;
+A> BEGIN;
+A> UPDATE stock SET qty = qty + 1 WHERE id IN (1, 2, 3, 4, 5);
+S> SELECT s.id, r.modes, a.application_name FROM pgrowlocks('stock') r JOIN stock s ON s.ctid = r.locked_row JOIN pg_stat_activity a ON a.pid = r.pids[1] ORDER BY s.id;
+Z> ROLLBACK;
+A> ROLLBACK;
+A> RESET enable_seqscan;
+A> RESET enable_bitmapscan;
+# --- Ca 3: SELECT ... ORDER BY id FOR NO KEY UPDATE, van Seq Scan. Z giu id = 3. Du doan: khoa 1, 2 roi dung o 3.
+A> EXPLAIN (COSTS OFF) SELECT id FROM stock WHERE shop_id = 7 ORDER BY id FOR NO KEY UPDATE;
+Z> BEGIN;
+Z> SELECT id FROM stock WHERE id = 3 FOR UPDATE;
+A> BEGIN;
+A> SELECT id FROM stock WHERE shop_id = 7 ORDER BY id FOR NO KEY UPDATE;
+S> SELECT s.id, r.modes, a.application_name FROM pgrowlocks('stock') r JOIN stock s ON s.ctid = r.locked_row JOIN pg_stat_activity a ON a.pid = r.pids[1] ORDER BY s.id;
+Z> ROLLBACK;
+A> ROLLBACK;

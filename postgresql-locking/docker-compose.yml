@@ -12,3 +12,18 @@ services:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U demo -d demo"]
       interval: 2s
       retries: 30
+
+  # Chi dung cho mysql-compare.sh: docker compose --profile mysql up -d --wait mysql
+  mysql:
+    image: mysql:8.0.41
+    profiles: ["mysql"]
+    command: ["--skip-log-bin"]
+    environment:
+      MYSQL_ROOT_PASSWORD: demo
+      MYSQL_DATABASE: demo
+    tmpfs:
+      - /var/lib/mysql:size=900m
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -uroot -pdemo -e 'SELECT 1' demo"]
+      interval: 2s
+      retries: 60

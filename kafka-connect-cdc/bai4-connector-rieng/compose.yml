@@ -1,0 +1,8 @@
+# Ghi de service connect de dung image co plugin minicdc. Chay tu thu muc kafka-connect-cdc:
+#   docker compose -f docker-compose.yml -f bai4-connector-rieng/compose.yml up -d --build --wait
+services:
+  connect:
+    image: minicdc-connect:1.0
+    build:
+      context: ./bai4-connector-rieng
+      dockerfile: Dockerfile

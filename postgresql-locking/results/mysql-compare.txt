@@ -1,0 +1,77 @@
+== M1. Gia tri mac dinh
++--------+--------------------+------------------------+
+| ban    | isolation_mac_dinh | lock_wait_timeout_giay |
++--------+--------------------+------------------------+
+| 8.0.41 | REPEATABLE-READ    |                     50 |
++--------+--------------------+------------------------+
+== M2. REPEATABLE READ, UPDATE theo cot khong index (khop dung 1 dong): so dong bi khoa
++------------+-----------+------------------------+
+| INDEX_NAME | LOCK_MODE | LOCK_DATA              |
++------------+-----------+------------------------+
+| PRIMARY    | X         | supremum pseudo-record |
+| PRIMARY    | X         | 1                      |
+| PRIMARY    | X         | 2                      |
+| PRIMARY    | X         | 3                      |
++------------+-----------+------------------------+
+ERROR 1205 (HY000) at line 1: Lock wait timeout exceeded; try restarting transaction
+== M3. REPEATABLE READ, UPDATE shop 20 chan shop 15 them hoa don (gap lock)
+ERROR 1205 (HY000) at line 1: Lock wait timeout exceeded; try restarting transaction
+== M4. Loi trung key co huy ca transaction khong
+ERROR 1062 (23000) at line 3: Duplicate entry 'HD-01' for key 'invoices.code'
++----+--------+
+| id | amount |
++----+--------+
+|  1 |    999 |
+|  2 |    200 |
+|  3 |    888 |
++----+--------+
+== M5. REPEATABLE READ, UPDATE dong vua bi transaction khac sua va commit
++----+--------+----------------+
+| id | status | amount_luc_dau |
++----+--------+----------------+
+|  2 | draft  |            200 |
++----+--------+----------------+
++----------+
++----------+
+|        0 |
++----------+
++----------------+
+| so_dong_bi_sua |
++----------------+
+|              1 |
++----------------+
++----+--------+-------------------+
+| id | status | amount_sau_update |
++----+--------+-------------------+
+|  2 | paid   |               250 |
++----+--------+-------------------+
+== M6. SERIALIZABLE, SELECT thuong co lay khoa khong
++------------+---------------+-----------+
+| INDEX_NAME | LOCK_MODE     | LOCK_DATA |
++------------+---------------+-----------+
+| PRIMARY    | S,REC_NOT_GAP | 2         |
++------------+---------------+-----------+
+ERROR 1205 (HY000) at line 1: Lock wait timeout exceeded; try restarting transaction
+== M7. Cau UPDATE stock theo shop_id: 8 client x 250 cau, 4 shop
++------------+---------+----------+----------+
+| Table      | Op      | Msg_type | Msg_text |
++------------+---------+----------+----------+
+| demo.stock | analyze | status   | OK       |
++------------+---------+----------+----------+
++----+-------------+-------+------------+-------+----------------+----------------+---------+-------+------+----------+-------------+
+| id | select_type | table | partitions | type  | possible_keys  | key            | key_len | ref   | rows | filtered | Extra       |
++----+-------------+-------+------------+-------+----------------+----------------+---------+-------+------+----------+-------------+
+|  1 | UPDATE      | stock | NULL       | range | idx_stock_shop | idx_stock_shop | 4       | const |   50 |   100.00 | Using where |
++----+-------------+-------+------------+-------+----------------+----------------+---------+-------+------+----------+-------------+
+REPEATABLE READ, lan 1: deadlock 0/2000
+kiem tra: so cau thanh cong = 2000
+REPEATABLE READ, lan 2: deadlock 0/2000
+kiem tra: so cau thanh cong = 2000
+REPEATABLE READ, lan 3: deadlock 0/2000
+kiem tra: so cau thanh cong = 2000
+READ COMMITTED, lan 1: deadlock 0/2000
+kiem tra: so cau thanh cong = 2000
+READ COMMITTED, lan 2: deadlock 0/2000
+kiem tra: so cau thanh cong = 2000
+READ COMMITTED, lan 3: deadlock 0/2000
+kiem tra: so cau thanh cong = 2000

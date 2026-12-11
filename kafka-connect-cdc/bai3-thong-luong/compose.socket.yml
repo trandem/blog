@@ -1,0 +1,7 @@
+# Broker khong dat co dinh bo dem socket nhan (mac dinh Kafka dat 102400 byte), de he dieu hanh tu noi
+# cua so TCP. Dung cho thi nghiem "socket buffer" cua bai 3. Chay tu thu muc kafka-connect-cdc:
+#   docker compose -f docker-compose.yml -f bai3-thong-luong/compose.socket.yml up -d --wait kafka
+services:
+  kafka:
+    environment:
+      KAFKA_SOCKET_RECEIVE_BUFFER_BYTES: -1

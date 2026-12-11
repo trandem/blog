@@ -1,0 +1,25 @@
+K1 bitmap (lan 1)      | Bitmap Heap Scan                       | deadlock  19/200 | tps    15 | dong sang page khac: 3246
+K2 index-tid (lan 1)   | Index Scan using idx_stock_shop        | deadlock  21/200 | tps    10 | dong sang page khac: 3234
+K3 index-id (lan 1)    | Index Scan using idx_stock_shop        | deadlock   0/200 | tps  1075 | dong sang page khac: 2245
+K4 fillfactor 10 (lan 1) | Bitmap Heap Scan                       | deadlock   0/200 | tps  1321 | dong sang page khac: 4
+K5 ORDER BY id (lan 1) | Bitmap Heap Scan                       | deadlock   0/200 | tps  1181 | dong sang page khac: 1910
+K1 bitmap (lan 2)      | Bitmap Heap Scan                       | deadlock  30/200 | tps     7 | dong sang page khac: 3178
+K2 index-tid (lan 2)   | Index Scan using idx_stock_shop        | deadlock  22/200 | tps     9 | dong sang page khac: 2917
+K3 index-id (lan 2)    | Index Scan using idx_stock_shop        | deadlock   0/200 | tps   991 | dong sang page khac: 2888
+K4 fillfactor 10 (lan 2) | Bitmap Heap Scan                       | deadlock   0/200 | tps  1022 | dong sang page khac: 0
+K5 ORDER BY id (lan 2) | Bitmap Heap Scan                       | deadlock   0/200 | tps   965 | dong sang page khac: 2308
+K1 bitmap (lan 3)      | Bitmap Heap Scan                       | deadlock  28/200 | tps     7 | dong sang page khac: 3328
+K2 index-tid (lan 3)   | Index Scan using idx_stock_shop        | deadlock  25/200 | tps     9 | dong sang page khac: 3084
+K3 index-id (lan 3)    | Index Scan using idx_stock_shop        | deadlock   0/200 | tps  1086 | dong sang page khac: 2430
+K4 fillfactor 10 (lan 3) | Bitmap Heap Scan                       | deadlock   1/200 | tps   168 | dong sang page khac: 4
+K5 ORDER BY id (lan 3) | Bitmap Heap Scan                       | deadlock   0/200 | tps  1103 | dong sang page khac: 2064
+K1 bitmap (lan 4)      | Bitmap Heap Scan                       | deadlock  24/200 | tps     8 | dong sang page khac: 3507
+K2 index-tid (lan 4)   | Index Scan using idx_stock_shop        | deadlock  31/200 | tps     6 | dong sang page khac: 3722
+K3 index-id (lan 4)    | Index Scan using idx_stock_shop        | deadlock   0/200 | tps  1106 | dong sang page khac: 3096
+K4 fillfactor 10 (lan 4) | Bitmap Heap Scan                       | deadlock   3/200 | tps    62 | dong sang page khac: 4
+K5 ORDER BY id (lan 4) | Bitmap Heap Scan                       | deadlock   0/200 | tps   652 | dong sang page khac: 2689
+K1 bitmap (lan 5)      | Bitmap Heap Scan                       | deadlock  20/200 | tps    12 | dong sang page khac: 3615
+K2 index-tid (lan 5)   | Index Scan using idx_stock_shop        | deadlock  21/200 | tps    10 | dong sang page khac: 3716
+K3 index-id (lan 5)    | Index Scan using idx_stock_shop        | deadlock   0/200 | tps  1072 | dong sang page khac: 2784
+K4 fillfactor 10 (lan 5) | Bitmap Heap Scan                       | deadlock   1/200 | tps   168 | dong sang page khac: 4
+K5 ORDER BY id (lan 5) | Bitmap Heap Scan                       | deadlock   0/200 | tps  1042 | dong sang page khac: 1692

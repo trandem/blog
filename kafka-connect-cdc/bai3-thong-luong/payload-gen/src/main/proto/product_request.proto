@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package shop;
+
+option java_package = "lab.bai3.proto";
+option java_multiple_files = true;
+
+message Attribute {
+  string code = 1;
+  string value = 2;
+}
+
+message Variant {
+  string sku = 1;
+  string color = 2;
+  string size = 3;
+  int64 price = 4;
+  int32 stock = 5;
+  repeated Attribute attributes = 6;
+}
+
+message Product {
+  int64 id = 1;
+  string sku = 2;
+  string name = 3;
+  string description = 4;
+  int64 price = 5;
+  int32 category_id = 6;
+  repeated Attribute attributes = 7;
+  repeated Variant variants = 8;
+  repeated string image_urls = 9;
+}
+
+// Mot lan import cat thanh nhieu phan; moi phan la mot event outbox.
+message ProductBatch {
+  string import_id = 1;
+  int32 part_index = 2;
+  int32 total_parts = 3;
+  repeated Product products = 4;
+}

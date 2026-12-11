@@ -43,3 +43,10 @@ Mỗi file trong `scenarios/` là một kịch bản nhiều session. `A> câu l
 - **`load.sh fk`:** 5 shop, 8 client, 800 transaction, nghỉ 5 ms giữa INSERT và câu sau.
 
 Máy đo: AMD Ryzen 5 3600, 16 GB RAM, Docker Desktop được cấp 5 CPU và 3,4 GB RAM.
+
+## Chứng cứ bổ sung
+
+- **`bash disk.sh`:** Đọc thẳng byte `xmax` trong file dữ liệu trên disk, trước và sau checkpoint, kèm bản ghi khóa trong WAL.
+- **`bash control.sh`:** Đối chứng cho câu UPDATE tự deadlock, năm ca, mặc định chạy 5 lần mỗi ca (`RUNS=1 bash control.sh` để chạy nhanh).
+- **`bash mysql-compare.sh`:** Đối chiếu hành vi của MySQL 8.0.41, tự bật và tắt container MySQL.
+- **Kịch bản 14, 15:** Khóa dòng ở ba isolation level; nhìn trực tiếp thứ tự khóa.

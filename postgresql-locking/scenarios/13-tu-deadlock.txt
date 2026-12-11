@@ -5,6 +5,7 @@ A> CREATE TABLE stock (id int PRIMARY KEY, shop_id int NOT NULL, qty int NOT NUL
 A> INSERT INTO stock VALUES (1, 7, 0), (2, 7, 0);
 B> SELECT ctid, id FROM stock WHERE shop_id = 7;
 C> SELECT ctid, id FROM stock WHERE shop_id = 7;
+M> SELECT 'san sang';
 # A sua id = 1, chua commit: ban moi cua id = 1 nam sau id = 2 trong bang
 A> BEGIN;
 A> UPDATE stock SET qty = qty + 1 WHERE id = 1;
@@ -15,4 +16,7 @@ A> COMMIT;
 # C bat dau sau khi A commit, cung cau lenh: thay vi tri moi, di id = 2 roi id = 1
 C> UPDATE stock SET qty = qty + cham() WHERE shop_id = 7;
 A> SELECT ctid, id FROM stock WHERE shop_id = 7;
-@sleep 5
+@sleep 0.5
+# Giua chung: B giu dong nao, C giu dong nao?
+M> SELECT s.id, r.locked_row, r.modes, a.application_name FROM pgrowlocks('stock') r JOIN stock s ON s.ctid = r.locked_row JOIN pg_stat_activity a ON a.pid = r.pids[1] ORDER BY 1;
+@sleep 4
