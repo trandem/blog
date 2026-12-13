@@ -1,0 +1,80 @@
+### A. Job dong bo don doi trong dem cua shop 7, 100 don mot trang
+MySQL      | updated_at | bang 998 don, tong 453349483 | nhan 998 dong, 798 don khac nhau, sot 200 | tong cong duoc 453153090, lech -196393
+PostgreSQL | updated_at | bang 1042 don, tong 462232270 | nhan 1042 dong, 1038 don khac nhau, sot 4 | tong cong duoc 461335362, lech -896908
+MySQL      | updated_at, id | bang 998 don, tong 453349483 | nhan 998 dong, 998 don khac nhau, sot 0 | tong cong duoc 453349483, lech 0
+PostgreSQL | updated_at, id | bang 1042 don, tong 462232270 | nhan 1042 dong, 1042 don khac nhau, sot 0 | tong cong duoc 462232270, lech 0
+### B. Job lat het don cua shop 7, 500 don mot trang
+MySQL      | updated_at DESC | bang 49935 don, tong 22981357439 | nhan 49935 dong, 49934 don khac nhau, sot 1 | tong cong duoc 22980956098, lech -401341
+PostgreSQL | updated_at DESC | bang 50372 don, tong 23190083888 | nhan 50372 dong, 50075 don khac nhau, sot 297 | tong cong duoc 23194410837, lech 4326949
+MySQL      | updated_at DESC, id DESC | bang 49935 don, tong 22981357439 | nhan 49935 dong, 49935 don khac nhau, sot 0 | tong cong duoc 22981357439, lech 0
+PostgreSQL | updated_at DESC, id DESC | bang 50372 don, tong 23190083888 | nhan 50372 dong, 50372 don khac nhau, sot 0 | tong cong duoc 23190083888, lech 0
+### C. Chay 20 lan cung cau trang 1, dem so ket qua khac nhau
+MySQL: 1, PostgreSQL: 20
+### D. Co index (created_at), MySQL lat trang sau, 330 don mot trang, 60 trang
+offset 5000: Index scan on orders using idx_created
+offset 6000: Index scan on orders using idx_created
+offset 7000: Index scan on orders using idx_created
+offset 8000: Index scan on orders using idx_created
+offset 9000: Table scan on orders
+offset 10000: Table scan on orders
+MySQL | created_at DESC | nhan ve 19800, phan biet 19780, sot 20, trang 2 lap trang 1: 0
+MySQL | created_at DESC, id DESC | nhan ve 19800, phan biet 19800, sot 0, trang 2 lap trang 1: 0
+### E. Co index (created_at), UPDATE status 5 don giua trang 1 va trang 2
+MySQL      | nhan ve 50, phan biet 50, sot 0, trang 2 lap trang 1: 0
+PostgreSQL | nhan ve 50, phan biet 49, sot 1, trang 2 lap trang 1: 1
+PostgreSQL | them id | nhan ve 50, phan biet 50, sot 0, trang 2 lap trang 1: 0
+### F. PostgreSQL, LIMIT 1 truoc va sau khi them index (shop_id, updated_at)
+980044	338076
+999948	464092
+### G. Chi phi cua ', id DESC' khi da co index (shop_id, updated_at)
+--- MySQL updated_at DESC
+-> Limit: 20 row(s)  (cost=16634 rows=20) (actual time=0.212..0.216 rows=20 loops=1)
+    -> Index lookup on orders using idx_shop_updated (shop_id=7) (reverse)  (cost=16634 rows=99768) (actual time=0.212..0.215 rows=20 loops=1)
+
+--- MySQL updated_at DESC, id DESC
+-> Limit: 20 row(s)  (cost=16634 rows=20) (actual time=0.242..0.246 rows=20 loops=1)
+    -> Index lookup on orders using idx_shop_updated (shop_id=7) (reverse)  (cost=16634 rows=99768) (actual time=0.241..0.245 rows=20 loops=1)
+
+--- MySQL updated_at DESC, id ASC
+-> Limit: 20 row(s)  (cost=16634 rows=20) (actual time=119..119 rows=20 loops=1)
+    -> Sort: orders.updated_at DESC, orders.id, limit input to 20 row(s) per chunk  (cost=16634 rows=99768) (actual time=119..119 rows=20 loops=1)
+        -> Index lookup on orders using idx_shop_created (shop_id=7)  (cost=16634 rows=99768) (actual time=0.394..110 rows=49935 loops=1)
+
+--- PostgreSQL updated_at DESC
+Limit (actual time=0.013..0.024 rows=20 loops=1)
+  Buffers: shared hit=9
+  ->  Index Scan Backward using idx_shop_updated on orders (actual time=0.013..0.022 rows=20 loops=1)
+        Index Cond: (shop_id = 7)
+        Buffers: shared hit=9
+Planning:
+  Buffers: shared hit=141
+Planning Time: 0.334 ms
+Execution Time: 0.039 ms
+--- PostgreSQL updated_at DESC, id DESC
+Limit (actual time=0.660..0.662 rows=20 loops=1)
+  Buffers: shared hit=401
+  ->  Incremental Sort (actual time=0.658..0.660 rows=20 loops=1)
+        Sort Key: updated_at DESC, id DESC
+        Presorted Key: updated_at
+        Full-sort Groups: 1  Sort Method: top-N heapsort  Average Memory: 35kB  Peak Memory: 35kB
+        Pre-sorted Groups: 1  Sort Method: top-N heapsort  Average Memory: 35kB  Peak Memory: 35kB
+        Buffers: shared hit=401
+        ->  Index Scan Backward using idx_shop_updated on orders (actual time=0.010..0.492 rows=1043 loops=1)
+              Index Cond: (shop_id = 7)
+              Buffers: shared hit=392
+Planning:
+  Buffers: shared hit=142
+Planning Time: 0.303 ms
+Execution Time: 0.679 ms
+--- PostgreSQL updated_at DESC, id DESC, index (shop_id, updated_at, id)
+Limit (actual time=0.017..0.028 rows=20 loops=1)
+  Buffers: shared hit=10
+  ->  Index Scan Backward using idx_shop_updated_id on orders (actual time=0.016..0.026 rows=20 loops=1)
+        Index Cond: (shop_id = 7)
+        Buffers: shared hit=10
+Planning:
+  Buffers: shared hit=160
+Planning Time: 0.476 ms
+Execution Time: 0.045 ms
+### H. Don moi chen vao giua trang 1 va trang 2, ORDER BY da co id
+nhan ve 40, phan biet 37, sot 3, trang 2 lap trang 1: 3

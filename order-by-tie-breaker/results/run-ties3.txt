@@ -1,0 +1,76 @@
+MySQL 8.0.41, PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1), rows=1000000 ties=3
+### 1. Mot shop
+    WHERE shop_id = 7 ORDER BY created_at DESC | 50 trang x 20
+    MySQL:      nhan ve 1000, phan biet 1000, sot 0, trang 2 lap trang 1: 0
+        -> Limit/Offset: 20/20 row(s)  (cost=16634 rows=20)
+            -> Index lookup on orders using idx_shop_created (shop_id=7) (reverse)  (cost=16634 rows=99768)
+    PostgreSQL: nhan ve 1000, phan biet 1000, sot 0, trang 2 lap trang 1: 0
+        Limit
+          ->  Index Scan Backward using idx_shop_created on orders
+                Index Cond: (shop_id = 7)
+### 2. API nhan nhieu shop
+    WHERE shop_id IN (7, 8, 9) ORDER BY created_at DESC | 50 trang x 20
+    MySQL:      nhan ve 1000, phan biet 999, sot 1, trang 2 lap trang 1: 0
+        -> Limit/Offset: 20/20 row(s)  (cost=101350 rows=20)
+            -> Sort: orders.created_at DESC, limit input to 40 row(s) per chunk  (cost=101350 rows=991312)
+                -> Filter: (orders.shop_id in (7,8,9))  (cost=101350 rows=991312)
+                    -> Table scan on orders  (cost=101350 rows=991312)
+    PostgreSQL: nhan ve 1000, phan biet 998, sot 2, trang 2 lap trang 1: 0
+        Limit
+          ->  Gather Merge
+                Workers Planned: 2
+                ->  Sort
+                      Sort Key: created_at DESC
+                      ->  Parallel Bitmap Heap Scan on orders
+                            Recheck Cond: (shop_id = ANY ('{7,8,9}'::integer[]))
+                            ->  Bitmap Index Scan on idx_shop_created
+                                  Index Cond: (shop_id = ANY ('{7,8,9}'::integer[]))
+### 3. Nhieu shop, them id
+    WHERE shop_id IN (7, 8, 9) ORDER BY created_at DESC, id DESC | 50 trang x 20
+    MySQL:      nhan ve 1000, phan biet 1000, sot 0, trang 2 lap trang 1: 0
+        -> Limit/Offset: 20/20 row(s)  (cost=101350 rows=20)
+            -> Sort: orders.created_at DESC, orders.id DESC, limit input to 40 row(s) per chunk  (cost=101350 rows=991312)
+                -> Filter: (orders.shop_id in (7,8,9))  (cost=101350 rows=991312)
+                    -> Table scan on orders  (cost=101350 rows=991312)
+    PostgreSQL: nhan ve 1000, phan biet 1000, sot 0, trang 2 lap trang 1: 0
+        Limit
+          ->  Gather Merge
+                Workers Planned: 2
+                ->  Sort
+                      Sort Key: created_at DESC, id DESC
+                      ->  Parallel Bitmap Heap Scan on orders
+                            Recheck Cond: (shop_id = ANY ('{7,8,9}'::integer[]))
+                            ->  Bitmap Index Scan on idx_shop_created
+                                  Index Cond: (shop_id = ANY ('{7,8,9}'::integer[]))
+### 4. Doi cot sort sang status
+    WHERE shop_id = 7 ORDER BY status | 50 trang x 20
+    MySQL:      nhan ve 1000, phan biet 517, sot 483, trang 2 lap trang 1: 19
+        -> Limit/Offset: 20/20 row(s)  (cost=16634 rows=20)
+            -> Sort: orders.`status`, limit input to 40 row(s) per chunk  (cost=16634 rows=99768)
+                -> Index lookup on orders using idx_shop_created (shop_id=7)  (cost=16634 rows=99768)
+    PostgreSQL: nhan ve 1000, phan biet 812, sot 188, trang 2 lap trang 1: 1
+        Limit
+          ->  Gather Merge
+                Workers Planned: 2
+                ->  Sort
+                      Sort Key: status
+                      ->  Parallel Bitmap Heap Scan on orders
+                            Recheck Cond: (shop_id = 7)
+                            ->  Bitmap Index Scan on idx_shop_created
+                                  Index Cond: (shop_id = 7)
+### 5. Doi cot sort sang updated_at
+    WHERE shop_id = 7 ORDER BY updated_at DESC | 50 trang x 20
+    MySQL:      nhan ve 1000, phan biet 719, sot 281, trang 2 lap trang 1: 6
+        -> Limit/Offset: 20/20 row(s)  (cost=16634 rows=20)
+            -> Sort: orders.updated_at DESC, limit input to 40 row(s) per chunk  (cost=16634 rows=99768)
+                -> Index lookup on orders using idx_shop_created (shop_id=7)  (cost=16634 rows=99768)
+    PostgreSQL: nhan ve 1000, phan biet 583, sot 417, trang 2 lap trang 1: 4
+        Limit
+          ->  Gather Merge
+                Workers Planned: 2
+                ->  Sort
+                      Sort Key: updated_at DESC
+                      ->  Parallel Bitmap Heap Scan on orders
+                            Recheck Cond: (shop_id = 7)
+                            ->  Bitmap Index Scan on idx_shop_created
+                                  Index Cond: (shop_id = 7)

@@ -1,0 +1,24 @@
+# Lab cho bai "ORDER BY thieu cot phan dinh". Cach chay: xem README.md.
+services:
+  mysql:
+    image: mysql:8.0.41
+    command: ["--skip-log-bin", "--innodb-buffer-pool-size=512M"]
+    environment:
+      MYSQL_ROOT_PASSWORD: demo
+      MYSQL_DATABASE: demo
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -uroot -pdemo -e 'SELECT 1' demo"]
+      interval: 2s
+      retries: 60
+  postgres:
+    image: postgres:16.14
+    command: ["postgres", "-c", "shared_buffers=512MB"]
+    shm_size: 256m
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: demo
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U demo -d demo"]
+      interval: 2s
+      retries: 30
