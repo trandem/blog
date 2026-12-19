@@ -1,0 +1,22 @@
+== may dev: bo nho dem 1 GB, disk NVMe khong gioi han
+chi co index (status):
+câu gốc, 5 nhánh OR          lượt đầu    7,244.0 ms | các lượt sau: trung vị    5,456.7 ms (min 5,395.1, max 5,592.2) | tìm thấy 0
+du index:
+câu gốc, 5 nhánh OR          lượt đầu    2,687.5 ms | các lượt sau: trung vị    2,339.2 ms (min 2,306.3, max 2,639.8) | tìm thấy 0
+riêng câu tới giờ bật        lượt đầu       44.1 ms | các lượt sau: trung vị        0.7 ms (min 0.6, max 1.1) | tìm thấy 0
+riêng câu tới giờ tắt        lượt đầu        1.7 ms | các lượt sau: trung vị        0.7 ms (min 0.6, max 0.8) | tìm thấy 0
+riêng câu bán hết suất       lượt đầu    1,351.2 ms | các lượt sau: trung vị    1,139.0 ms (min 1,116.2, max 1,176.6) | tìm thấy 0
+riêng câu giá lệch           lượt đầu    1,566.0 ms | các lượt sau: trung vị      470.9 ms (min 464.3, max 571.9) | tìm thấy 0
+tách 4 câu, chạy lần lượt    lượt đầu    2,464.8 ms | các lượt sau: trung vị    1,937.5 ms (min 1,913.1, max 1,972.9) | tìm thấy 0
+tách 4 câu, chạy song song   lượt đầu    1,617.3 ms | các lượt sau: trung vị    1,418.3 ms (min 1,407.8, max 1,470.8) | tìm thấy 0
+== disk cham: buffer pool 256.0000 MB, O_DIRECT
+chi co index (status):
+câu gốc, 5 nhánh OR          lượt đầu   78,861.0 ms | các lượt sau: trung vị   73,776.8 ms (min 73,573.6, max 73,776.8) | tìm thấy 0
+du index:
+câu gốc, 5 nhánh OR          lượt đầu  103,364.5 ms | các lượt sau: trung vị   97,793.8 ms (min 97,789.0, max 98,006.5) | tìm thấy 0
+riêng câu tới giờ bật        lượt đầu       61.7 ms | các lượt sau: trung vị        1.0 ms (min 0.8, max 1.2) | tìm thấy 0
+riêng câu tới giờ tắt        lượt đầu        8.7 ms | các lượt sau: trung vị        0.8 ms (min 0.8, max 0.9) | tìm thấy 0
+riêng câu bán hết suất       lượt đầu   55,563.6 ms | các lượt sau: trung vị   52,267.4 ms (min 52,258.9, max 52,340.9) | tìm thấy 0
+riêng câu giá lệch           lượt đầu   16,005.5 ms | các lượt sau: trung vị   16,006.9 ms (min 16,006.9, max 16,096.2) | tìm thấy 0
+tách 4 câu, chạy lần lượt    lượt đầu   71,629.1 ms | các lượt sau: trung vị   68,303.3 ms (min 68,297.7, max 68,489.2) | tìm thấy 0
+tách 4 câu, chạy song song   lượt đầu   76,011.5 ms | các lượt sau: trung vị   70,382.4 ms (min 70,284.7, max 70,832.8) | tìm thấy 0

@@ -1,0 +1,4 @@
+nạp 2 triệu lịch: 571 ms, 337 mốc giờ nên chỉ có 337 lịch trong executor, 64 byte mỗi lịch
+500.000 lịch cùng giờ: giao trọn một ngăn, sau giờ hẹn 2 ms
+7 thread, 700.000 deal, một nửa bị đổi giờ: mất 0, số lần chạy theo giờ cũ vì ngăn cũ đã mở trước khi kịp đổi: 2394
+onDue lỗi hai lần rồi mới nhận: giao đủ 100000 trên 100000 deal sau 3 lần gọi

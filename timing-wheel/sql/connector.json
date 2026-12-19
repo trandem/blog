@@ -1,0 +1,21 @@
+{
+  "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+  "tasks.max": "1",
+  "database.hostname": "mysql",
+  "database.port": "3306",
+  "database.user": "root",
+  "database.password": "demo",
+  "database.server.id": "184054",
+  "topic.prefix": "cdc",
+  "database.include.list": "demo",
+  "table.include.list": "demo.deals",
+  "snapshot.mode": "no_data",
+  "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+  "schema.history.internal.kafka.topic": "schema-history.demo",
+  "topic.creation.default.partitions": "4",
+  "topic.creation.default.replication.factor": "1",
+  "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+  "key.converter.schemas.enable": "false",
+  "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+  "value.converter.schemas.enable": "false"
+}

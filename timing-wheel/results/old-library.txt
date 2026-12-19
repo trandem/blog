@@ -1,0 +1,31 @@
+Thư viện cũ, chạy trong cùng container, tick 10 ms, 2048 ngăn. 'gốc': bản tải từ kho mã nguồn. 'đã sửa': bản có thêm gom lô và đếm tick bằng long.
+Hai lượt 'nạp 2 triệu lịch' đầu tiên chạy trước khi báo cáo có cột 'sớm trên 1 giây', xem cột min.
+
+gốc    nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=92 chạy sớm=892278 | lệch min/p50/p99/max = -20471/0/9/36 ms
+gốc    7 thread đặt 700.000 lịch: n=700000 mất=0 chạy hai lần=0 chạy sớm=314350 | lệch min/p50/p99/max = -11/0/9/20 ms
+gốc    20 thread giành 5 CPU: n=30000 mất=0 chạy hai lần=0 chạy sớm=557 | lệch min/p50/p99/max = -7/5/10/32 ms
+gốc    thread hẹn giờ dừng 3 giây: n=2393 mất=0 chạy hai lần=0 chạy sớm=2393 | lệch min/p50/p99/max = -2740/-1438/-159/-129 ms
+gốc    lấy 500.000 lịch cùng giờ: lịch cuối cùng ra sau giờ hẹn 190 ms
+đã sửa nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=0 chạy sớm=873204 | lệch min/p50/p99/max = -28/0/9/45 ms
+đã sửa 7 thread đặt 700.000 lịch: n=700000 mất=0 chạy hai lần=0 chạy sớm=303435 | lệch min/p50/p99/max = -14/0/9/24 ms
+đã sửa 20 thread giành 5 CPU: n=30000 mất=0 chạy hai lần=0 chạy sớm=422 | lệch min/p50/p99/max = -4/5/10/24 ms
+đã sửa thread hẹn giờ dừng 3 giây: n=2395 mất=0 chạy hai lần=0 chạy sớm=2395 | lệch min/p50/p99/max = -2734/-1441/-163/-135 ms
+đã sửa lấy 500.000 lịch cùng giờ: lịch cuối cùng ra sau giờ hẹn 88 ms
+đã sửa 2 triệu lịch nằm chờ, tick 10 ms, 2048 ngăn: 0.518% một core
+đã sửa 2 triệu lịch nằm chờ, tick 100 ms, 2048 ngăn: 0.180% một core
+đã sửa 2 triệu lịch nằm chờ, tick 1000 ms, 4096 ngăn: 0.012% một core
+đã sửa đang giữ 2 triệu lịch: đặt 1 lịch 1456 ns, hủy 1 lịch 32 ns
+đã sửa nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=80 chạy sớm=875346 (sớm trên 1 giây: 1) | lệch min/p50/p99/max = -20469/0/9/47 ms
+gốc    nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=0 chạy sớm=885138 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = -19/0/9/34 ms
+đã sửa nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=0 chạy sớm=887657 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = -28/0/9/39 ms
+gốc    nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=106 chạy sớm=876631 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = -18/0/9/41 ms
+đã sửa nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=191 chạy sớm=887061 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = -38/0/9/42 ms
+gốc    nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=0 chạy sớm=886171 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = -23/0/9/31 ms
+đã sửa nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=62 chạy sớm=871068 (sớm trên 1 giây: 1) | lệch min/p50/p99/max = -20475/0/9/43 ms
+gốc    nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=248 chạy sớm=878369 (sớm trên 1 giây: 1) | lệch min/p50/p99/max = -20479/0/9/31 ms
+đã sửa nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=0 chạy sớm=883041 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = -26/0/9/38 ms
+gốc    nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=319 chạy sớm=875552 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = -18/0/9/36 ms
+đã sửa 4 thread giành 1 CPU: n=30000 mất=0 chạy hai lần=0 chạy sớm=115 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = -2/56/83/92 ms
+gốc    4 thread giành 1 CPU: n=30000 mất=0 chạy hai lần=0 chạy sớm=109 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = -5/57/85/95 ms
+đã sửa 5 thread cùng đặt và hủy: 0.04 triệu cặp mỗi giây, 0.0255% số cặp mất trên 131 us
+gốc    5 thread cùng đặt và hủy: 0.17 triệu cặp mỗi giây, 0.0159% số cặp mất trên 131 us

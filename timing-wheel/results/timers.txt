@@ -1,0 +1,65 @@
+own    tới 2 triệu lịch: đặt 1 lịch 118 ns trên thread gọi, trong đó GC dừng 42 ns (tổng CPU tính cả thread hẹn giờ 144 ns) | hủy 1 lịch 55 ns trên thread gọi (tổng CPU 143 ns)
+netty  tới 2 triệu lịch: đặt 1 lịch 104 ns trên thread gọi, trong đó GC dừng 25 ns (tổng CPU tính cả thread hẹn giờ 116 ns) | hủy 1 lịch 43 ns trên thread gọi (tổng CPU 115 ns)
+jdk    tới 2 triệu lịch: đặt 1 lịch 173 ns trên thread gọi, trong đó GC dừng 63 ns (tổng CPU tính cả thread hẹn giờ 111 ns) | hủy 1 lịch 255 ns trên thread gọi (tổng CPU 258 ns)
+own    tới 2 triệu lịch: đặt 1 lịch 119 ns trên thread gọi, trong đó GC dừng 47 ns (tổng CPU tính cả thread hẹn giờ 132 ns) | hủy 1 lịch 46 ns trên thread gọi (tổng CPU 148 ns)
+netty  tới 2 triệu lịch: đặt 1 lịch 112 ns trên thread gọi, trong đó GC dừng 50 ns (tổng CPU tính cả thread hẹn giờ 109 ns) | hủy 1 lịch 52 ns trên thread gọi (tổng CPU 138 ns)
+jdk    tới 2 triệu lịch: đặt 1 lịch 210 ns trên thread gọi, trong đó GC dừng 92 ns (tổng CPU tính cả thread hẹn giờ 120 ns) | hủy 1 lịch 258 ns trên thread gọi (tổng CPU 261 ns)
+own    tới 2 triệu lịch: đặt 1 lịch 107 ns trên thread gọi, trong đó GC dừng 40 ns (tổng CPU tính cả thread hẹn giờ 135 ns) | hủy 1 lịch 52 ns trên thread gọi (tổng CPU 156 ns)
+netty  tới 2 triệu lịch: đặt 1 lịch 107 ns trên thread gọi, trong đó GC dừng 45 ns (tổng CPU tính cả thread hẹn giờ 114 ns) | hủy 1 lịch 46 ns trên thread gọi (tổng CPU 122 ns)
+jdk    tới 2 triệu lịch: đặt 1 lịch 220 ns trên thread gọi, trong đó GC dừng 90 ns (tổng CPU tính cả thread hẹn giờ 116 ns) | hủy 1 lịch 264 ns trên thread gọi (tổng CPU 266 ns)
+own    tải 0.2 triệu cặp mỗi giây: làm được 0.20 triệu, 1 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 5/10/11 ms, chưa chạy sau 6 giây: 0
+own    tải 0.5 triệu cặp mỗi giây: làm được 0.50 triệu, 4 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 5/10/10 ms, chưa chạy sau 6 giây: 0
+own    tải 1.0 triệu cặp mỗi giây: làm được 1.00 triệu, 16 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 5/10/13 ms, chưa chạy sau 6 giây: 0
+own    tải 2.0 triệu cặp mỗi giây: làm được 2.00 triệu, 31 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 6/11/16 ms, chưa chạy sau 6 giây: 0
+own    tải 5.0 triệu cặp mỗi giây: làm được 5.00 triệu, 100 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 30/263/337 ms, chưa chạy sau 6 giây: 0
+netty  tải 0.2 triệu cặp mỗi giây: làm được 0.20 triệu, 8 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 5/10/11 ms, chưa chạy sau 6 giây: 0
+netty  tải 0.5 triệu cặp mỗi giây: làm được 0.50 triệu, 13 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 5/10/12 ms, chưa chạy sau 6 giây: 0
+netty  tải 1.0 triệu cặp mỗi giây: làm được 1.00 triệu, 9 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 5/11/11 ms, chưa chạy sau 6 giây: 0
+netty  tải 2.0 triệu cặp mỗi giây: làm được 2.00 triệu, 26 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 6/11/20 ms, chưa chạy sau 6 giây: 0
+netty  tải 5.0 triệu cặp mỗi giây: làm được 5.00 triệu, 110 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 7/13/22 ms, chưa chạy sau 6 giây: 0
+jdk    tải 0.2 triệu cặp mỗi giây: làm được 0.20 triệu, 3 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 0/0/3 ms, chưa chạy sau 6 giây: 0
+jdk    tải 0.5 triệu cặp mỗi giây: làm được 0.50 triệu, 7 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 0/0/5 ms, chưa chạy sau 6 giây: 0
+jdk    tải 1.0 triệu cặp mỗi giây: làm được 1.00 triệu, 7 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 0/0/5 ms, chưa chạy sau 6 giây: 0
+jdk    tải 2.0 triệu cặp mỗi giây: làm được 1.11 triệu, 22 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 0/0/7 ms, chưa chạy sau 6 giây: 0
+jdk    tải 5.0 triệu cặp mỗi giây: làm được 1.09 triệu, 36 lời gọi mất trên 1 ms | lịch khác trễ p50/p99/max = 0/0/5 ms, chưa chạy sau 6 giây: 0
+own    nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/5/10/33 ms
+netty  nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/5/10/12 ms
+jdk    nạp 2 triệu lịch từ 1 thread: n=2000000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/0/0/21 ms
+own    7 thread đặt 700.000 lịch: n=700000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/5/10/15 ms
+netty  7 thread đặt 700.000 lịch: n=700000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/5/10/17 ms
+jdk    7 thread đặt 700.000 lịch: n=700000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/0/0/6 ms
+own    20 thread giành 5 CPU: n=30000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/5/9/10 ms
+netty  20 thread giành 5 CPU: n=30000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/5/10/10 ms
+jdk    20 thread giành 5 CPU: n=30000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/0/0/8 ms
+own    thread hẹn giờ dừng 3 giây: n=2383 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/5/10/10 ms
+netty  thread hẹn giờ dừng 3 giây: n=2380 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/5/10/11 ms
+jdk    thread hẹn giờ dừng 3 giây: n=2382 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/0/0/1 ms
+own    lấy 500.000 lịch cùng giờ: lịch cuối cùng ra sau giờ hẹn 32 ms
+netty  lấy 500.000 lịch cùng giờ: lịch cuối cùng ra sau giờ hẹn 30 ms
+jdk    lấy 500.000 lịch cùng giờ: lịch cuối cùng ra sau giờ hẹn 318 ms
+own    2 triệu lịch nằm chờ, tick 10 ms, 2048 ngăn: 0.482% một core
+own    2 triệu lịch nằm chờ, tick 100 ms, 2048 ngăn: 0.185% một core
+own    2 triệu lịch nằm chờ, tick 1000 ms, 4096 ngăn: 0.013% một core
+netty  2 triệu lịch nằm chờ, tick 10 ms, 2048 ngăn: 1.090% một core
+netty  2 triệu lịch nằm chờ, tick 100 ms, 2048 ngăn: 0.205% một core
+netty  2 triệu lịch nằm chờ, tick 1000 ms, 4096 ngăn: 0.014% một core
+jdk    2 triệu lịch nằm chờ, tick 0 ms, 0 ngăn: 0.000% một core
+own    nạp 2 triệu lịch rồi đặt thêm một lịch 1 giây, tick 10 ms, 2048 ngăn: lịch đó trễ 1 ms
+own    nạp 2 triệu lịch rồi đặt thêm một lịch 1 giây, tick 100 ms, 2048 ngăn: lịch đó trễ 71 ms
+own    nạp 2 triệu lịch rồi đặt thêm một lịch 1 giây, tick 1000 ms, 4096 ngăn: lịch đó trễ 507 ms
+netty  nạp 2 triệu lịch rồi đặt thêm một lịch 1 giây, tick 10 ms, 2048 ngăn: lịch đó trễ 8 ms
+netty  nạp 2 triệu lịch rồi đặt thêm một lịch 1 giây, tick 100 ms, 2048 ngăn: lịch đó trễ 783 ms
+netty  nạp 2 triệu lịch rồi đặt thêm một lịch 1 giây, tick 1000 ms, 4096 ngăn: lịch đó trễ 19529 ms
+jdk    nạp 2 triệu lịch rồi đặt thêm một lịch 1 giây, tick 0 ms, 0 ngăn: lịch đó trễ 0 ms
+own    bộ nhớ mỗi lịch: 56 byte
+       map từ mã deal tới vé: thêm 73 byte mỗi lịch
+netty  bộ nhớ mỗi lịch: 72 byte
+jdk    bộ nhớ mỗi lịch: 116 byte
+own    hẹn 300 ngày, 2 năm, năm 9999 và xa nhất có thể: số lịch chạy ngay = 0
+netty  hẹn 300 ngày, 2 năm, năm 9999 và xa nhất có thể: số lịch chạy ngay = 0
+jdk    hẹn 300 ngày, 2 năm, năm 9999 và xa nhất có thể: số lịch chạy ngay = 0
+own    4 thread giành 1 CPU: n=30000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/5/79/85 ms
+netty  4 thread giành 1 CPU: n=30000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/6/78/83 ms
+jdk    4 thread giành 1 CPU: n=30000 mất=0 chạy hai lần=0 chạy sớm=0 (sớm trên 1 giây: 0) | lệch min/p50/p99/max = 0/0/73/87 ms
+own    hủy 90%: 1 triệu lịch, số lịch chạy sai so với mong đợi = 0
+own    đặt rồi hủy ngay: 1 triệu lịch, số lịch chạy sai so với mong đợi = 0

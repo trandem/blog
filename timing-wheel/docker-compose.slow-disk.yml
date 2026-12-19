@@ -1,0 +1,9 @@
+# Gia lap server co disk cham: bo nho dem nho hon du lieu, disk toi da 3.000 luot doc moi giay (muc mac dinh cua o gp3 tren AWS).
+# docker compose -f docker-compose.yml -f docker-compose.slow-disk.yml up -d --wait mysql
+services:
+  mysql:
+    command: ["--innodb-buffer-pool-size=256M", "--innodb-flush-method=O_DIRECT", "--innodb-buffer-pool-load-at-startup=OFF", "--innodb-buffer-pool-dump-at-shutdown=OFF", "--cte-max-recursion-depth=1000000", "--max-connections=100"]
+    blkio_config:
+      device_read_iops:
+        - path: /dev/sda
+          rate: 3000

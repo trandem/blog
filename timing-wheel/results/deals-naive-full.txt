@@ -1,0 +1,2 @@
+một lượt quét tìm được 100000 deal, riêng câu query mất 868 ms
+bản quét cũ, từng deal, 1 thread: lô đầu xong sau 2,339 ms, một nửa sau 1,394,340 ms, hết 100,000 deal sau 2,811,240 ms, 36 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0

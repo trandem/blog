@@ -1,0 +1,7 @@
+lịch bật B trễ | theo lệnh: A, B             | tính lại: A, B
+       0 giây  | A ended, B running          | A ended, B running
+       5 giây  | A ended, B running          | A ended, B running
+       9 giây  | A ended, B running          | A ended, B running
+      11 giây  | A running, B running        | A ended, B running
+     180 giây  | A running, B running        | A ended, B running
+chỉ có phiếu bật B chạy, trễ 180 giây, phiếu tắt A bị mất: A ended, B running

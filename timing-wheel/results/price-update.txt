@@ -1,0 +1,10 @@
+Bị ngắt giữa chừng và dao động quá nhiều giữa các lượt, chưa dùng để kết luận chi phí ghi.
+chi co khoa chinh:
+sửa giá 100.000 sản phẩm, lô 500 lượt đầu    5,623.4 ms | các lượt sau: trung vị    8,688.0 ms (min 5,106.6, max 13,038.3) | tìm thấy 0
+co them (id, price):
+sửa giá 100.000 sản phẩm, lô 500 lượt đầu   13,184.2 ms | các lượt sau: trung vị   30,567.7 ms (min 28,232.6, max 47,227.7) | tìm thấy 0
+chi co khoa chinh:
+sửa giá 100.000 sản phẩm, lô 500 lượt đầu   11,238.5 ms | các lượt sau: trung vị   27,928.8 ms (min 10,900.2, max 28,446.1) | tìm thấy 0
+co them (id, price):
+sửa giá 100.000 sản phẩm, lô 500 lượt đầu   10,143.8 ms | các lượt sau: trung vị   23,922.3 ms (min 21,980.1, max 64,034.4) | tìm thấy 0
+chi co khoa chinh:

@@ -1,0 +1,56 @@
+2,000 việc mỗi giây trong 5 giây, 16 worker, ghi ngay từng việc: từ lúc phát sinh tới lúc commit p50 2,832 ms, p99 4,476 ms, lớn nhất 4,526 ms
+2,000 việc mỗi giây trong 5 giây, 16 worker, gom 20 ms: từ lúc phát sinh tới lúc commit p50 35 ms, p99 70 ms, lớn nhất 88 ms | mỗi lô trung bình 20 việc
+làm theo từng phiếu: 150.000 phiếu của 50.000 sản phẩm, xong sau 62,326 ms, đổi trạng thái 150,000 deal, thử lại 938 lần
+    sản phẩm có giá sai: 33,495 | sản phẩm có từ hai deal cùng chạy: 50,000 | sản phẩm không có deal nào chạy: 0
+tính lại theo sản phẩm: 150.000 phiếu của 50.000 sản phẩm, xong sau 4,274 ms, đổi trạng thái 150,000 deal, thử lại 0 lần
+    sản phẩm có giá sai: 0 | sản phẩm có từ hai deal cùng chạy: 0 | sản phẩm không có deal nào chạy: 0
+1 deal hỏng, thử lại mãi, cách nhau 4 ms: xong 99,500 deal, lô cuối commit sau 2,087 ms, 612 transaction | sau 30 giây còn 1/16 worker kẹt, 500 deal chưa xong, 0 lô chưa ai nhận
+20 deal hỏng, thử lại mãi, cách nhau 4 ms: xong 77,500 deal, lô cuối commit sau 4,620 ms, 1,117 transaction | sau 30 giây còn 16/16 worker kẹt, 22,500 deal chưa xong, 13 lô chưa ai nhận
+20 deal hỏng, thử lại có giới hạn rồi chia đôi lô: xong 99,980 deal, lô cuối commit sau 3,316 ms, 558 transaction | 20 deal tách riêng, đúng danh sách: true
+phiếu mang mã deal, ghi thẳng: lô đầu xong sau 121 ms, một nửa sau 1,065 ms, hết 100,000 deal sau 1,975 ms, 53,937 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+phiếu mang mã sản phẩm, đọc lại rồi tính lại: lô đầu xong sau 329 ms, một nửa sau 1,796 ms, hết 100,000 deal sau 3,030 ms, 37,023 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+100.000 phiếu chạy sớm 1,5 giây, bỏ qua: bật được 0 deal
+100.000 phiếu chạy sớm 1,5 giây, đặt lại phiếu: bật được 100,000 deal, deal cuối sau giờ hẹn 2,923 ms
+2,000 việc mỗi giây trong 5 giây, 16 worker, ghi ngay từng việc: từ lúc phát sinh tới lúc commit p50 2,085 ms, p99 4,023 ms, lớn nhất 4,182 ms
+2,000 việc mỗi giây trong 5 giây, 16 worker, gom 20 ms: từ lúc phát sinh tới lúc commit p50 35 ms, p99 79 ms, lớn nhất 104 ms | mỗi lô trung bình 20 việc
+làm theo từng phiếu: 150.000 phiếu của 50.000 sản phẩm, xong sau 72,653 ms, đổi trạng thái 150,000 deal, thử lại 896 lần
+    sản phẩm có giá sai: 33,358 | sản phẩm có từ hai deal cùng chạy: 50,000 | sản phẩm không có deal nào chạy: 0
+tính lại theo sản phẩm: 150.000 phiếu của 50.000 sản phẩm, xong sau 4,144 ms, đổi trạng thái 150,000 deal, thử lại 0 lần
+    sản phẩm có giá sai: 0 | sản phẩm có từ hai deal cùng chạy: 0 | sản phẩm không có deal nào chạy: 0
+1 deal hỏng, thử lại mãi, cách nhau 4 ms: xong 99,500 deal, lô cuối commit sau 2,114 ms, 605 transaction | sau 30 giây còn 1/16 worker kẹt, 500 deal chưa xong, 0 lô chưa ai nhận
+20 deal hỏng, thử lại mãi, cách nhau 4 ms: xong 77,500 deal, lô cuối commit sau 4,675 ms, 1,159 transaction | sau 30 giây còn 16/16 worker kẹt, 22,500 deal chưa xong, 13 lô chưa ai nhận
+20 deal hỏng, thử lại có giới hạn rồi chia đôi lô: xong 99,980 deal, lô cuối commit sau 3,150 ms, 558 transaction | 20 deal tách riêng, đúng danh sách: true
+phiếu mang mã deal, ghi thẳng: lô đầu xong sau 133 ms, một nửa sau 977 ms, hết 100,000 deal sau 1,887 ms, 57,013 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+phiếu mang mã sản phẩm, đọc lại rồi tính lại: lô đầu xong sau 298 ms, một nửa sau 1,905 ms, hết 100,000 deal sau 3,210 ms, 34,341 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+100.000 phiếu chạy sớm 1,5 giây, bỏ qua: bật được 0 deal
+100.000 phiếu chạy sớm 1,5 giây, đặt lại phiếu: bật được 100,000 deal, deal cuối sau giờ hẹn 2,583 ms
+2,000 việc mỗi giây trong 5 giây, 16 worker, ghi ngay từng việc: từ lúc phát sinh tới lúc commit p50 2,242 ms, p99 4,231 ms, lớn nhất 4,262 ms
+2,000 việc mỗi giây trong 5 giây, 16 worker, gom 20 ms: từ lúc phát sinh tới lúc commit p50 35 ms, p99 87 ms, lớn nhất 102 ms | mỗi lô trung bình 20 việc
+làm theo từng phiếu: 150.000 phiếu của 50.000 sản phẩm, xong sau 61,787 ms, đổi trạng thái 150,000 deal, thử lại 821 lần
+    sản phẩm có giá sai: 33,669 | sản phẩm có từ hai deal cùng chạy: 50,000 | sản phẩm không có deal nào chạy: 0
+tính lại theo sản phẩm: 150.000 phiếu của 50.000 sản phẩm, xong sau 4,011 ms, đổi trạng thái 150,000 deal, thử lại 0 lần
+    sản phẩm có giá sai: 0 | sản phẩm có từ hai deal cùng chạy: 0 | sản phẩm không có deal nào chạy: 0
+1 deal hỏng, thử lại mãi, cách nhau 4 ms: xong 99,500 deal, lô cuối commit sau 2,269 ms, 601 transaction | sau 30 giây còn 1/16 worker kẹt, 500 deal chưa xong, 0 lô chưa ai nhận
+20 deal hỏng, thử lại mãi, cách nhau 4 ms: xong 77,500 deal, lô cuối commit sau 3,849 ms, 1,184 transaction | sau 30 giây còn 16/16 worker kẹt, 22,500 deal chưa xong, 13 lô chưa ai nhận
+20 deal hỏng, thử lại có giới hạn rồi chia đôi lô: xong 99,980 deal, lô cuối commit sau 3,511 ms, 558 transaction | 20 deal tách riêng, đúng danh sách: true
+phiếu mang mã deal, ghi thẳng: lô đầu xong sau 127 ms, một nửa sau 1,114 ms, hết 100,000 deal sau 1,948 ms, 54,915 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+phiếu mang mã sản phẩm, đọc lại rồi tính lại: lô đầu xong sau 352 ms, một nửa sau 1,930 ms, hết 100,000 deal sau 3,063 ms, 36,887 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+100.000 phiếu chạy sớm 1,5 giây, bỏ qua: bật được 0 deal
+100.000 phiếu chạy sớm 1,5 giây, đặt lại phiếu: bật được 100,000 deal, deal cuối sau giờ hẹn 2,849 ms
+đối soát, không có deal nào quá giờ        0 dòng, trung vị 0.9 ms (min 0.7, max 31.1)
+nạp lịch 2 phút tới, không có lịch nào     0 dòng, trung vị 1.2 ms (min 0.8, max 2.0)
+đối soát giá, 200.000 deal đang chạy       0 dòng, trung vị 392.1 ms (min 380.3, max 526.9)
+đối soát, 100.000 deal quá giờ             103,052 dòng, trung vị 204.1 ms (min 183.2, max 573.2)
+nạp lịch 2 phút tới, 100.000 lịch          104,027 dòng, trung vị 173.5 ms (min 168.5, max 183.8)
+64 worker, 16 connection, lô 32, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 250 ms, một nửa sau 21,583 ms, hết 100,000 deal sau 42,470 ms, 2,369 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 860 ms, riêng phần chờ connection và ghi 860 ms | CPU của ứng dụng 4,420 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 206 ms, một nửa sau 1,127 ms, hết 100,000 deal sau 2,048 ms, 54,289 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    201 lô, mỗi lô trung bình 159 ms, riêng phần chờ connection và ghi 159 ms | CPU của ứng dụng 600 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 32, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 52 ms, một nửa sau 2,878 ms, hết 100,000 deal sau 5,475 ms, 18,440 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 28 ms, riêng phần chờ connection và ghi 28 ms | CPU của ứng dụng 2,670 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 20 ms
+16 worker, 16 connection, lô 500, HTTP 0 ms, 4 thread tính toán: lô đầu xong sau 286 ms, một nửa sau 1,741 ms, hết 100,000 deal sau 3,177 ms, 34,590 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 223 ms, riêng phần chờ connection và ghi 223 ms | CPU của ứng dụng 3,270 ms | phiếu dò trễ p50 5 ms, p99 80 ms, lớn nhất 82 ms
+16 worker, 16 connection, lô 500, HTTP 0 ms, 4 thread tính toán: lô đầu xong sau 277 ms, một nửa sau 1,877 ms, hết 100,000 deal sau 3,277 ms, 33,333 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 239 ms, riêng phần chờ connection và ghi 239 ms | CPU của ứng dụng 3,410 ms | phiếu dò trễ p50 2 ms, p99 78 ms, lớn nhất 80 ms
+16 worker, 16 connection, lô 500, HTTP 0 ms, 4 thread tính toán: lô đầu xong sau 300 ms, một nửa sau 1,977 ms, hết 100,000 deal sau 3,477 ms, 31,476 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 242 ms, riêng phần chờ connection và ghi 242 ms | CPU của ứng dụng 3,620 ms | phiếu dò trễ p50 1 ms, p99 75 ms, lớn nhất 79 ms

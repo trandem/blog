@@ -1,0 +1,76 @@
+16 worker, 16 connection, lô 32, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 68 ms, một nửa sau 3,115 ms, hết 100,000 deal sau 5,796 ms, 17,458 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 30 ms, riêng phần chờ connection và ghi 30 ms | CPU của ứng dụng 3,010 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 32, HTTP 50 ms, 0 thread tính toán: lô đầu xong sau 95 ms, một nửa sau 7,570 ms, hết 100,000 deal sau 14,541 ms, 6,922 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 74 ms, riêng phần chờ connection và ghi 24 ms | CPU của ứng dụng 3,420 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 32, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 260 ms, một nửa sau 21,815 ms, hết 100,000 deal sau 42,832 ms, 2,349 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 219 ms, riêng phần chờ connection và ghi 19 ms | CPU của ứng dụng 3,850 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+64 worker, 16 connection, lô 32, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 241 ms, một nửa sau 5,733 ms, hết 100,000 deal sau 11,274 ms, 9,064 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3126 lô, mỗi lô trung bình 229 ms, riêng phần chờ connection và ghi 29 ms | CPU của ứng dụng 3,520 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 11 ms
+128 worker, 16 connection, lô 32, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 255 ms, một nửa sau 3,445 ms, hết 100,000 deal sau 6,508 ms, 15,992 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 261 ms, riêng phần chờ connection và ghi 61 ms | CPU của ứng dụng 3,540 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 500, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 328 ms, một nửa sau 2,078 ms, hết 100,000 deal sau 3,666 ms, 29,958 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 284 ms, riêng phần chờ connection và ghi 84 ms | CPU của ứng dụng 720 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+64 worker, 16 connection, lô 500, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 413 ms, một nửa sau 1,285 ms, hết 100,000 deal sau 2,182 ms, 56,529 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 611 ms, riêng phần chờ connection và ghi 411 ms | CPU của ứng dụng 730 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+4 worker, 4 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 77 ms, một nửa sau 1,778 ms, hết 100,000 deal sau 3,094 ms, 33,146 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 61 ms, riêng phần chờ connection và ghi 61 ms | CPU của ứng dụng 660 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+8 worker, 8 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 96 ms, một nửa sau 1,180 ms, hết 100,000 deal sau 2,201 ms, 47,506 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 87 ms, riêng phần chờ connection và ghi 86 ms | CPU của ứng dụng 650 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 173 ms, một nửa sau 1,111 ms, hết 100,000 deal sau 1,960 ms, 55,960 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 153 ms, riêng phần chờ connection và ghi 153 ms | CPU của ứng dụng 710 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+32 worker, 32 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 193 ms, một nửa sau 1,110 ms, hết 100,000 deal sau 1,923 ms, 57,803 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 296 ms, riêng phần chờ connection và ghi 296 ms | CPU của ứng dụng 680 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+64 worker, 64 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 320 ms, một nửa sau 1,480 ms, hết 100,000 deal sau 2,132 ms, 55,188 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 631 ms, riêng phần chờ connection và ghi 631 ms | CPU của ứng dụng 840 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 13 ms
+16 worker, 16 connection, lô 500, HTTP 0 ms, 20 thread tính toán: lô đầu xong sau 315 ms, một nửa sau 2,971 ms, hết 100,000 deal sau 5,590 ms, 18,957 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 436 ms, riêng phần chờ connection và ghi 436 ms | CPU của ứng dụng 21,270 ms | phiếu dò trễ p50 5 ms, p99 12 ms, lớn nhất 15 ms
+16 worker, 16 connection, lô 32, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 57 ms, một nửa sau 2,967 ms, hết 100,000 deal sau 5,861 ms, 17,229 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 30 ms, riêng phần chờ connection và ghi 30 ms | CPU của ứng dụng 3,170 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 32, HTTP 50 ms, 0 thread tính toán: lô đầu xong sau 103 ms, một nửa sau 7,244 ms, hết 100,000 deal sau 14,227 ms, 7,080 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 73 ms, riêng phần chờ connection và ghi 22 ms | CPU của ứng dụng 3,490 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 32, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 253 ms, một nửa sau 21,744 ms, hết 100,000 deal sau 42,707 ms, 2,355 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 218 ms, riêng phần chờ connection và ghi 18 ms | CPU của ứng dụng 3,930 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+64 worker, 16 connection, lô 32, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 251 ms, một nửa sau 5,740 ms, hết 100,000 deal sau 11,419 ms, 8,954 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 232 ms, riêng phần chờ connection và ghi 32 ms | CPU của ứng dụng 3,220 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 11 ms
+128 worker, 16 connection, lô 32, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 251 ms, một nửa sau 3,424 ms, hết 100,000 deal sau 6,354 ms, 16,385 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 255 ms, riêng phần chờ connection và ghi 54 ms | CPU của ứng dụng 3,390 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 15 ms
+16 worker, 16 connection, lô 500, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 330 ms, một nửa sau 2,003 ms, hết 100,000 deal sau 3,699 ms, 29,682 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 286 ms, riêng phần chờ connection và ghi 86 ms | CPU của ứng dụng 740 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+64 worker, 16 connection, lô 500, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 433 ms, một nửa sau 1,258 ms, hết 100,000 deal sau 2,128 ms, 58,997 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 594 ms, riêng phần chờ connection và ghi 394 ms | CPU của ứng dụng 700 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+4 worker, 4 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 74 ms, một nửa sau 1,708 ms, hết 100,000 deal sau 3,191 ms, 32,082 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 63 ms, riêng phần chờ connection và ghi 63 ms | CPU của ứng dụng 700 ms | phiếu dò trễ p50 6 ms, p99 10 ms, lớn nhất 10 ms
+8 worker, 8 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 94 ms, một nửa sau 1,188 ms, hết 100,000 deal sau 2,198 ms, 47,529 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+16 worker, 16 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 127 ms, một nửa sau 1,071 ms, hết 100,000 deal sau 2,806 ms, 37,327 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 202 ms, riêng phần chờ connection và ghi 202 ms | CPU của ứng dụng 650 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+32 worker, 32 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 228 ms, một nửa sau 1,201 ms, hết 100,000 deal sau 1,990 ms, 56,754 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 305 ms, riêng phần chờ connection và ghi 305 ms | CPU của ứng dụng 670 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+64 worker, 64 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 468 ms, một nửa sau 1,277 ms, hết 100,000 deal sau 1,961 ms, 66,979 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 582 ms, riêng phần chờ connection và ghi 582 ms | CPU của ứng dụng 840 ms | phiếu dò trễ p50 6 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 500, HTTP 0 ms, 20 thread tính toán: lô đầu xong sau 220 ms, một nửa sau 2,983 ms, hết 100,000 deal sau 5,323 ms, 19,596 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 419 ms, riêng phần chờ connection và ghi 419 ms | CPU của ứng dụng 20,150 ms | phiếu dò trễ p50 5 ms, p99 16 ms, lớn nhất 22 ms
+16 worker, 16 connection, lô 32, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 49 ms, một nửa sau 3,013 ms, hết 100,000 deal sau 5,687 ms, 17,737 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 29 ms, riêng phần chờ connection và ghi 29 ms | CPU của ứng dụng 2,970 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 32, HTTP 50 ms, 0 thread tính toán: lô đầu xong sau 101 ms, một nửa sau 7,500 ms, hết 100,000 deal sau 14,558 ms, 6,917 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 74 ms, riêng phần chờ connection và ghi 24 ms | CPU của ứng dụng 3,300 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 32, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 253 ms, một nửa sau 21,535 ms, hết 100,000 deal sau 42,428 ms, 2,371 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 217 ms, riêng phần chờ connection và ghi 17 ms | CPU của ứng dụng 3,990 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 11 ms
+64 worker, 16 connection, lô 32, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 259 ms, một nửa sau 5,907 ms, hết 100,000 deal sau 11,341 ms, 9,024 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 230 ms, riêng phần chờ connection và ghi 30 ms | CPU của ứng dụng 3,510 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+128 worker, 16 connection, lô 32, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 248 ms, một nửa sau 3,572 ms, hết 100,000 deal sau 6,530 ms, 15,918 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    3125 lô, mỗi lô trung bình 261 ms, riêng phần chờ connection và ghi 61 ms | CPU của ứng dụng 3,640 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 500, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 314 ms, một nửa sau 1,953 ms, hết 100,000 deal sau 3,702 ms, 29,516 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    201 lô, mỗi lô trung bình 282 ms, riêng phần chờ connection và ghi 82 ms | CPU của ứng dụng 710 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+64 worker, 16 connection, lô 500, HTTP 200 ms, 0 thread tính toán: lô đầu xong sau 330 ms, một nửa sau 1,265 ms, hết 100,000 deal sau 2,178 ms, 54,113 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+4 worker, 4 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 78 ms, một nửa sau 1,745 ms, hết 100,000 deal sau 3,249 ms, 31,536 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 64 ms, riêng phần chờ connection và ghi 64 ms | CPU của ứng dụng 760 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+8 worker, 8 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 108 ms, một nửa sau 1,188 ms, hết 100,000 deal sau 2,253 ms, 46,620 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 88 ms, riêng phần chờ connection và ghi 88 ms | CPU của ứng dụng 610 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+16 worker, 16 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 149 ms, một nửa sau 1,039 ms, hết 100,000 deal sau 2,142 ms, 50,176 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 166 ms, riêng phần chờ connection và ghi 166 ms | CPU của ứng dụng 610 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+32 worker, 32 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 205 ms, một nửa sau 1,208 ms, hết 100,000 deal sau 2,055 ms, 54,054 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 315 ms, riêng phần chờ connection và ghi 314 ms | CPU của ứng dụng 730 ms | phiếu dò trễ p50 5 ms, p99 10 ms, lớn nhất 10 ms
+64 worker, 64 connection, lô 500, HTTP 0 ms, 0 thread tính toán: lô đầu xong sau 301 ms, một nửa sau 1,339 ms, hết 100,000 deal sau 2,018 ms, 58,241 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 593 ms, riêng phần chờ connection và ghi 593 ms | CPU của ứng dụng 1,010 ms | phiếu dò trễ p50 6 ms, p99 10 ms, lớn nhất 12 ms
+16 worker, 16 connection, lô 500, HTTP 0 ms, 20 thread tính toán: lô đầu xong sau 223 ms, một nửa sau 2,776 ms, hết 100,000 deal sau 5,312 ms, 19,650 deal mỗi giây | đúng trạng thái và giá: 100,000 | retry: 0
+    200 lô, mỗi lô trung bình 418 ms, riêng phần chờ connection và ghi 418 ms | CPU của ứng dụng 20,190 ms | phiếu dò trễ p50 6 ms, p99 13 ms, lớn nhất 23 ms

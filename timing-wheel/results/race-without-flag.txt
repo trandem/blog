@@ -1,0 +1,8 @@
+Bỏ dòng 't.cancelled = true' trong TimingWheel.cancel rồi chạy 'TimerChecks own race' 6 lượt. Đúng ra phải là 0.
+
+own    đặt rồi hủy ngay: 1 triệu lịch, số lịch chạy sai so với mong đợi = 418433
+own    đặt rồi hủy ngay: 1 triệu lịch, số lịch chạy sai so với mong đợi = 453287
+own    đặt rồi hủy ngay: 1 triệu lịch, số lịch chạy sai so với mong đợi = 387694
+own    đặt rồi hủy ngay: 1 triệu lịch, số lịch chạy sai so với mong đợi = 401142
+own    đặt rồi hủy ngay: 1 triệu lịch, số lịch chạy sai so với mong đợi = 406828
+own    đặt rồi hủy ngay: 1 triệu lịch, số lịch chạy sai so với mong đợi = 358393

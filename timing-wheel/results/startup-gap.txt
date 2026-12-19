@@ -1,0 +1,9 @@
+latest : nạp 1,001,118 deal trong 2,322 ms, sẵn sàng sau 5,605 ms, có 562 thay đổi xen vào, áp lại 0 event | thiếu 120 deal, sai giờ 319 deal, thừa 85 deal đã hủy
+idpatch: nạp 1,001,236 deal trong 2,115 ms, sẵn sàng sau 5,309 ms, có 530 thay đổi xen vào, áp lại 0 event | thiếu 0 deal, sai giờ 284 deal, thừa 66 deal đã hủy
+seek   : nạp 1,001,366 deal trong 2,134 ms, sẵn sàng sau 2,312 ms, có 214 thay đổi xen vào, áp lại 201 event | thiếu 0 deal, sai giờ 0 deal, thừa 0 deal đã hủy
+latest : nạp 1,001,474 deal trong 2,268 ms, sẵn sàng sau 5,455 ms, có 544 thay đổi xen vào, áp lại 0 event | thiếu 137 deal, sai giờ 281 deal, thừa 79 deal đã hủy
+idpatch: nạp 1,001,651 deal trong 2,224 ms, sẵn sàng sau 5,447 ms, có 542 thay đổi xen vào, áp lại 49 event | thiếu 0 deal, sai giờ 287 deal, thừa 75 deal đã hủy
+seek   : nạp 1,001,786 deal trong 2,325 ms, sẵn sàng sau 2,474 ms, có 230 thay đổi xen vào, áp lại 200 event | thiếu 0 deal, sai giờ 0 deal, thừa 0 deal đã hủy
+latest : nạp 1,001,880 deal trong 2,159 ms, sẵn sàng sau 5,361 ms, có 536 thay đổi xen vào, áp lại 0 event | thiếu 125 deal, sai giờ 313 deal, thừa 60 deal đã hủy
+idpatch: nạp 1,002,021 deal trong 2,342 ms, sẵn sàng sau 5,543 ms, có 554 thay đổi xen vào, áp lại 0 event | thiếu 0 deal, sai giờ 296 deal, thừa 75 deal đã hủy
+seek   : nạp 1,002,184 deal trong 2,137 ms, sẵn sàng sau 2,293 ms, có 214 thay đổi xen vào, áp lại 251 event | thiếu 0 deal, sai giờ 0 deal, thừa 0 deal đã hủy

@@ -1,0 +1,3119 @@
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = PriorityQueue, size = 100000, times = spread)
+
+# Run progress: 0.00% complete, ETA 00:00:00
+# Fork: 1 of 2
+# Warmup Iteration   1: 83.568 ns/op
+# Warmup Iteration   2: 64.934 ns/op
+# Warmup Iteration   3: 60.670 ns/op
+# Warmup Iteration   4: 51.740 ns/op
+# Warmup Iteration   5: 45.190 ns/op
+# Warmup Iteration   6: 42.738 ns/op
+Iteration   1: 45.320 ns/op
+Iteration   2: 41.534 ns/op
+Iteration   3: 59.634 ns/op
+Iteration   4: 95.832 ns/op
+Iteration   5: 83.768 ns/op
+Iteration   6: 79.580 ns/op
+Iteration   7: 114.922 ns/op
+Iteration   8: 46.416 ns/op
+
+# Run progress: 4.17% complete, ETA 00:00:18
+# Fork: 2 of 2
+# Warmup Iteration   1: 83.220 ns/op
+# Warmup Iteration   2: 70.606 ns/op
+# Warmup Iteration   3: 69.128 ns/op
+# Warmup Iteration   4: 57.622 ns/op
+# Warmup Iteration   5: 61.798 ns/op
+# Warmup Iteration   6: 46.200 ns/op
+Iteration   1: 45.456 ns/op
+Iteration   2: 43.590 ns/op
+Iteration   3: 46.558 ns/op
+Iteration   4: 42.966 ns/op
+Iteration   5: 46.506 ns/op
+Iteration   6: 44.342 ns/op
+Iteration   7: 48.498 ns/op
+Iteration   8: 46.866 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =     58.237 ±(99.9%) 22.955 ns/op
+
+  Histogram, ns/op:
+    [ 40.000,  45.000) = 4 
+    [ 45.000,  50.000) = 7 
+    [ 50.000,  55.000) = 0 
+    [ 55.000,  60.000) = 1 
+    [ 60.000,  65.000) = 0 
+    [ 65.000,  70.000) = 0 
+    [ 70.000,  75.000) = 0 
+    [ 75.000,  80.000) = 1 
+    [ 80.000,  85.000) = 1 
+    [ 85.000,  90.000) = 0 
+    [ 90.000,  95.000) = 0 
+    [ 95.000, 100.000) = 1 
+    [100.000, 105.000) = 0 
+    [105.000, 110.000) = 0 
+    [110.000, 115.000) = 1 
+
+  Percentiles, ns/op:
+      p(0.0000) =     41.534 ns/op
+     p(50.0000) =     46.532 ns/op
+     p(90.0000) =    101.559 ns/op
+     p(95.0000) =    114.922 ns/op
+     p(99.0000) =    114.922 ns/op
+     p(99.9000) =    114.922 ns/op
+     p(99.9900) =    114.922 ns/op
+     p(99.9990) =    114.922 ns/op
+     p(99.9999) =    114.922 ns/op
+    p(100.0000) =    114.922 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = PriorityQueue, size = 1000000, times = spread)
+
+# Run progress: 8.33% complete, ETA 00:00:16
+# Fork: 1 of 2
+# Warmup Iteration   1: 119.368 ns/op
+# Warmup Iteration   2: 101.616 ns/op
+# Warmup Iteration   3: 85.936 ns/op
+# Warmup Iteration   4: 85.600 ns/op
+# Warmup Iteration   5: 77.788 ns/op
+# Warmup Iteration   6: 80.836 ns/op
+Iteration   1: 78.010 ns/op
+Iteration   2: 77.524 ns/op
+Iteration   3: 80.194 ns/op
+Iteration   4: 78.482 ns/op
+Iteration   5: 81.734 ns/op
+Iteration   6: 80.944 ns/op
+Iteration   7: 79.940 ns/op
+Iteration   8: 77.564 ns/op
+
+# Run progress: 12.50% complete, ETA 00:00:30
+# Fork: 2 of 2
+# Warmup Iteration   1: 123.934 ns/op
+# Warmup Iteration   2: 108.654 ns/op
+# Warmup Iteration   3: 101.992 ns/op
+# Warmup Iteration   4: 96.186 ns/op
+# Warmup Iteration   5: 78.144 ns/op
+# Warmup Iteration   6: 88.204 ns/op
+Iteration   1: 78.684 ns/op
+Iteration   2: 85.856 ns/op
+Iteration   3: 79.966 ns/op
+Iteration   4: 90.176 ns/op
+Iteration   5: 77.378 ns/op
+Iteration   6: 78.944 ns/op
+Iteration   7: 87.002 ns/op
+Iteration   8: 88.988 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =     81.337 ±(99.9%) 4.328 ns/op
+
+  Histogram, ns/op:
+    [ 70.000,  72.500) = 0 
+    [ 72.500,  75.000) = 0 
+    [ 75.000,  77.500) = 1 
+    [ 77.500,  80.000) = 8 
+    [ 80.000,  82.500) = 3 
+    [ 82.500,  85.000) = 0 
+    [ 85.000,  87.500) = 2 
+    [ 87.500,  90.000) = 1 
+    [ 90.000,  92.500) = 1 
+    [ 92.500,  95.000) = 0 
+    [ 95.000,  97.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =     77.378 ns/op
+     p(50.0000) =     79.953 ns/op
+     p(90.0000) =     89.344 ns/op
+     p(95.0000) =     90.176 ns/op
+     p(99.0000) =     90.176 ns/op
+     p(99.9000) =     90.176 ns/op
+     p(99.9900) =     90.176 ns/op
+     p(99.9990) =     90.176 ns/op
+     p(99.9999) =     90.176 ns/op
+    p(100.0000) =     90.176 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = PriorityQueue, size = 2000000, times = spread)
+
+# Run progress: 16.67% complete, ETA 00:00:36
+# Fork: 1 of 2
+# Warmup Iteration   1: 123.358 ns/op
+# Warmup Iteration   2: 103.202 ns/op
+# Warmup Iteration   3: 96.208 ns/op
+# Warmup Iteration   4: 111.312 ns/op
+# Warmup Iteration   5: 83.672 ns/op
+# Warmup Iteration   6: 89.004 ns/op
+Iteration   1: 82.260 ns/op
+Iteration   2: 82.022 ns/op
+Iteration   3: 93.620 ns/op
+Iteration   4: 84.844 ns/op
+Iteration   5: 82.710 ns/op
+Iteration   6: 85.576 ns/op
+Iteration   7: 84.622 ns/op
+Iteration   8: 84.172 ns/op
+
+# Run progress: 20.83% complete, ETA 00:00:55
+# Fork: 2 of 2
+# Warmup Iteration   1: 139.648 ns/op
+# Warmup Iteration   2: 101.152 ns/op
+# Warmup Iteration   3: 94.742 ns/op
+# Warmup Iteration   4: 93.046 ns/op
+# Warmup Iteration   5: 83.020 ns/op
+# Warmup Iteration   6: 82.772 ns/op
+Iteration   1: 100.904 ns/op
+Iteration   2: 86.882 ns/op
+Iteration   3: 84.342 ns/op
+Iteration   4: 85.952 ns/op
+Iteration   5: 81.466 ns/op
+Iteration   6: 83.516 ns/op
+Iteration   7: 84.752 ns/op
+Iteration   8: 83.068 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =     85.669 ±(99.9%) 5.031 ns/op
+
+  Histogram, ns/op:
+    [ 80.000,  82.500) = 3 
+    [ 82.500,  85.000) = 8 
+    [ 85.000,  87.500) = 3 
+    [ 87.500,  90.000) = 0 
+    [ 90.000,  92.500) = 0 
+    [ 92.500,  95.000) = 1 
+    [ 95.000,  97.500) = 0 
+    [ 97.500, 100.000) = 0 
+    [100.000, 102.500) = 1 
+    [102.500, 105.000) = 0 
+    [105.000, 107.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =     81.466 ns/op
+     p(50.0000) =     84.482 ns/op
+     p(90.0000) =     95.805 ns/op
+     p(95.0000) =    100.904 ns/op
+     p(99.0000) =    100.904 ns/op
+     p(99.9000) =    100.904 ns/op
+     p(99.9900) =    100.904 ns/op
+     p(99.9990) =    100.904 ns/op
+     p(99.9999) =    100.904 ns/op
+    p(100.0000) =    100.904 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = TreeMapBuckets, size = 100000, times = spread)
+
+# Run progress: 25.00% complete, ETA 00:01:05
+# Fork: 1 of 2
+# Warmup Iteration   1: 621.960 ns/op
+# Warmup Iteration   2: 581.930 ns/op
+# Warmup Iteration   3: 670.040 ns/op
+# Warmup Iteration   4: 551.764 ns/op
+# Warmup Iteration   5: 580.398 ns/op
+# Warmup Iteration   6: 564.840 ns/op
+Iteration   1: 581.484 ns/op
+Iteration   2: 533.088 ns/op
+Iteration   3: 526.064 ns/op
+Iteration   4: 537.126 ns/op
+Iteration   5: 542.544 ns/op
+Iteration   6: 532.986 ns/op
+Iteration   7: 535.740 ns/op
+Iteration   8: 533.080 ns/op
+
+# Run progress: 29.17% complete, ETA 00:00:57
+# Fork: 2 of 2
+# Warmup Iteration   1: 710.750 ns/op
+# Warmup Iteration   2: 586.278 ns/op
+# Warmup Iteration   3: 603.614 ns/op
+# Warmup Iteration   4: 537.204 ns/op
+# Warmup Iteration   5: 536.964 ns/op
+# Warmup Iteration   6: 537.302 ns/op
+Iteration   1: 531.960 ns/op
+Iteration   2: 534.198 ns/op
+Iteration   3: 526.896 ns/op
+Iteration   4: 537.142 ns/op
+Iteration   5: 541.042 ns/op
+Iteration   6: 535.614 ns/op
+Iteration   7: 552.758 ns/op
+Iteration   8: 522.508 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =    537.764 ±(99.9%) 13.862 ns/op
+
+  Histogram, ns/op:
+    [520.000, 525.000) = 1 
+    [525.000, 530.000) = 2 
+    [530.000, 535.000) = 5 
+    [535.000, 540.000) = 4 
+    [540.000, 545.000) = 2 
+    [545.000, 550.000) = 0 
+    [550.000, 555.000) = 1 
+    [555.000, 560.000) = 0 
+    [560.000, 565.000) = 0 
+    [565.000, 570.000) = 0 
+    [570.000, 575.000) = 0 
+    [575.000, 580.000) = 0 
+    [580.000, 585.000) = 1 
+
+  Percentiles, ns/op:
+      p(0.0000) =    522.508 ns/op
+     p(50.0000) =    534.906 ns/op
+     p(90.0000) =    561.376 ns/op
+     p(95.0000) =    581.484 ns/op
+     p(99.0000) =    581.484 ns/op
+     p(99.9000) =    581.484 ns/op
+     p(99.9900) =    581.484 ns/op
+     p(99.9990) =    581.484 ns/op
+     p(99.9999) =    581.484 ns/op
+    p(100.0000) =    581.484 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = TreeMapBuckets, size = 1000000, times = spread)
+
+# Run progress: 33.33% complete, ETA 00:00:51
+# Fork: 1 of 2
+# Warmup Iteration   1: 1124.130 ns/op
+# Warmup Iteration   2: 1064.968 ns/op
+# Warmup Iteration   3: 1136.046 ns/op
+# Warmup Iteration   4: 1047.526 ns/op
+# Warmup Iteration   5: 1057.824 ns/op
+# Warmup Iteration   6: 1049.480 ns/op
+Iteration   1: 1038.022 ns/op
+Iteration   2: 1045.344 ns/op
+Iteration   3: 1043.552 ns/op
+Iteration   4: 1059.040 ns/op
+Iteration   5: 1042.562 ns/op
+Iteration   6: 946.802 ns/op
+Iteration   7: 957.444 ns/op
+Iteration   8: 1012.418 ns/op
+
+# Run progress: 37.50% complete, ETA 00:01:18
+# Fork: 2 of 2
+# Warmup Iteration   1: 1105.632 ns/op
+# Warmup Iteration   2: 1109.990 ns/op
+# Warmup Iteration   3: 1094.330 ns/op
+# Warmup Iteration   4: 1059.358 ns/op
+# Warmup Iteration   5: 1061.668 ns/op
+# Warmup Iteration   6: 1049.396 ns/op
+Iteration   1: 1040.220 ns/op
+Iteration   2: 1030.864 ns/op
+Iteration   3: 1032.848 ns/op
+Iteration   4: 1031.720 ns/op
+Iteration   5: 1065.564 ns/op
+Iteration   6: 1052.364 ns/op
+Iteration   7: 1032.694 ns/op
+Iteration   8: 1072.648 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =   1031.507 ±(99.9%) 34.928 ns/op
+
+  Histogram, ns/op:
+    [ 900.000,  912.500) = 0 
+    [ 912.500,  925.000) = 0 
+    [ 925.000,  937.500) = 0 
+    [ 937.500,  950.000) = 1 
+    [ 950.000,  962.500) = 1 
+    [ 962.500,  975.000) = 0 
+    [ 975.000,  987.500) = 0 
+    [ 987.500, 1000.000) = 0 
+    [1000.000, 1012.500) = 1 
+    [1012.500, 1025.000) = 0 
+    [1025.000, 1037.500) = 4 
+    [1037.500, 1050.000) = 5 
+    [1050.000, 1062.500) = 2 
+    [1062.500, 1075.000) = 2 
+    [1075.000, 1087.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =    946.802 ns/op
+     p(50.0000) =   1039.121 ns/op
+     p(90.0000) =   1067.689 ns/op
+     p(95.0000) =   1072.648 ns/op
+     p(99.0000) =   1072.648 ns/op
+     p(99.9000) =   1072.648 ns/op
+     p(99.9900) =   1072.648 ns/op
+     p(99.9990) =   1072.648 ns/op
+     p(99.9999) =   1072.648 ns/op
+    p(100.0000) =   1072.648 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = TreeMapBuckets, size = 2000000, times = spread)
+
+# Run progress: 41.67% complete, ETA 00:01:35
+# Fork: 1 of 2
+# Warmup Iteration   1: 1318.238 ns/op
+# Warmup Iteration   2: 1246.928 ns/op
+# Warmup Iteration   3: 1234.092 ns/op
+# Warmup Iteration   4: 1196.932 ns/op
+# Warmup Iteration   5: 1195.122 ns/op
+# Warmup Iteration   6: 1193.898 ns/op
+Iteration   1: 1177.812 ns/op
+Iteration   2: 1134.536 ns/op
+Iteration   3: 1107.124 ns/op
+Iteration   4: 1114.834 ns/op
+Iteration   5: 1080.302 ns/op
+Iteration   6: 1108.490 ns/op
+Iteration   7: 1090.254 ns/op
+Iteration   8: 1140.784 ns/op
+
+# Run progress: 45.83% complete, ETA 00:02:15
+# Fork: 2 of 2
+# Warmup Iteration   1: 1307.378 ns/op
+# Warmup Iteration   2: 1222.512 ns/op
+# Warmup Iteration   3: 1252.662 ns/op
+# Warmup Iteration   4: 1210.716 ns/op
+# Warmup Iteration   5: 1222.290 ns/op
+# Warmup Iteration   6: 1195.834 ns/op
+Iteration   1: 1180.656 ns/op
+Iteration   2: 1117.782 ns/op
+Iteration   3: 1112.492 ns/op
+Iteration   4: 1106.706 ns/op
+Iteration   5: 1132.380 ns/op
+Iteration   6: 1105.276 ns/op
+Iteration   7: 1089.356 ns/op
+Iteration   8: 1103.182 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =   1118.873 ±(99.9%) 29.109 ns/op
+
+  Histogram, ns/op:
+    [1000.000, 1012.500) = 0 
+    [1012.500, 1025.000) = 0 
+    [1025.000, 1037.500) = 0 
+    [1037.500, 1050.000) = 0 
+    [1050.000, 1062.500) = 0 
+    [1062.500, 1075.000) = 0 
+    [1075.000, 1087.500) = 1 
+    [1087.500, 1100.000) = 2 
+    [1100.000, 1112.500) = 6 
+    [1112.500, 1125.000) = 2 
+    [1125.000, 1137.500) = 2 
+    [1137.500, 1150.000) = 1 
+    [1150.000, 1162.500) = 0 
+    [1162.500, 1175.000) = 0 
+    [1175.000, 1187.500) = 2 
+
+  Percentiles, ns/op:
+      p(0.0000) =   1080.302 ns/op
+     p(50.0000) =   1110.491 ns/op
+     p(90.0000) =   1178.665 ns/op
+     p(95.0000) =   1180.656 ns/op
+     p(99.0000) =   1180.656 ns/op
+     p(99.9000) =   1180.656 ns/op
+     p(99.9900) =   1180.656 ns/op
+     p(99.9990) =   1180.656 ns/op
+     p(99.9999) =   1180.656 ns/op
+    p(100.0000) =   1180.656 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = HashedWheel, size = 100000, times = spread)
+
+# Run progress: 50.00% complete, ETA 00:02:41
+# Fork: 1 of 2
+# Warmup Iteration   1: 43.456 ns/op
+# Warmup Iteration   2: 27.550 ns/op
+# Warmup Iteration   3: 14.422 ns/op
+# Warmup Iteration   4: 19.450 ns/op
+# Warmup Iteration   5: 12.522 ns/op
+# Warmup Iteration   6: 17.976 ns/op
+Iteration   1: 8.986 ns/op
+Iteration   2: 20.862 ns/op
+Iteration   3: 11.150 ns/op
+Iteration   4: 14.178 ns/op
+Iteration   5: 14.564 ns/op
+Iteration   6: 9.790 ns/op
+Iteration   7: 14.720 ns/op
+Iteration   8: 16.438 ns/op
+
+# Run progress: 54.17% complete, ETA 00:02:17
+# Fork: 2 of 2
+# Warmup Iteration   1: 49.426 ns/op
+# Warmup Iteration   2: 25.900 ns/op
+# Warmup Iteration   3: 15.348 ns/op
+# Warmup Iteration   4: 19.496 ns/op
+# Warmup Iteration   5: 13.492 ns/op
+# Warmup Iteration   6: 9.698 ns/op
+Iteration   1: 17.384 ns/op
+Iteration   2: 14.498 ns/op
+Iteration   3: 14.668 ns/op
+Iteration   4: 13.068 ns/op
+Iteration   5: 12.374 ns/op
+Iteration   6: 17.976 ns/op
+Iteration   7: 14.250 ns/op
+Iteration   8: 15.960 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =     14.429 ±(99.9%) 3.081 ns/op
+
+  Histogram, ns/op:
+    [ 0.000,  2.500) = 0 
+    [ 2.500,  5.000) = 0 
+    [ 5.000,  7.500) = 0 
+    [ 7.500, 10.000) = 2 
+    [10.000, 12.500) = 2 
+    [12.500, 15.000) = 7 
+    [15.000, 17.500) = 3 
+    [17.500, 20.000) = 1 
+    [20.000, 22.500) = 1 
+    [22.500, 25.000) = 0 
+    [25.000, 27.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =      8.986 ns/op
+     p(50.0000) =     14.531 ns/op
+     p(90.0000) =     18.842 ns/op
+     p(95.0000) =     20.862 ns/op
+     p(99.0000) =     20.862 ns/op
+     p(99.9000) =     20.862 ns/op
+     p(99.9900) =     20.862 ns/op
+     p(99.9990) =     20.862 ns/op
+     p(99.9999) =     20.862 ns/op
+    p(100.0000) =     20.862 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = HashedWheel, size = 1000000, times = spread)
+
+# Run progress: 58.33% complete, ETA 00:01:56
+# Fork: 1 of 2
+# Warmup Iteration   1: 46.502 ns/op
+# Warmup Iteration   2: 27.788 ns/op
+# Warmup Iteration   3: 15.166 ns/op
+# Warmup Iteration   4: 14.996 ns/op
+# Warmup Iteration   5: 11.656 ns/op
+# Warmup Iteration   6: 10.480 ns/op
+Iteration   1: 11.458 ns/op
+Iteration   2: 9.818 ns/op
+Iteration   3: 10.944 ns/op
+Iteration   4: 10.738 ns/op
+Iteration   5: 11.266 ns/op
+Iteration   6: 10.504 ns/op
+Iteration   7: 11.262 ns/op
+Iteration   8: 10.474 ns/op
+
+# Run progress: 62.50% complete, ETA 00:01:39
+# Fork: 2 of 2
+# Warmup Iteration   1: 45.998 ns/op
+# Warmup Iteration   2: 30.128 ns/op
+# Warmup Iteration   3: 21.018 ns/op
+# Warmup Iteration   4: 14.532 ns/op
+# Warmup Iteration   5: 10.478 ns/op
+# Warmup Iteration   6: 10.058 ns/op
+Iteration   1: 10.256 ns/op
+Iteration   2: 11.282 ns/op
+Iteration   3: 10.102 ns/op
+Iteration   4: 9.992 ns/op
+Iteration   5: 13.556 ns/op
+Iteration   6: 11.122 ns/op
+Iteration   7: 15.908 ns/op
+Iteration   8: 10.466 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =     11.197 ±(99.9%) 1.558 ns/op
+
+  Histogram, ns/op:
+    [ 9.000,  9.500) = 0 
+    [ 9.500, 10.000) = 2 
+    [10.000, 10.500) = 4 
+    [10.500, 11.000) = 3 
+    [11.000, 11.500) = 5 
+    [11.500, 12.000) = 0 
+    [12.000, 12.500) = 0 
+    [12.500, 13.000) = 0 
+    [13.000, 13.500) = 0 
+    [13.500, 14.000) = 1 
+    [14.000, 14.500) = 0 
+    [14.500, 15.000) = 0 
+    [15.000, 15.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =      9.818 ns/op
+     p(50.0000) =     10.841 ns/op
+     p(90.0000) =     14.262 ns/op
+     p(95.0000) =     15.908 ns/op
+     p(99.0000) =     15.908 ns/op
+     p(99.9000) =     15.908 ns/op
+     p(99.9900) =     15.908 ns/op
+     p(99.9990) =     15.908 ns/op
+     p(99.9999) =     15.908 ns/op
+    p(100.0000) =     15.908 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = HashedWheel, size = 2000000, times = spread)
+
+# Run progress: 66.67% complete, ETA 00:01:24
+# Fork: 1 of 2
+# Warmup Iteration   1: 50.134 ns/op
+# Warmup Iteration   2: 30.176 ns/op
+# Warmup Iteration   3: 17.178 ns/op
+# Warmup Iteration   4: 15.116 ns/op
+# Warmup Iteration   5: 10.590 ns/op
+# Warmup Iteration   6: 11.338 ns/op
+Iteration   1: 11.286 ns/op
+Iteration   2: 12.476 ns/op
+Iteration   3: 10.742 ns/op
+Iteration   4: 11.192 ns/op
+Iteration   5: 11.564 ns/op
+Iteration   6: 12.034 ns/op
+Iteration   7: 11.134 ns/op
+Iteration   8: 12.146 ns/op
+
+# Run progress: 70.83% complete, ETA 00:01:12
+# Fork: 2 of 2
+# Warmup Iteration   1: 49.950 ns/op
+# Warmup Iteration   2: 28.160 ns/op
+# Warmup Iteration   3: 16.552 ns/op
+# Warmup Iteration   4: 14.288 ns/op
+# Warmup Iteration   5: 11.886 ns/op
+# Warmup Iteration   6: 11.052 ns/op
+Iteration   1: 12.040 ns/op
+Iteration   2: 11.316 ns/op
+Iteration   3: 12.846 ns/op
+Iteration   4: 13.190 ns/op
+Iteration   5: 11.928 ns/op
+Iteration   6: 12.004 ns/op
+Iteration   7: 11.434 ns/op
+Iteration   8: 11.400 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =     11.796 ±(99.9%) 0.673 ns/op
+
+  Histogram, ns/op:
+    [10.000, 10.250) = 0 
+    [10.250, 10.500) = 0 
+    [10.500, 10.750) = 1 
+    [10.750, 11.000) = 0 
+    [11.000, 11.250) = 2 
+    [11.250, 11.500) = 4 
+    [11.500, 11.750) = 1 
+    [11.750, 12.000) = 1 
+    [12.000, 12.250) = 4 
+    [12.250, 12.500) = 1 
+    [12.500, 12.750) = 0 
+    [12.750, 13.000) = 1 
+    [13.000, 13.250) = 1 
+    [13.250, 13.500) = 0 
+    [13.500, 13.750) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =     10.742 ns/op
+     p(50.0000) =     11.746 ns/op
+     p(90.0000) =     12.949 ns/op
+     p(95.0000) =     13.190 ns/op
+     p(99.0000) =     13.190 ns/op
+     p(99.9000) =     13.190 ns/op
+     p(99.9900) =     13.190 ns/op
+     p(99.9990) =     13.190 ns/op
+     p(99.9999) =     13.190 ns/op
+    p(100.0000) =     13.190 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = HierarchicalWheel, size = 100000, times = spread)
+
+# Run progress: 75.00% complete, ETA 00:01:00
+# Fork: 1 of 2
+# Warmup Iteration   1: 45.272 ns/op
+# Warmup Iteration   2: 29.170 ns/op
+# Warmup Iteration   3: 15.668 ns/op
+# Warmup Iteration   4: 13.746 ns/op
+# Warmup Iteration   5: 11.128 ns/op
+# Warmup Iteration   6: 10.778 ns/op
+Iteration   1: 12.218 ns/op
+Iteration   2: 12.672 ns/op
+Iteration   3: 12.648 ns/op
+Iteration   4: 11.182 ns/op
+Iteration   5: 9.746 ns/op
+Iteration   6: 17.898 ns/op
+Iteration   7: 16.164 ns/op
+Iteration   8: 14.938 ns/op
+
+# Run progress: 79.17% complete, ETA 00:00:48
+# Fork: 2 of 2
+# Warmup Iteration   1: 43.330 ns/op
+# Warmup Iteration   2: 26.708 ns/op
+# Warmup Iteration   3: 14.680 ns/op
+# Warmup Iteration   4: 13.592 ns/op
+# Warmup Iteration   5: 10.034 ns/op
+# Warmup Iteration   6: 11.618 ns/op
+Iteration   1: 13.656 ns/op
+Iteration   2: 9.818 ns/op
+Iteration   3: 9.596 ns/op
+Iteration   4: 11.638 ns/op
+Iteration   5: 14.926 ns/op
+Iteration   6: 9.356 ns/op
+Iteration   7: 18.368 ns/op
+Iteration   8: 11.218 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =     12.878 ±(99.9%) 2.942 ns/op
+
+  Histogram, ns/op:
+    [ 9.000, 10.000) = 4 
+    [10.000, 11.000) = 0 
+    [11.000, 12.000) = 3 
+    [12.000, 13.000) = 3 
+    [13.000, 14.000) = 1 
+    [14.000, 15.000) = 2 
+    [15.000, 16.000) = 0 
+    [16.000, 17.000) = 1 
+    [17.000, 18.000) = 1 
+
+  Percentiles, ns/op:
+      p(0.0000) =      9.356 ns/op
+     p(50.0000) =     12.433 ns/op
+     p(90.0000) =     18.039 ns/op
+     p(95.0000) =     18.368 ns/op
+     p(99.0000) =     18.368 ns/op
+     p(99.9000) =     18.368 ns/op
+     p(99.9900) =     18.368 ns/op
+     p(99.9990) =     18.368 ns/op
+     p(99.9999) =     18.368 ns/op
+    p(100.0000) =     18.368 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = HierarchicalWheel, size = 1000000, times = spread)
+
+# Run progress: 83.33% complete, ETA 00:00:36
+# Fork: 1 of 2
+# Warmup Iteration   1: 44.158 ns/op
+# Warmup Iteration   2: 29.840 ns/op
+# Warmup Iteration   3: 16.242 ns/op
+# Warmup Iteration   4: 12.856 ns/op
+# Warmup Iteration   5: 10.154 ns/op
+# Warmup Iteration   6: 10.404 ns/op
+Iteration   1: 18.398 ns/op
+Iteration   2: 10.804 ns/op
+Iteration   3: 12.876 ns/op
+Iteration   4: 15.038 ns/op
+Iteration   5: 10.784 ns/op
+Iteration   6: 16.076 ns/op
+Iteration   7: 10.114 ns/op
+Iteration   8: 12.140 ns/op
+
+# Run progress: 87.50% complete, ETA 00:00:26
+# Fork: 2 of 2
+# Warmup Iteration   1: 44.160 ns/op
+# Warmup Iteration   2: 27.908 ns/op
+# Warmup Iteration   3: 14.118 ns/op
+# Warmup Iteration   4: 13.212 ns/op
+# Warmup Iteration   5: 9.922 ns/op
+# Warmup Iteration   6: 9.904 ns/op
+Iteration   1: 10.488 ns/op
+Iteration   2: 11.362 ns/op
+Iteration   3: 13.674 ns/op
+Iteration   4: 10.174 ns/op
+Iteration   5: 16.310 ns/op
+Iteration   6: 10.106 ns/op
+Iteration   7: 13.182 ns/op
+Iteration   8: 9.854 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =     12.586 ±(99.9%) 2.701 ns/op
+
+  Histogram, ns/op:
+    [ 9.000, 10.000) = 1 
+    [10.000, 11.000) = 6 
+    [11.000, 12.000) = 1 
+    [12.000, 13.000) = 2 
+    [13.000, 14.000) = 2 
+    [14.000, 15.000) = 0 
+    [15.000, 16.000) = 1 
+    [16.000, 17.000) = 2 
+    [17.000, 18.000) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =      9.854 ns/op
+     p(50.0000) =     11.751 ns/op
+     p(90.0000) =     16.936 ns/op
+     p(95.0000) =     18.398 ns/op
+     p(99.0000) =     18.398 ns/op
+     p(99.9000) =     18.398 ns/op
+     p(99.9900) =     18.398 ns/op
+     p(99.9990) =     18.398 ns/op
+     p(99.9999) =     18.398 ns/op
+    p(100.0000) =     18.398 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = HierarchicalWheel, size = 2000000, times = spread)
+
+# Run progress: 91.67% complete, ETA 00:00:17
+# Fork: 1 of 2
+# Warmup Iteration   1: 45.766 ns/op
+# Warmup Iteration   2: 25.338 ns/op
+# Warmup Iteration   3: 13.754 ns/op
+# Warmup Iteration   4: 12.920 ns/op
+# Warmup Iteration   5: 9.740 ns/op
+# Warmup Iteration   6: 11.068 ns/op
+Iteration   1: 10.224 ns/op
+Iteration   2: 10.000 ns/op
+Iteration   3: 10.576 ns/op
+Iteration   4: 12.300 ns/op
+Iteration   5: 9.780 ns/op
+Iteration   6: 9.732 ns/op
+Iteration   7: 11.044 ns/op
+Iteration   8: 10.190 ns/op
+
+# Run progress: 95.83% complete, ETA 00:00:08
+# Fork: 2 of 2
+# Warmup Iteration   1: 43.422 ns/op
+# Warmup Iteration   2: 25.484 ns/op
+# Warmup Iteration   3: 14.284 ns/op
+# Warmup Iteration   4: 12.372 ns/op
+# Warmup Iteration   5: 10.036 ns/op
+# Warmup Iteration   6: 9.528 ns/op
+Iteration   1: 10.050 ns/op
+Iteration   2: 10.210 ns/op
+Iteration   3: 10.248 ns/op
+Iteration   4: 9.766 ns/op
+Iteration   5: 9.698 ns/op
+Iteration   6: 9.974 ns/op
+Iteration   7: 10.800 ns/op
+Iteration   8: 9.886 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =     10.280 ±(99.9%) 0.674 ns/op
+
+  Histogram, ns/op:
+    [ 9.000,  9.250) = 0 
+    [ 9.250,  9.500) = 0 
+    [ 9.500,  9.750) = 2 
+    [ 9.750, 10.000) = 4 
+    [10.000, 10.250) = 6 
+    [10.250, 10.500) = 0 
+    [10.500, 10.750) = 1 
+    [10.750, 11.000) = 1 
+    [11.000, 11.250) = 1 
+    [11.250, 11.500) = 0 
+    [11.500, 11.750) = 0 
+    [11.750, 12.000) = 0 
+    [12.000, 12.250) = 0 
+    [12.250, 12.500) = 1 
+    [12.500, 12.750) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =      9.698 ns/op
+     p(50.0000) =     10.120 ns/op
+     p(90.0000) =     11.421 ns/op
+     p(95.0000) =     12.300 ns/op
+     p(99.0000) =     12.300 ns/op
+     p(99.9000) =     12.300 ns/op
+     p(99.9900) =     12.300 ns/op
+     p(99.9990) =     12.300 ns/op
+     p(99.9999) =     12.300 ns/op
+    p(100.0000) =     12.300 ns/op
+
+
+# Run complete. Total time: 00:03:19
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                      (kind)   (size)  (times)  Mode  Cnt     Score    Error  Units
+StructureBench.add      PriorityQueue   100000   spread    ss   16    58.237 ± 22.955  ns/op
+StructureBench.add      PriorityQueue  1000000   spread    ss   16    81.337 ±  4.328  ns/op
+StructureBench.add      PriorityQueue  2000000   spread    ss   16    85.669 ±  5.031  ns/op
+StructureBench.add     TreeMapBuckets   100000   spread    ss   16   537.764 ± 13.862  ns/op
+StructureBench.add     TreeMapBuckets  1000000   spread    ss   16  1031.507 ± 34.928  ns/op
+StructureBench.add     TreeMapBuckets  2000000   spread    ss   16  1118.873 ± 29.109  ns/op
+StructureBench.add        HashedWheel   100000   spread    ss   16    14.429 ±  3.081  ns/op
+StructureBench.add        HashedWheel  1000000   spread    ss   16    11.197 ±  1.558  ns/op
+StructureBench.add        HashedWheel  2000000   spread    ss   16    11.796 ±  0.673  ns/op
+StructureBench.add  HierarchicalWheel   100000   spread    ss   16    12.878 ±  2.942  ns/op
+StructureBench.add  HierarchicalWheel  1000000   spread    ss   16    12.586 ±  2.701  ns/op
+StructureBench.add  HierarchicalWheel  2000000   spread    ss   16    10.280 ±  0.674  ns/op
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelMany
+# Parameters: (kind = TreeMapBuckets, size = 100000, times = spread)
+
+# Run progress: 0.00% complete, ETA 00:00:00
+# Fork: 1 of 2
+# Warmup Iteration   1: 920.850 ns/op
+# Warmup Iteration   2: 661.796 ns/op
+# Warmup Iteration   3: 536.382 ns/op
+# Warmup Iteration   4: 530.160 ns/op
+# Warmup Iteration   5: 516.908 ns/op
+# Warmup Iteration   6: 634.770 ns/op
+Iteration   1: 529.834 ns/op
+Iteration   2: 521.310 ns/op
+Iteration   3: 593.894 ns/op
+Iteration   4: 568.034 ns/op
+Iteration   5: 520.990 ns/op
+Iteration   6: 525.870 ns/op
+Iteration   7: 548.710 ns/op
+Iteration   8: 518.640 ns/op
+
+# Run progress: 5.56% complete, ETA 00:00:33
+# Fork: 2 of 2
+# Warmup Iteration   1: 912.326 ns/op
+# Warmup Iteration   2: 655.478 ns/op
+# Warmup Iteration   3: 548.610 ns/op
+# Warmup Iteration   4: 518.202 ns/op
+# Warmup Iteration   5: 523.346 ns/op
+# Warmup Iteration   6: 648.716 ns/op
+Iteration   1: 524.270 ns/op
+Iteration   2: 615.506 ns/op
+Iteration   3: 523.594 ns/op
+Iteration   4: 574.254 ns/op
+Iteration   5: 513.996 ns/op
+Iteration   6: 530.106 ns/op
+Iteration   7: 516.644 ns/op
+Iteration   8: 521.004 ns/op
+
+
+Result "lab.StructureBench.cancelMany":
+  N = 16
+  mean =    540.416 ±(99.9%) 31.443 ns/op
+
+  Histogram, ns/op:
+    [500.000, 512.500) = 0 
+    [512.500, 525.000) = 8 
+    [525.000, 537.500) = 3 
+    [537.500, 550.000) = 1 
+    [550.000, 562.500) = 0 
+    [562.500, 575.000) = 2 
+    [575.000, 587.500) = 0 
+    [587.500, 600.000) = 1 
+    [600.000, 612.500) = 0 
+    [612.500, 625.000) = 1 
+    [625.000, 637.500) = 0 
+    [637.500, 650.000) = 0 
+    [650.000, 662.500) = 0 
+    [662.500, 675.000) = 0 
+    [675.000, 687.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =    513.996 ns/op
+     p(50.0000) =    525.070 ns/op
+     p(90.0000) =    600.378 ns/op
+     p(95.0000) =    615.506 ns/op
+     p(99.0000) =    615.506 ns/op
+     p(99.9000) =    615.506 ns/op
+     p(99.9900) =    615.506 ns/op
+     p(99.9990) =    615.506 ns/op
+     p(99.9999) =    615.506 ns/op
+    p(100.0000) =    615.506 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelMany
+# Parameters: (kind = TreeMapBuckets, size = 1000000, times = spread)
+
+# Run progress: 11.11% complete, ETA 00:00:31
+# Fork: 1 of 2
+# Warmup Iteration   1: 1601.040 ns/op
+# Warmup Iteration   2: 1272.522 ns/op
+# Warmup Iteration   3: 1226.076 ns/op
+# Warmup Iteration   4: 1201.788 ns/op
+# Warmup Iteration   5: 1202.186 ns/op
+# Warmup Iteration   6: 1215.104 ns/op
+Iteration   1: 1197.060 ns/op
+Iteration   2: 1188.680 ns/op
+Iteration   3: 1214.216 ns/op
+Iteration   4: 1211.056 ns/op
+Iteration   5: 1200.098 ns/op
+Iteration   6: 1197.756 ns/op
+Iteration   7: 1227.352 ns/op
+Iteration   8: 1202.208 ns/op
+
+# Run progress: 16.67% complete, ETA 00:02:03
+# Fork: 2 of 2
+# Warmup Iteration   1: 1665.084 ns/op
+# Warmup Iteration   2: 1230.788 ns/op
+# Warmup Iteration   3: 1215.788 ns/op
+# Warmup Iteration   4: 1197.928 ns/op
+# Warmup Iteration   5: 1194.276 ns/op
+# Warmup Iteration   6: 1203.448 ns/op
+Iteration   1: 1220.294 ns/op
+Iteration   2: 1194.886 ns/op
+Iteration   3: 1188.984 ns/op
+Iteration   4: 1188.612 ns/op
+Iteration   5: 1189.006 ns/op
+Iteration   6: 1199.824 ns/op
+Iteration   7: 1217.904 ns/op
+Iteration   8: 1154.664 ns/op
+
+
+Result "lab.StructureBench.cancelMany":
+  N = 16
+  mean =   1199.538 ±(99.9%) 17.442 ns/op
+
+  Histogram, ns/op:
+    [1150.000, 1155.000) = 1 
+    [1155.000, 1160.000) = 0 
+    [1160.000, 1165.000) = 0 
+    [1165.000, 1170.000) = 0 
+    [1170.000, 1175.000) = 0 
+    [1175.000, 1180.000) = 0 
+    [1180.000, 1185.000) = 0 
+    [1185.000, 1190.000) = 4 
+    [1190.000, 1195.000) = 1 
+    [1195.000, 1200.000) = 3 
+    [1200.000, 1205.000) = 2 
+    [1205.000, 1210.000) = 0 
+    [1210.000, 1215.000) = 2 
+    [1215.000, 1220.000) = 1 
+    [1220.000, 1225.000) = 1 
+
+  Percentiles, ns/op:
+      p(0.0000) =   1154.664 ns/op
+     p(50.0000) =   1198.790 ns/op
+     p(90.0000) =   1222.411 ns/op
+     p(95.0000) =   1227.352 ns/op
+     p(99.0000) =   1227.352 ns/op
+     p(99.9000) =   1227.352 ns/op
+     p(99.9900) =   1227.352 ns/op
+     p(99.9990) =   1227.352 ns/op
+     p(99.9999) =   1227.352 ns/op
+    p(100.0000) =   1227.352 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelMany
+# Parameters: (kind = TreeMapBuckets, size = 2000000, times = spread)
+
+# Run progress: 22.22% complete, ETA 00:02:39
+# Fork: 1 of 2
+# Warmup Iteration   1: 1711.938 ns/op
+# Warmup Iteration   2: 1426.696 ns/op
+# Warmup Iteration   3: 1414.034 ns/op
+# Warmup Iteration   4: 1343.594 ns/op
+# Warmup Iteration   5: 1380.568 ns/op
+# Warmup Iteration   6: 1340.004 ns/op
+Iteration   1: 1310.628 ns/op
+Iteration   2: 1254.502 ns/op
+Iteration   3: 1269.054 ns/op
+Iteration   4: 1278.256 ns/op
+Iteration   5: 1266.626 ns/op
+Iteration   6: 1267.246 ns/op
+Iteration   7: 1257.420 ns/op
+Iteration   8: 1250.284 ns/op
+
+# Run progress: 27.78% complete, ETA 00:04:00
+# Fork: 2 of 2
+# Warmup Iteration   1: 1833.860 ns/op
+# Warmup Iteration   2: 1420.102 ns/op
+# Warmup Iteration   3: 1389.716 ns/op
+# Warmup Iteration   4: 1367.568 ns/op
+# Warmup Iteration   5: 1352.462 ns/op
+# Warmup Iteration   6: 1315.228 ns/op
+Iteration   1: 1301.026 ns/op
+Iteration   2: 1255.204 ns/op
+Iteration   3: 1269.436 ns/op
+Iteration   4: 1257.086 ns/op
+Iteration   5: 1277.052 ns/op
+Iteration   6: 1274.306 ns/op
+Iteration   7: 1335.324 ns/op
+Iteration   8: 1245.282 ns/op
+
+
+Result "lab.StructureBench.cancelMany":
+  N = 16
+  mean =   1273.046 ±(99.9%) 24.483 ns/op
+
+  Histogram, ns/op:
+    [1240.000, 1250.000) = 1 
+    [1250.000, 1260.000) = 5 
+    [1260.000, 1270.000) = 4 
+    [1270.000, 1280.000) = 3 
+    [1280.000, 1290.000) = 0 
+    [1290.000, 1300.000) = 0 
+    [1300.000, 1310.000) = 1 
+    [1310.000, 1320.000) = 1 
+    [1320.000, 1330.000) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =   1245.282 ns/op
+     p(50.0000) =   1268.150 ns/op
+     p(90.0000) =   1318.037 ns/op
+     p(95.0000) =   1335.324 ns/op
+     p(99.0000) =   1335.324 ns/op
+     p(99.9000) =   1335.324 ns/op
+     p(99.9900) =   1335.324 ns/op
+     p(99.9990) =   1335.324 ns/op
+     p(99.9999) =   1335.324 ns/op
+    p(100.0000) =   1335.324 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelMany
+# Parameters: (kind = HashedWheel, size = 100000, times = spread)
+
+# Run progress: 33.33% complete, ETA 00:04:38
+# Fork: 1 of 2
+# Warmup Iteration   1: 76.510 ns/op
+# Warmup Iteration   2: 45.550 ns/op
+# Warmup Iteration   3: 33.850 ns/op
+# Warmup Iteration   4: 33.628 ns/op
+# Warmup Iteration   5: 29.876 ns/op
+# Warmup Iteration   6: 26.682 ns/op
+Iteration   1: 27.458 ns/op
+Iteration   2: 27.338 ns/op
+Iteration   3: 25.944 ns/op
+Iteration   4: 25.432 ns/op
+Iteration   5: 27.244 ns/op
+Iteration   6: 27.812 ns/op
+Iteration   7: 26.988 ns/op
+Iteration   8: 26.888 ns/op
+
+# Run progress: 38.89% complete, ETA 00:03:40
+# Fork: 2 of 2
+# Warmup Iteration   1: 78.076 ns/op
+# Warmup Iteration   2: 45.196 ns/op
+# Warmup Iteration   3: 33.698 ns/op
+# Warmup Iteration   4: 32.056 ns/op
+# Warmup Iteration   5: 26.378 ns/op
+# Warmup Iteration   6: 26.344 ns/op
+Iteration   1: 26.974 ns/op
+Iteration   2: 29.518 ns/op
+Iteration   3: 28.972 ns/op
+Iteration   4: 24.710 ns/op
+Iteration   5: 25.390 ns/op
+Iteration   6: 26.868 ns/op
+Iteration   7: 24.930 ns/op
+Iteration   8: 26.776 ns/op
+
+
+Result "lab.StructureBench.cancelMany":
+  N = 16
+  mean =     26.828 ±(99.9%) 1.355 ns/op
+
+  Histogram, ns/op:
+    [24.000, 24.500) = 0 
+    [24.500, 25.000) = 2 
+    [25.000, 25.500) = 2 
+    [25.500, 26.000) = 1 
+    [26.000, 26.500) = 0 
+    [26.500, 27.000) = 5 
+    [27.000, 27.500) = 3 
+    [27.500, 28.000) = 1 
+    [28.000, 28.500) = 0 
+    [28.500, 29.000) = 1 
+    [29.000, 29.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =     24.710 ns/op
+     p(50.0000) =     26.931 ns/op
+     p(90.0000) =     29.136 ns/op
+     p(95.0000) =     29.518 ns/op
+     p(99.0000) =     29.518 ns/op
+     p(99.9000) =     29.518 ns/op
+     p(99.9900) =     29.518 ns/op
+     p(99.9990) =     29.518 ns/op
+     p(99.9999) =     29.518 ns/op
+    p(100.0000) =     29.518 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelMany
+# Parameters: (kind = HashedWheel, size = 1000000, times = spread)
+
+# Run progress: 44.44% complete, ETA 00:02:56
+# Fork: 1 of 2
+# Warmup Iteration   1: 258.090 ns/op
+# Warmup Iteration   2: 221.828 ns/op
+# Warmup Iteration   3: 207.884 ns/op
+# Warmup Iteration   4: 179.242 ns/op
+# Warmup Iteration   5: 179.804 ns/op
+# Warmup Iteration   6: 187.306 ns/op
+Iteration   1: 172.864 ns/op
+Iteration   2: 177.556 ns/op
+Iteration   3: 178.486 ns/op
+Iteration   4: 187.838 ns/op
+Iteration   5: 177.196 ns/op
+Iteration   6: 176.340 ns/op
+Iteration   7: 180.108 ns/op
+Iteration   8: 179.916 ns/op
+
+# Run progress: 50.00% complete, ETA 00:02:23
+# Fork: 2 of 2
+# Warmup Iteration   1: 257.176 ns/op
+# Warmup Iteration   2: 232.550 ns/op
+# Warmup Iteration   3: 235.856 ns/op
+# Warmup Iteration   4: 179.852 ns/op
+# Warmup Iteration   5: 181.426 ns/op
+# Warmup Iteration   6: 182.022 ns/op
+Iteration   1: 179.248 ns/op
+Iteration   2: 175.742 ns/op
+Iteration   3: 177.370 ns/op
+Iteration   4: 174.014 ns/op
+Iteration   5: 186.490 ns/op
+Iteration   6: 172.820 ns/op
+Iteration   7: 174.600 ns/op
+Iteration   8: 176.492 ns/op
+
+
+Result "lab.StructureBench.cancelMany":
+  N = 16
+  mean =    177.943 ±(99.9%) 4.326 ns/op
+
+  Histogram, ns/op:
+    [170.000, 171.250) = 0 
+    [171.250, 172.500) = 0 
+    [172.500, 173.750) = 2 
+    [173.750, 175.000) = 2 
+    [175.000, 176.250) = 1 
+    [176.250, 177.500) = 4 
+    [177.500, 178.750) = 2 
+    [178.750, 180.000) = 2 
+    [180.000, 181.250) = 1 
+    [181.250, 182.500) = 0 
+    [182.500, 183.750) = 0 
+    [183.750, 185.000) = 0 
+    [185.000, 186.250) = 0 
+    [186.250, 187.500) = 1 
+    [187.500, 188.750) = 1 
+
+  Percentiles, ns/op:
+      p(0.0000) =    172.820 ns/op
+     p(50.0000) =    177.283 ns/op
+     p(90.0000) =    186.894 ns/op
+     p(95.0000) =    187.838 ns/op
+     p(99.0000) =    187.838 ns/op
+     p(99.9000) =    187.838 ns/op
+     p(99.9900) =    187.838 ns/op
+     p(99.9990) =    187.838 ns/op
+     p(99.9999) =    187.838 ns/op
+    p(100.0000) =    187.838 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelMany
+# Parameters: (kind = HashedWheel, size = 2000000, times = spread)
+
+# Run progress: 55.56% complete, ETA 00:01:56
+# Fork: 1 of 2
+# Warmup Iteration   1: 284.938 ns/op
+# Warmup Iteration   2: 226.482 ns/op
+# Warmup Iteration   3: 250.926 ns/op
+# Warmup Iteration   4: 212.630 ns/op
+# Warmup Iteration   5: 203.542 ns/op
+# Warmup Iteration   6: 206.772 ns/op
+Iteration   1: 218.586 ns/op
+Iteration   2: 220.928 ns/op
+Iteration   3: 219.328 ns/op
+Iteration   4: 212.380 ns/op
+Iteration   5: 222.722 ns/op
+Iteration   6: 214.770 ns/op
+Iteration   7: 228.008 ns/op
+Iteration   8: 206.436 ns/op
+
+# Run progress: 61.11% complete, ETA 00:01:37
+# Fork: 2 of 2
+# Warmup Iteration   1: 290.478 ns/op
+# Warmup Iteration   2: 236.866 ns/op
+# Warmup Iteration   3: 248.232 ns/op
+# Warmup Iteration   4: 216.550 ns/op
+# Warmup Iteration   5: 215.300 ns/op
+# Warmup Iteration   6: 220.200 ns/op
+Iteration   1: 206.524 ns/op
+Iteration   2: 214.266 ns/op
+Iteration   3: 227.412 ns/op
+Iteration   4: 213.186 ns/op
+Iteration   5: 213.528 ns/op
+Iteration   6: 212.176 ns/op
+Iteration   7: 213.970 ns/op
+Iteration   8: 213.180 ns/op
+
+
+Result "lab.StructureBench.cancelMany":
+  N = 16
+  mean =    216.087 ±(99.9%) 6.446 ns/op
+
+  Histogram, ns/op:
+    [200.000, 202.500) = 0 
+    [202.500, 205.000) = 0 
+    [205.000, 207.500) = 2 
+    [207.500, 210.000) = 0 
+    [210.000, 212.500) = 2 
+    [212.500, 215.000) = 6 
+    [215.000, 217.500) = 0 
+    [217.500, 220.000) = 2 
+    [220.000, 222.500) = 1 
+    [222.500, 225.000) = 1 
+    [225.000, 227.500) = 1 
+
+  Percentiles, ns/op:
+      p(0.0000) =    206.436 ns/op
+     p(50.0000) =    214.118 ns/op
+     p(90.0000) =    227.591 ns/op
+     p(95.0000) =    228.008 ns/op
+     p(99.0000) =    228.008 ns/op
+     p(99.9000) =    228.008 ns/op
+     p(99.9900) =    228.008 ns/op
+     p(99.9990) =    228.008 ns/op
+     p(99.9999) =    228.008 ns/op
+    p(100.0000) =    228.008 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelMany
+# Parameters: (kind = HierarchicalWheel, size = 100000, times = spread)
+
+# Run progress: 66.67% complete, ETA 00:01:19
+# Fork: 1 of 2
+# Warmup Iteration   1: 74.110 ns/op
+# Warmup Iteration   2: 45.352 ns/op
+# Warmup Iteration   3: 31.328 ns/op
+# Warmup Iteration   4: 31.022 ns/op
+# Warmup Iteration   5: 26.450 ns/op
+# Warmup Iteration   6: 26.150 ns/op
+Iteration   1: 26.148 ns/op
+Iteration   2: 25.638 ns/op
+Iteration   3: 27.288 ns/op
+Iteration   4: 24.806 ns/op
+Iteration   5: 26.554 ns/op
+Iteration   6: 24.242 ns/op
+Iteration   7: 25.450 ns/op
+Iteration   8: 26.194 ns/op
+
+# Run progress: 72.22% complete, ETA 00:01:01
+# Fork: 2 of 2
+# Warmup Iteration   1: 74.768 ns/op
+# Warmup Iteration   2: 51.338 ns/op
+# Warmup Iteration   3: 34.236 ns/op
+# Warmup Iteration   4: 30.658 ns/op
+# Warmup Iteration   5: 25.228 ns/op
+# Warmup Iteration   6: 26.628 ns/op
+Iteration   1: 25.454 ns/op
+Iteration   2: 25.208 ns/op
+Iteration   3: 24.526 ns/op
+Iteration   4: 25.004 ns/op
+Iteration   5: 25.822 ns/op
+Iteration   6: 26.332 ns/op
+Iteration   7: 26.182 ns/op
+Iteration   8: 23.526 ns/op
+
+
+Result "lab.StructureBench.cancelMany":
+  N = 16
+  mean =     25.523 ±(99.9%) 0.974 ns/op
+
+  Histogram, ns/op:
+    [23.000, 23.500) = 0 
+    [23.500, 24.000) = 1 
+    [24.000, 24.500) = 1 
+    [24.500, 25.000) = 2 
+    [25.000, 25.500) = 4 
+    [25.500, 26.000) = 2 
+    [26.000, 26.500) = 4 
+    [26.500, 27.000) = 1 
+    [27.000, 27.500) = 1 
+
+  Percentiles, ns/op:
+      p(0.0000) =     23.526 ns/op
+     p(50.0000) =     25.546 ns/op
+     p(90.0000) =     26.774 ns/op
+     p(95.0000) =     27.288 ns/op
+     p(99.0000) =     27.288 ns/op
+     p(99.9000) =     27.288 ns/op
+     p(99.9900) =     27.288 ns/op
+     p(99.9990) =     27.288 ns/op
+     p(99.9999) =     27.288 ns/op
+    p(100.0000) =     27.288 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelMany
+# Parameters: (kind = HierarchicalWheel, size = 1000000, times = spread)
+
+# Run progress: 77.78% complete, ETA 00:00:45
+# Fork: 1 of 2
+# Warmup Iteration   1: 256.674 ns/op
+# Warmup Iteration   2: 226.892 ns/op
+# Warmup Iteration   3: 202.822 ns/op
+# Warmup Iteration   4: 174.830 ns/op
+# Warmup Iteration   5: 179.004 ns/op
+# Warmup Iteration   6: 177.934 ns/op
+Iteration   1: 203.772 ns/op
+Iteration   2: 195.058 ns/op
+Iteration   3: 181.876 ns/op
+Iteration   4: 192.792 ns/op
+Iteration   5: 183.088 ns/op
+Iteration   6: 180.102 ns/op
+Iteration   7: 166.304 ns/op
+Iteration   8: 178.992 ns/op
+
+# Run progress: 83.33% complete, ETA 00:00:32
+# Fork: 2 of 2
+# Warmup Iteration   1: 251.616 ns/op
+# Warmup Iteration   2: 211.482 ns/op
+# Warmup Iteration   3: 221.684 ns/op
+# Warmup Iteration   4: 177.848 ns/op
+# Warmup Iteration   5: 180.560 ns/op
+# Warmup Iteration   6: 178.040 ns/op
+Iteration   1: 170.698 ns/op
+Iteration   2: 183.456 ns/op
+Iteration   3: 187.014 ns/op
+Iteration   4: 171.720 ns/op
+Iteration   5: 197.214 ns/op
+Iteration   6: 179.410 ns/op
+Iteration   7: 171.216 ns/op
+Iteration   8: 175.562 ns/op
+
+
+Result "lab.StructureBench.cancelMany":
+  N = 16
+  mean =    182.392 ±(99.9%) 10.761 ns/op
+
+  Histogram, ns/op:
+    [160.000, 165.000) = 0 
+    [165.000, 170.000) = 1 
+    [170.000, 175.000) = 3 
+    [175.000, 180.000) = 3 
+    [180.000, 185.000) = 4 
+    [185.000, 190.000) = 1 
+    [190.000, 195.000) = 1 
+    [195.000, 200.000) = 2 
+    [200.000, 205.000) = 1 
+
+  Percentiles, ns/op:
+      p(0.0000) =    166.304 ns/op
+     p(50.0000) =    180.989 ns/op
+     p(90.0000) =    199.181 ns/op
+     p(95.0000) =    203.772 ns/op
+     p(99.0000) =    203.772 ns/op
+     p(99.9000) =    203.772 ns/op
+     p(99.9900) =    203.772 ns/op
+     p(99.9990) =    203.772 ns/op
+     p(99.9999) =    203.772 ns/op
+    p(100.0000) =    203.772 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelMany
+# Parameters: (kind = HierarchicalWheel, size = 2000000, times = spread)
+
+# Run progress: 88.89% complete, ETA 00:00:20
+# Fork: 1 of 2
+# Warmup Iteration   1: 297.172 ns/op
+# Warmup Iteration   2: 260.836 ns/op
+# Warmup Iteration   3: 260.544 ns/op
+# Warmup Iteration   4: 220.264 ns/op
+# Warmup Iteration   5: 220.294 ns/op
+# Warmup Iteration   6: 217.784 ns/op
+Iteration   1: 221.376 ns/op
+Iteration   2: 220.658 ns/op
+Iteration   3: 212.494 ns/op
+Iteration   4: 219.974 ns/op
+Iteration   5: 216.934 ns/op
+Iteration   6: 228.504 ns/op
+Iteration   7: 215.174 ns/op
+Iteration   8: 212.004 ns/op
+
+# Run progress: 94.44% complete, ETA 00:00:10
+# Fork: 2 of 2
+# Warmup Iteration   1: 290.364 ns/op
+# Warmup Iteration   2: 224.796 ns/op
+# Warmup Iteration   3: 258.114 ns/op
+# Warmup Iteration   4: 210.670 ns/op
+# Warmup Iteration   5: 219.958 ns/op
+# Warmup Iteration   6: 218.806 ns/op
+Iteration   1: 213.346 ns/op
+Iteration   2: 209.788 ns/op
+Iteration   3: 225.964 ns/op
+Iteration   4: 216.164 ns/op
+Iteration   5: 211.808 ns/op
+Iteration   6: 209.052 ns/op
+Iteration   7: 229.906 ns/op
+Iteration   8: 229.620 ns/op
+
+
+Result "lab.StructureBench.cancelMany":
+  N = 16
+  mean =    218.298 ±(99.9%) 7.237 ns/op
+
+  Histogram, ns/op:
+    [200.000, 202.500) = 0 
+    [202.500, 205.000) = 0 
+    [205.000, 207.500) = 0 
+    [207.500, 210.000) = 2 
+    [210.000, 212.500) = 3 
+    [212.500, 215.000) = 1 
+    [215.000, 217.500) = 3 
+    [217.500, 220.000) = 1 
+    [220.000, 222.500) = 2 
+    [222.500, 225.000) = 0 
+    [225.000, 227.500) = 1 
+
+  Percentiles, ns/op:
+      p(0.0000) =    209.052 ns/op
+     p(50.0000) =    216.549 ns/op
+     p(90.0000) =    229.706 ns/op
+     p(95.0000) =    229.906 ns/op
+     p(99.0000) =    229.906 ns/op
+     p(99.9000) =    229.906 ns/op
+     p(99.9900) =    229.906 ns/op
+     p(99.9990) =    229.906 ns/op
+     p(99.9999) =    229.906 ns/op
+    p(100.0000) =    229.906 ns/op
+
+
+# Run complete. Total time: 00:02:57
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                             (kind)   (size)  (times)  Mode  Cnt     Score    Error  Units
+StructureBench.cancelMany     TreeMapBuckets   100000   spread    ss   16   540.416 ± 31.443  ns/op
+StructureBench.cancelMany     TreeMapBuckets  1000000   spread    ss   16  1199.538 ± 17.442  ns/op
+StructureBench.cancelMany     TreeMapBuckets  2000000   spread    ss   16  1273.046 ± 24.483  ns/op
+StructureBench.cancelMany        HashedWheel   100000   spread    ss   16    26.828 ±  1.355  ns/op
+StructureBench.cancelMany        HashedWheel  1000000   spread    ss   16   177.943 ±  4.326  ns/op
+StructureBench.cancelMany        HashedWheel  2000000   spread    ss   16   216.087 ±  6.446  ns/op
+StructureBench.cancelMany  HierarchicalWheel   100000   spread    ss   16    25.523 ±  0.974  ns/op
+StructureBench.cancelMany  HierarchicalWheel  1000000   spread    ss   16   182.392 ± 10.761  ns/op
+StructureBench.cancelMany  HierarchicalWheel  2000000   spread    ss   16   218.298 ±  7.237  ns/op
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelFew
+# Parameters: (kind = PriorityQueue, size = 100000, times = spread)
+
+# Run progress: 0.00% complete, ETA 00:00:00
+# Fork: 1 of 2
+# Warmup Iteration   1: 49541.500 ns/op
+# Warmup Iteration   2: 16421.000 ns/op
+# Warmup Iteration   3: 15288.000 ns/op
+# Warmup Iteration   4: 15216.500 ns/op
+# Warmup Iteration   5: 17696.500 ns/op
+# Warmup Iteration   6: 15588.500 ns/op
+Iteration   1: 15497.000 ns/op
+Iteration   2: 15893.000 ns/op
+Iteration   3: 16047.000 ns/op
+Iteration   4: 16529.500 ns/op
+Iteration   5: 17343.500 ns/op
+Iteration   6: 15790.500 ns/op
+Iteration   7: 15711.000 ns/op
+Iteration   8: 16032.000 ns/op
+
+# Run progress: 16.67% complete, ETA 00:00:03
+# Fork: 2 of 2
+# Warmup Iteration   1: 46725.000 ns/op
+# Warmup Iteration   2: 15331.500 ns/op
+# Warmup Iteration   3: 16872.500 ns/op
+# Warmup Iteration   4: 15409.500 ns/op
+# Warmup Iteration   5: 15545.000 ns/op
+# Warmup Iteration   6: 15325.500 ns/op
+Iteration   1: 17004.000 ns/op
+Iteration   2: 14684.000 ns/op
+Iteration   3: 14525.000 ns/op
+Iteration   4: 14399.000 ns/op
+Iteration   5: 16984.000 ns/op
+Iteration   6: 16143.000 ns/op
+Iteration   7: 16486.000 ns/op
+Iteration   8: 17051.000 ns/op
+
+
+Result "lab.StructureBench.cancelFew":
+  N = 16
+  mean =  16007.469 ±(99.9%) 921.553 ns/op
+
+  Histogram, ns/op:
+    [14000.000, 14250.000) = 0 
+    [14250.000, 14500.000) = 1 
+    [14500.000, 14750.000) = 2 
+    [14750.000, 15000.000) = 0 
+    [15000.000, 15250.000) = 0 
+    [15250.000, 15500.000) = 1 
+    [15500.000, 15750.000) = 1 
+    [15750.000, 16000.000) = 2 
+    [16000.000, 16250.000) = 3 
+    [16250.000, 16500.000) = 1 
+    [16500.000, 16750.000) = 1 
+    [16750.000, 17000.000) = 1 
+    [17000.000, 17250.000) = 2 
+    [17250.000, 17500.000) = 1 
+    [17500.000, 17750.000) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =  14399.000 ns/op
+     p(50.0000) =  16039.500 ns/op
+     p(90.0000) =  17138.750 ns/op
+     p(95.0000) =  17343.500 ns/op
+     p(99.0000) =  17343.500 ns/op
+     p(99.9000) =  17343.500 ns/op
+     p(99.9900) =  17343.500 ns/op
+     p(99.9990) =  17343.500 ns/op
+     p(99.9999) =  17343.500 ns/op
+    p(100.0000) =  17343.500 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelFew
+# Parameters: (kind = PriorityQueue, size = 1000000, times = spread)
+
+# Run progress: 33.33% complete, ETA 00:00:02
+# Fork: 1 of 2
+# Warmup Iteration   1: 128263.500 ns/op
+# Warmup Iteration   2: 87035.500 ns/op
+# Warmup Iteration   3: 92756.000 ns/op
+# Warmup Iteration   4: 90935.000 ns/op
+# Warmup Iteration   5: 91101.500 ns/op
+# Warmup Iteration   6: 92510.000 ns/op
+Iteration   1: 90596.500 ns/op
+Iteration   2: 92933.000 ns/op
+Iteration   3: 87993.500 ns/op
+Iteration   4: 91941.500 ns/op
+Iteration   5: 94857.000 ns/op
+Iteration   6: 92793.500 ns/op
+Iteration   7: 88257.000 ns/op
+Iteration   8: 87719.000 ns/op
+
+# Run progress: 50.00% complete, ETA 00:00:04
+# Fork: 2 of 2
+# Warmup Iteration   1: 130431.000 ns/op
+# Warmup Iteration   2: 89998.000 ns/op
+# Warmup Iteration   3: 92950.500 ns/op
+# Warmup Iteration   4: 92293.500 ns/op
+# Warmup Iteration   5: 91726.500 ns/op
+# Warmup Iteration   6: 92378.000 ns/op
+Iteration   1: 92791.500 ns/op
+Iteration   2: 93373.000 ns/op
+Iteration   3: 88157.000 ns/op
+Iteration   4: 89950.000 ns/op
+Iteration   5: 95992.000 ns/op
+Iteration   6: 95218.500 ns/op
+Iteration   7: 89431.500 ns/op
+Iteration   8: 86998.500 ns/op
+
+
+Result "lab.StructureBench.cancelFew":
+  N = 16
+  mean =  91187.688 ±(99.9%) 2984.267 ns/op
+
+  Histogram, ns/op:
+    [86000.000, 87000.000) = 1 
+    [87000.000, 88000.000) = 2 
+    [88000.000, 89000.000) = 2 
+    [89000.000, 90000.000) = 2 
+    [90000.000, 91000.000) = 1 
+    [91000.000, 92000.000) = 1 
+    [92000.000, 93000.000) = 3 
+    [93000.000, 94000.000) = 1 
+    [94000.000, 95000.000) = 1 
+
+  Percentiles, ns/op:
+      p(0.0000) =  86998.500 ns/op
+     p(50.0000) =  91269.000 ns/op
+     p(90.0000) =  95450.550 ns/op
+     p(95.0000) =  95992.000 ns/op
+     p(99.0000) =  95992.000 ns/op
+     p(99.9000) =  95992.000 ns/op
+     p(99.9900) =  95992.000 ns/op
+     p(99.9990) =  95992.000 ns/op
+     p(99.9999) =  95992.000 ns/op
+    p(100.0000) =  95992.000 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelFew
+# Parameters: (kind = PriorityQueue, size = 2000000, times = spread)
+
+# Run progress: 66.67% complete, ETA 00:00:03
+# Fork: 1 of 2
+# Warmup Iteration   1: 204551.000 ns/op
+# Warmup Iteration   2: 173435.000 ns/op
+# Warmup Iteration   3: 166475.500 ns/op
+# Warmup Iteration   4: 175046.000 ns/op
+# Warmup Iteration   5: 185601.500 ns/op
+# Warmup Iteration   6: 183589.500 ns/op
+Iteration   1: 172849.000 ns/op
+Iteration   2: 189751.000 ns/op
+Iteration   3: 179047.000 ns/op
+Iteration   4: 197909.000 ns/op
+Iteration   5: 182790.500 ns/op
+Iteration   6: 182554.500 ns/op
+Iteration   7: 181126.000 ns/op
+Iteration   8: 181306.000 ns/op
+
+# Run progress: 83.33% complete, ETA 00:00:03
+# Fork: 2 of 2
+# Warmup Iteration   1: 222893.000 ns/op
+# Warmup Iteration   2: 172786.000 ns/op
+# Warmup Iteration   3: 166231.500 ns/op
+# Warmup Iteration   4: 171053.000 ns/op
+# Warmup Iteration   5: 187119.500 ns/op
+# Warmup Iteration   6: 181323.000 ns/op
+Iteration   1: 188132.500 ns/op
+Iteration   2: 192624.000 ns/op
+Iteration   3: 177950.500 ns/op
+Iteration   4: 194037.500 ns/op
+Iteration   5: 186645.000 ns/op
+Iteration   6: 187334.500 ns/op
+Iteration   7: 181317.500 ns/op
+Iteration   8: 182123.000 ns/op
+
+
+Result "lab.StructureBench.cancelFew":
+  N = 16
+  mean = 184843.594 ±(99.9%) 6654.576 ns/op
+
+  Histogram, ns/op:
+    [170000.000, 172500.000) = 0 
+    [172500.000, 175000.000) = 1 
+    [175000.000, 177500.000) = 0 
+    [177500.000, 180000.000) = 2 
+    [180000.000, 182500.000) = 4 
+    [182500.000, 185000.000) = 2 
+    [185000.000, 187500.000) = 2 
+    [187500.000, 190000.000) = 2 
+    [190000.000, 192500.000) = 0 
+    [192500.000, 195000.000) = 2 
+    [195000.000, 197500.000) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) = 172849.000 ns/op
+     p(50.0000) = 182672.500 ns/op
+     p(90.0000) = 195198.950 ns/op
+     p(95.0000) = 197909.000 ns/op
+     p(99.0000) = 197909.000 ns/op
+     p(99.9000) = 197909.000 ns/op
+     p(99.9900) = 197909.000 ns/op
+     p(99.9990) = 197909.000 ns/op
+     p(99.9999) = 197909.000 ns/op
+    p(100.0000) = 197909.000 ns/op
+
+
+# Run complete. Total time: 00:00:23
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                        (kind)   (size)  (times)  Mode  Cnt       Score      Error  Units
+StructureBench.cancelFew  PriorityQueue   100000   spread    ss   16   16007.469 ±  921.553  ns/op
+StructureBench.cancelFew  PriorityQueue  1000000   spread    ss   16   91187.688 ± 2984.267  ns/op
+StructureBench.cancelFew  PriorityQueue  2000000   spread    ss   16  184843.594 ± 6654.576  ns/op
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = PriorityQueue, size = 100000)
+
+# Run progress: 0.00% complete, ETA 00:00:00
+# Fork: 1 of 2
+# Warmup Iteration   1: 331.266 ns/op
+# Warmup Iteration   2: 137.778 ns/op
+# Warmup Iteration   3: 142.820 ns/op
+# Warmup Iteration   4: 148.554 ns/op
+# Warmup Iteration   5: 147.288 ns/op
+# Warmup Iteration   6: 140.508 ns/op
+Iteration   1: 158.890 ns/op
+Iteration   2: 147.366 ns/op
+Iteration   3: 145.952 ns/op
+Iteration   4: 146.032 ns/op
+Iteration   5: 146.972 ns/op
+Iteration   6: 140.902 ns/op
+Iteration   7: 154.380 ns/op
+Iteration   8: 141.202 ns/op
+
+# Run progress: 4.17% complete, ETA 00:00:13
+# Fork: 2 of 2
+# Warmup Iteration   1: 337.130 ns/op
+# Warmup Iteration   2: 141.292 ns/op
+# Warmup Iteration   3: 154.418 ns/op
+# Warmup Iteration   4: 137.188 ns/op
+# Warmup Iteration   5: 141.032 ns/op
+# Warmup Iteration   6: 145.874 ns/op
+Iteration   1: 140.740 ns/op
+Iteration   2: 141.632 ns/op
+Iteration   3: 140.958 ns/op
+Iteration   4: 137.782 ns/op
+Iteration   5: 140.476 ns/op
+Iteration   6: 142.724 ns/op
+Iteration   7: 138.244 ns/op
+Iteration   8: 137.926 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =    143.886 ±(99.9%) 6.012 ns/op
+
+  Histogram, ns/op:
+    [130.000, 132.500) = 0 
+    [132.500, 135.000) = 0 
+    [135.000, 137.500) = 0 
+    [137.500, 140.000) = 3 
+    [140.000, 142.500) = 6 
+    [142.500, 145.000) = 1 
+    [145.000, 147.500) = 4 
+    [147.500, 150.000) = 0 
+    [150.000, 152.500) = 0 
+    [152.500, 155.000) = 1 
+    [155.000, 157.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =    137.782 ns/op
+     p(50.0000) =    141.417 ns/op
+     p(90.0000) =    155.733 ns/op
+     p(95.0000) =    158.890 ns/op
+     p(99.0000) =    158.890 ns/op
+     p(99.9000) =    158.890 ns/op
+     p(99.9900) =    158.890 ns/op
+     p(99.9990) =    158.890 ns/op
+     p(99.9999) =    158.890 ns/op
+    p(100.0000) =    158.890 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = PriorityQueue, size = 1000000)
+
+# Run progress: 8.33% complete, ETA 00:00:12
+# Fork: 1 of 2
+# Warmup Iteration   1: 568.444 ns/op
+# Warmup Iteration   2: 402.752 ns/op
+# Warmup Iteration   3: 383.536 ns/op
+# Warmup Iteration   4: 428.060 ns/op
+# Warmup Iteration   5: 366.416 ns/op
+# Warmup Iteration   6: 382.188 ns/op
+Iteration   1: 387.172 ns/op
+Iteration   2: 379.188 ns/op
+Iteration   3: 392.962 ns/op
+Iteration   4: 374.266 ns/op
+Iteration   5: 376.516 ns/op
+Iteration   6: 391.596 ns/op
+Iteration   7: 399.042 ns/op
+Iteration   8: 437.672 ns/op
+
+# Run progress: 12.50% complete, ETA 00:00:29
+# Fork: 2 of 2
+# Warmup Iteration   1: 555.744 ns/op
+# Warmup Iteration   2: 422.180 ns/op
+# Warmup Iteration   3: 367.088 ns/op
+# Warmup Iteration   4: 386.760 ns/op
+# Warmup Iteration   5: 368.208 ns/op
+# Warmup Iteration   6: 371.626 ns/op
+Iteration   1: 372.964 ns/op
+Iteration   2: 374.254 ns/op
+Iteration   3: 370.780 ns/op
+Iteration   4: 376.494 ns/op
+Iteration   5: 371.010 ns/op
+Iteration   6: 372.298 ns/op
+Iteration   7: 381.572 ns/op
+Iteration   8: 439.674 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =    387.341 ±(99.9%) 22.167 ns/op
+
+  Histogram, ns/op:
+    [370.000, 375.000) = 6 
+    [375.000, 380.000) = 3 
+    [380.000, 385.000) = 1 
+    [385.000, 390.000) = 1 
+    [390.000, 395.000) = 2 
+    [395.000, 400.000) = 1 
+    [400.000, 405.000) = 0 
+    [405.000, 410.000) = 0 
+    [410.000, 415.000) = 0 
+    [415.000, 420.000) = 0 
+    [420.000, 425.000) = 0 
+    [425.000, 430.000) = 0 
+    [430.000, 435.000) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =    370.780 ns/op
+     p(50.0000) =    377.852 ns/op
+     p(90.0000) =    438.273 ns/op
+     p(95.0000) =    439.674 ns/op
+     p(99.0000) =    439.674 ns/op
+     p(99.9000) =    439.674 ns/op
+     p(99.9900) =    439.674 ns/op
+     p(99.9990) =    439.674 ns/op
+     p(99.9999) =    439.674 ns/op
+    p(100.0000) =    439.674 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = PriorityQueue, size = 2000000)
+
+# Run progress: 16.67% complete, ETA 00:00:35
+# Fork: 1 of 2
+# Warmup Iteration   1: 653.966 ns/op
+# Warmup Iteration   2: 574.846 ns/op
+# Warmup Iteration   3: 482.410 ns/op
+# Warmup Iteration   4: 494.828 ns/op
+# Warmup Iteration   5: 551.288 ns/op
+# Warmup Iteration   6: 507.500 ns/op
+Iteration   1: 453.292 ns/op
+Iteration   2: 483.046 ns/op
+Iteration   3: 487.598 ns/op
+Iteration   4: 488.380 ns/op
+Iteration   5: 455.378 ns/op
+Iteration   6: 483.978 ns/op
+Iteration   7: 502.992 ns/op
+Iteration   8: 485.600 ns/op
+
+# Run progress: 20.83% complete, ETA 00:00:56
+# Fork: 2 of 2
+# Warmup Iteration   1: 690.762 ns/op
+# Warmup Iteration   2: 503.554 ns/op
+# Warmup Iteration   3: 465.174 ns/op
+# Warmup Iteration   4: 491.838 ns/op
+# Warmup Iteration   5: 570.456 ns/op
+# Warmup Iteration   6: 483.590 ns/op
+Iteration   1: 473.220 ns/op
+Iteration   2: 454.320 ns/op
+Iteration   3: 453.888 ns/op
+Iteration   4: 453.940 ns/op
+Iteration   5: 492.624 ns/op
+Iteration   6: 490.504 ns/op
+Iteration   7: 488.444 ns/op
+Iteration   8: 452.992 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =    475.012 ±(99.9%) 18.160 ns/op
+
+  Histogram, ns/op:
+    [450.000, 455.000) = 5 
+    [455.000, 460.000) = 1 
+    [460.000, 465.000) = 0 
+    [465.000, 470.000) = 0 
+    [470.000, 475.000) = 1 
+    [475.000, 480.000) = 0 
+    [480.000, 485.000) = 2 
+    [485.000, 490.000) = 4 
+    [490.000, 495.000) = 2 
+    [495.000, 500.000) = 0 
+    [500.000, 505.000) = 1 
+
+  Percentiles, ns/op:
+      p(0.0000) =    452.992 ns/op
+     p(50.0000) =    483.512 ns/op
+     p(90.0000) =    495.734 ns/op
+     p(95.0000) =    502.992 ns/op
+     p(99.0000) =    502.992 ns/op
+     p(99.9000) =    502.992 ns/op
+     p(99.9900) =    502.992 ns/op
+     p(99.9990) =    502.992 ns/op
+     p(99.9999) =    502.992 ns/op
+    p(100.0000) =    502.992 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = TreeMapBuckets, size = 100000)
+
+# Run progress: 25.00% complete, ETA 00:01:07
+# Fork: 1 of 2
+# Warmup Iteration   1: 166.820 ns/op
+# Warmup Iteration   2: 59.106 ns/op
+# Warmup Iteration   3: 56.444 ns/op
+# Warmup Iteration   4: 51.346 ns/op
+# Warmup Iteration   5: 49.938 ns/op
+# Warmup Iteration   6: 49.136 ns/op
+Iteration   1: 49.702 ns/op
+Iteration   2: 47.628 ns/op
+Iteration   3: 50.862 ns/op
+Iteration   4: 53.462 ns/op
+Iteration   5: 53.336 ns/op
+Iteration   6: 49.510 ns/op
+Iteration   7: 51.778 ns/op
+Iteration   8: 49.808 ns/op
+
+# Run progress: 29.17% complete, ETA 00:00:57
+# Fork: 2 of 2
+# Warmup Iteration   1: 153.136 ns/op
+# Warmup Iteration   2: 57.550 ns/op
+# Warmup Iteration   3: 51.398 ns/op
+# Warmup Iteration   4: 53.910 ns/op
+# Warmup Iteration   5: 56.106 ns/op
+# Warmup Iteration   6: 49.340 ns/op
+Iteration   1: 55.638 ns/op
+Iteration   2: 47.768 ns/op
+Iteration   3: 49.074 ns/op
+Iteration   4: 51.802 ns/op
+Iteration   5: 50.494 ns/op
+Iteration   6: 55.832 ns/op
+Iteration   7: 49.790 ns/op
+Iteration   8: 51.902 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =     51.149 ±(99.9%) 2.503 ns/op
+
+  Histogram, ns/op:
+    [47.000, 47.500) = 0 
+    [47.500, 48.000) = 2 
+    [48.000, 48.500) = 0 
+    [48.500, 49.000) = 0 
+    [49.000, 49.500) = 1 
+    [49.500, 50.000) = 4 
+    [50.000, 50.500) = 1 
+    [50.500, 51.000) = 1 
+    [51.000, 51.500) = 0 
+    [51.500, 52.000) = 3 
+    [52.000, 52.500) = 0 
+    [52.500, 53.000) = 0 
+    [53.000, 53.500) = 2 
+    [53.500, 54.000) = 0 
+    [54.000, 54.500) = 0 
+    [54.500, 55.000) = 0 
+    [55.000, 55.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =     47.628 ns/op
+     p(50.0000) =     50.678 ns/op
+     p(90.0000) =     55.696 ns/op
+     p(95.0000) =     55.832 ns/op
+     p(99.0000) =     55.832 ns/op
+     p(99.9000) =     55.832 ns/op
+     p(99.9900) =     55.832 ns/op
+     p(99.9990) =     55.832 ns/op
+     p(99.9999) =     55.832 ns/op
+    p(100.0000) =     55.832 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = TreeMapBuckets, size = 1000000)
+
+# Run progress: 33.33% complete, ETA 00:00:49
+# Fork: 1 of 2
+# Warmup Iteration   1: 160.322 ns/op
+# Warmup Iteration   2: 59.434 ns/op
+# Warmup Iteration   3: 49.232 ns/op
+# Warmup Iteration   4: 50.422 ns/op
+# Warmup Iteration   5: 47.502 ns/op
+# Warmup Iteration   6: 53.226 ns/op
+Iteration   1: 44.866 ns/op
+Iteration   2: 46.434 ns/op
+Iteration   3: 45.582 ns/op
+Iteration   4: 53.792 ns/op
+Iteration   5: 50.678 ns/op
+Iteration   6: 51.156 ns/op
+Iteration   7: 34.968 ns/op
+Iteration   8: 35.144 ns/op
+
+# Run progress: 37.50% complete, ETA 00:01:15
+# Fork: 2 of 2
+# Warmup Iteration   1: 168.440 ns/op
+# Warmup Iteration   2: 56.906 ns/op
+# Warmup Iteration   3: 47.634 ns/op
+# Warmup Iteration   4: 47.978 ns/op
+# Warmup Iteration   5: 51.698 ns/op
+# Warmup Iteration   6: 50.430 ns/op
+Iteration   1: 44.832 ns/op
+Iteration   2: 50.974 ns/op
+Iteration   3: 51.096 ns/op
+Iteration   4: 53.522 ns/op
+Iteration   5: 49.936 ns/op
+Iteration   6: 50.148 ns/op
+Iteration   7: 40.180 ns/op
+Iteration   8: 39.000 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =     46.394 ±(99.9%) 6.288 ns/op
+
+  Histogram, ns/op:
+    [30.000, 32.500) = 0 
+    [32.500, 35.000) = 1 
+    [35.000, 37.500) = 1 
+    [37.500, 40.000) = 1 
+    [40.000, 42.500) = 1 
+    [42.500, 45.000) = 2 
+    [45.000, 47.500) = 2 
+    [47.500, 50.000) = 1 
+    [50.000, 52.500) = 5 
+    [52.500, 55.000) = 2 
+    [55.000, 57.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =     34.968 ns/op
+     p(50.0000) =     48.185 ns/op
+     p(90.0000) =     53.603 ns/op
+     p(95.0000) =     53.792 ns/op
+     p(99.0000) =     53.792 ns/op
+     p(99.9000) =     53.792 ns/op
+     p(99.9900) =     53.792 ns/op
+     p(99.9990) =     53.792 ns/op
+     p(99.9999) =     53.792 ns/op
+    p(100.0000) =     53.792 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = TreeMapBuckets, size = 2000000)
+
+# Run progress: 41.67% complete, ETA 00:01:31
+# Fork: 1 of 2
+# Warmup Iteration   1: 175.300 ns/op
+# Warmup Iteration   2: 43.342 ns/op
+# Warmup Iteration   3: 33.966 ns/op
+# Warmup Iteration   4: 32.310 ns/op
+# Warmup Iteration   5: 30.148 ns/op
+# Warmup Iteration   6: 32.678 ns/op
+Iteration   1: 34.226 ns/op
+Iteration   2: 27.972 ns/op
+Iteration   3: 30.040 ns/op
+Iteration   4: 33.602 ns/op
+Iteration   5: 34.002 ns/op
+Iteration   6: 29.842 ns/op
+Iteration   7: 30.946 ns/op
+Iteration   8: 26.844 ns/op
+
+# Run progress: 45.83% complete, ETA 00:02:10
+# Fork: 2 of 2
+# Warmup Iteration   1: 174.454 ns/op
+# Warmup Iteration   2: 42.874 ns/op
+# Warmup Iteration   3: 35.238 ns/op
+# Warmup Iteration   4: 38.072 ns/op
+# Warmup Iteration   5: 31.048 ns/op
+# Warmup Iteration   6: 33.090 ns/op
+Iteration   1: 27.446 ns/op
+Iteration   2: 29.828 ns/op
+Iteration   3: 31.196 ns/op
+Iteration   4: 32.598 ns/op
+Iteration   5: 27.932 ns/op
+Iteration   6: 30.038 ns/op
+Iteration   7: 34.442 ns/op
+Iteration   8: 34.402 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =     30.960 ±(99.9%) 2.697 ns/op
+
+  Histogram, ns/op:
+    [26.000, 26.500) = 0 
+    [26.500, 27.000) = 1 
+    [27.000, 27.500) = 1 
+    [27.500, 28.000) = 2 
+    [28.000, 28.500) = 0 
+    [28.500, 29.000) = 0 
+    [29.000, 29.500) = 0 
+    [29.500, 30.000) = 2 
+    [30.000, 30.500) = 2 
+    [30.500, 31.000) = 1 
+    [31.000, 31.500) = 1 
+    [31.500, 32.000) = 0 
+    [32.000, 32.500) = 0 
+    [32.500, 33.000) = 1 
+    [33.000, 33.500) = 0 
+    [33.500, 34.000) = 1 
+    [34.000, 34.500) = 4 
+
+  Percentiles, ns/op:
+      p(0.0000) =     26.844 ns/op
+     p(50.0000) =     30.493 ns/op
+     p(90.0000) =     34.414 ns/op
+     p(95.0000) =     34.442 ns/op
+     p(99.0000) =     34.442 ns/op
+     p(99.9000) =     34.442 ns/op
+     p(99.9900) =     34.442 ns/op
+     p(99.9990) =     34.442 ns/op
+     p(99.9999) =     34.442 ns/op
+    p(100.0000) =     34.442 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = HashedWheel, size = 100000)
+
+# Run progress: 50.00% complete, ETA 00:02:35
+# Fork: 1 of 2
+# Warmup Iteration   1: 46.304 ns/op
+# Warmup Iteration   2: 44.098 ns/op
+# Warmup Iteration   3: 40.254 ns/op
+# Warmup Iteration   4: 54.082 ns/op
+# Warmup Iteration   5: 35.454 ns/op
+# Warmup Iteration   6: 36.020 ns/op
+Iteration   1: 38.666 ns/op
+Iteration   2: 50.634 ns/op
+Iteration   3: 45.970 ns/op
+Iteration   4: 47.416 ns/op
+Iteration   5: 41.752 ns/op
+Iteration   6: 35.618 ns/op
+Iteration   7: 37.430 ns/op
+Iteration   8: 40.760 ns/op
+
+# Run progress: 54.17% complete, ETA 00:02:11
+# Fork: 2 of 2
+# Warmup Iteration   1: 52.848 ns/op
+# Warmup Iteration   2: 58.692 ns/op
+# Warmup Iteration   3: 42.654 ns/op
+# Warmup Iteration   4: 60.342 ns/op
+# Warmup Iteration   5: 47.484 ns/op
+# Warmup Iteration   6: 46.342 ns/op
+Iteration   1: 48.226 ns/op
+Iteration   2: 42.686 ns/op
+Iteration   3: 52.982 ns/op
+Iteration   4: 35.842 ns/op
+Iteration   5: 36.106 ns/op
+Iteration   6: 51.644 ns/op
+Iteration   7: 51.544 ns/op
+Iteration   8: 47.798 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =     44.067 ±(99.9%) 6.308 ns/op
+
+  Histogram, ns/op:
+    [30.000, 32.500) = 0 
+    [32.500, 35.000) = 0 
+    [35.000, 37.500) = 4 
+    [37.500, 40.000) = 1 
+    [40.000, 42.500) = 2 
+    [42.500, 45.000) = 1 
+    [45.000, 47.500) = 2 
+    [47.500, 50.000) = 2 
+    [50.000, 52.500) = 3 
+    [52.500, 55.000) = 1 
+    [55.000, 57.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =     35.618 ns/op
+     p(50.0000) =     44.328 ns/op
+     p(90.0000) =     52.045 ns/op
+     p(95.0000) =     52.982 ns/op
+     p(99.0000) =     52.982 ns/op
+     p(99.9000) =     52.982 ns/op
+     p(99.9900) =     52.982 ns/op
+     p(99.9990) =     52.982 ns/op
+     p(99.9999) =     52.982 ns/op
+    p(100.0000) =     52.982 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = HashedWheel, size = 1000000)
+
+# Run progress: 58.33% complete, ETA 00:01:51
+# Fork: 1 of 2
+# Warmup Iteration   1: 47.976 ns/op
+# Warmup Iteration   2: 38.684 ns/op
+# Warmup Iteration   3: 46.470 ns/op
+# Warmup Iteration   4: 37.128 ns/op
+# Warmup Iteration   5: 50.556 ns/op
+# Warmup Iteration   6: 41.462 ns/op
+Iteration   1: 36.386 ns/op
+Iteration   2: 45.572 ns/op
+Iteration   3: 34.432 ns/op
+Iteration   4: 31.466 ns/op
+Iteration   5: 41.414 ns/op
+Iteration   6: 38.352 ns/op
+Iteration   7: 50.660 ns/op
+Iteration   8: 39.028 ns/op
+
+# Run progress: 62.50% complete, ETA 00:01:37
+# Fork: 2 of 2
+# Warmup Iteration   1: 43.030 ns/op
+# Warmup Iteration   2: 37.764 ns/op
+# Warmup Iteration   3: 40.536 ns/op
+# Warmup Iteration   4: 40.686 ns/op
+# Warmup Iteration   5: 40.202 ns/op
+# Warmup Iteration   6: 36.992 ns/op
+Iteration   1: 37.326 ns/op
+Iteration   2: 49.528 ns/op
+Iteration   3: 46.516 ns/op
+Iteration   4: 40.344 ns/op
+Iteration   5: 42.882 ns/op
+Iteration   6: 44.540 ns/op
+Iteration   7: 38.082 ns/op
+Iteration   8: 35.748 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =     40.767 ±(99.9%) 5.571 ns/op
+
+  Histogram, ns/op:
+    [30.000, 32.500) = 1 
+    [32.500, 35.000) = 1 
+    [35.000, 37.500) = 3 
+    [37.500, 40.000) = 3 
+    [40.000, 42.500) = 2 
+    [42.500, 45.000) = 2 
+    [45.000, 47.500) = 2 
+    [47.500, 50.000) = 1 
+    [50.000, 52.500) = 1 
+    [52.500, 55.000) = 0 
+    [55.000, 57.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =     31.466 ns/op
+     p(50.0000) =     39.686 ns/op
+     p(90.0000) =     49.868 ns/op
+     p(95.0000) =     50.660 ns/op
+     p(99.0000) =     50.660 ns/op
+     p(99.9000) =     50.660 ns/op
+     p(99.9900) =     50.660 ns/op
+     p(99.9990) =     50.660 ns/op
+     p(99.9999) =     50.660 ns/op
+    p(100.0000) =     50.660 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = HashedWheel, size = 2000000)
+
+# Run progress: 66.67% complete, ETA 00:01:23
+# Fork: 1 of 2
+# Warmup Iteration   1: 49.670 ns/op
+# Warmup Iteration   2: 39.950 ns/op
+# Warmup Iteration   3: 47.218 ns/op
+# Warmup Iteration   4: 40.928 ns/op
+# Warmup Iteration   5: 55.474 ns/op
+# Warmup Iteration   6: 45.972 ns/op
+Iteration   1: 43.442 ns/op
+Iteration   2: 37.254 ns/op
+Iteration   3: 37.424 ns/op
+Iteration   4: 40.680 ns/op
+Iteration   5: 45.264 ns/op
+Iteration   6: 36.284 ns/op
+Iteration   7: 53.472 ns/op
+Iteration   8: 46.802 ns/op
+
+# Run progress: 70.83% complete, ETA 00:01:14
+# Fork: 2 of 2
+# Warmup Iteration   1: 53.396 ns/op
+# Warmup Iteration   2: 40.620 ns/op
+# Warmup Iteration   3: 61.866 ns/op
+# Warmup Iteration   4: 37.108 ns/op
+# Warmup Iteration   5: 34.988 ns/op
+# Warmup Iteration   6: 42.626 ns/op
+Iteration   1: 47.120 ns/op
+Iteration   2: 44.938 ns/op
+Iteration   3: 47.682 ns/op
+Iteration   4: 35.816 ns/op
+Iteration   5: 38.644 ns/op
+Iteration   6: 42.534 ns/op
+Iteration   7: 51.954 ns/op
+Iteration   8: 36.444 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =     42.860 ±(99.9%) 5.762 ns/op
+
+  Histogram, ns/op:
+    [30.000, 32.500) = 0 
+    [32.500, 35.000) = 0 
+    [35.000, 37.500) = 5 
+    [37.500, 40.000) = 1 
+    [40.000, 42.500) = 1 
+    [42.500, 45.000) = 3 
+    [45.000, 47.500) = 3 
+    [47.500, 50.000) = 1 
+    [50.000, 52.500) = 1 
+    [52.500, 55.000) = 1 
+    [55.000, 57.500) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =     35.816 ns/op
+     p(50.0000) =     42.988 ns/op
+     p(90.0000) =     52.409 ns/op
+     p(95.0000) =     53.472 ns/op
+     p(99.0000) =     53.472 ns/op
+     p(99.9000) =     53.472 ns/op
+     p(99.9900) =     53.472 ns/op
+     p(99.9990) =     53.472 ns/op
+     p(99.9999) =     53.472 ns/op
+    p(100.0000) =     53.472 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = HierarchicalWheel, size = 100000)
+
+# Run progress: 75.00% complete, ETA 00:01:04
+# Fork: 1 of 2
+# Warmup Iteration   1: 138.456 ns/op
+# Warmup Iteration   2: 66.108 ns/op
+# Warmup Iteration   3: 60.682 ns/op
+# Warmup Iteration   4: 64.174 ns/op
+# Warmup Iteration   5: 60.816 ns/op
+# Warmup Iteration   6: 57.854 ns/op
+Iteration   1: 52.962 ns/op
+Iteration   2: 53.694 ns/op
+Iteration   3: 54.024 ns/op
+Iteration   4: 55.430 ns/op
+Iteration   5: 63.874 ns/op
+Iteration   6: 62.312 ns/op
+Iteration   7: 50.726 ns/op
+Iteration   8: 64.518 ns/op
+
+# Run progress: 79.17% complete, ETA 00:00:50
+# Fork: 2 of 2
+# Warmup Iteration   1: 145.788 ns/op
+# Warmup Iteration   2: 76.056 ns/op
+# Warmup Iteration   3: 57.058 ns/op
+# Warmup Iteration   4: 77.176 ns/op
+# Warmup Iteration   5: 55.670 ns/op
+# Warmup Iteration   6: 66.632 ns/op
+Iteration   1: 63.590 ns/op
+Iteration   2: 61.762 ns/op
+Iteration   3: 66.270 ns/op
+Iteration   4: 51.306 ns/op
+Iteration   5: 63.206 ns/op
+Iteration   6: 54.206 ns/op
+Iteration   7: 64.326 ns/op
+Iteration   8: 61.556 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =     58.985 ±(99.9%) 5.590 ns/op
+
+  Histogram, ns/op:
+    [50.000, 51.250) = 1 
+    [51.250, 52.500) = 1 
+    [52.500, 53.750) = 2 
+    [53.750, 55.000) = 2 
+    [55.000, 56.250) = 1 
+    [56.250, 57.500) = 0 
+    [57.500, 58.750) = 0 
+    [58.750, 60.000) = 0 
+    [60.000, 61.250) = 0 
+    [61.250, 62.500) = 3 
+    [62.500, 63.750) = 2 
+    [63.750, 65.000) = 3 
+    [65.000, 66.250) = 0 
+    [66.250, 67.500) = 1 
+    [67.500, 68.750) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =     50.726 ns/op
+     p(50.0000) =     61.659 ns/op
+     p(90.0000) =     65.044 ns/op
+     p(95.0000) =     66.270 ns/op
+     p(99.0000) =     66.270 ns/op
+     p(99.9000) =     66.270 ns/op
+     p(99.9900) =     66.270 ns/op
+     p(99.9990) =     66.270 ns/op
+     p(99.9999) =     66.270 ns/op
+    p(100.0000) =     66.270 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = HierarchicalWheel, size = 1000000)
+
+# Run progress: 83.33% complete, ETA 00:00:38
+# Fork: 1 of 2
+# Warmup Iteration   1: 128.842 ns/op
+# Warmup Iteration   2: 62.166 ns/op
+# Warmup Iteration   3: 50.502 ns/op
+# Warmup Iteration   4: 54.324 ns/op
+# Warmup Iteration   5: 60.422 ns/op
+# Warmup Iteration   6: 47.090 ns/op
+Iteration   1: 45.570 ns/op
+Iteration   2: 47.690 ns/op
+Iteration   3: 49.126 ns/op
+Iteration   4: 61.140 ns/op
+Iteration   5: 58.408 ns/op
+Iteration   6: 64.372 ns/op
+Iteration   7: 47.350 ns/op
+Iteration   8: 61.354 ns/op
+
+# Run progress: 87.50% complete, ETA 00:00:28
+# Fork: 2 of 2
+# Warmup Iteration   1: 138.834 ns/op
+# Warmup Iteration   2: 64.912 ns/op
+# Warmup Iteration   3: 54.242 ns/op
+# Warmup Iteration   4: 51.128 ns/op
+# Warmup Iteration   5: 71.874 ns/op
+# Warmup Iteration   6: 62.972 ns/op
+Iteration   1: 46.260 ns/op
+Iteration   2: 57.700 ns/op
+Iteration   3: 46.724 ns/op
+Iteration   4: 65.834 ns/op
+Iteration   5: 61.152 ns/op
+Iteration   6: 56.174 ns/op
+Iteration   7: 66.272 ns/op
+Iteration   8: 59.838 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =     55.935 ±(99.9%) 7.701 ns/op
+
+  Histogram, ns/op:
+    [40.000, 42.500) = 0 
+    [42.500, 45.000) = 0 
+    [45.000, 47.500) = 4 
+    [47.500, 50.000) = 2 
+    [50.000, 52.500) = 0 
+    [52.500, 55.000) = 0 
+    [55.000, 57.500) = 1 
+    [57.500, 60.000) = 3 
+    [60.000, 62.500) = 3 
+    [62.500, 65.000) = 1 
+    [65.000, 67.500) = 2 
+
+  Percentiles, ns/op:
+      p(0.0000) =     45.570 ns/op
+     p(50.0000) =     58.054 ns/op
+     p(90.0000) =     65.965 ns/op
+     p(95.0000) =     66.272 ns/op
+     p(99.0000) =     66.272 ns/op
+     p(99.9000) =     66.272 ns/op
+     p(99.9900) =     66.272 ns/op
+     p(99.9990) =     66.272 ns/op
+     p(99.9999) =     66.272 ns/op
+    p(100.0000) =     66.272 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.drain
+# Parameters: (kind = HierarchicalWheel, size = 2000000)
+
+# Run progress: 91.67% complete, ETA 00:00:18
+# Fork: 1 of 2
+# Warmup Iteration   1: 124.456 ns/op
+# Warmup Iteration   2: 60.568 ns/op
+# Warmup Iteration   3: 55.290 ns/op
+# Warmup Iteration   4: 60.768 ns/op
+# Warmup Iteration   5: 48.382 ns/op
+# Warmup Iteration   6: 54.762 ns/op
+Iteration   1: 56.064 ns/op
+Iteration   2: 57.432 ns/op
+Iteration   3: 43.258 ns/op
+Iteration   4: 60.942 ns/op
+Iteration   5: 48.218 ns/op
+Iteration   6: 51.512 ns/op
+Iteration   7: 50.028 ns/op
+Iteration   8: 55.868 ns/op
+
+# Run progress: 95.83% complete, ETA 00:00:08
+# Fork: 2 of 2
+# Warmup Iteration   1: 129.282 ns/op
+# Warmup Iteration   2: 78.778 ns/op
+# Warmup Iteration   3: 71.372 ns/op
+# Warmup Iteration   4: 53.906 ns/op
+# Warmup Iteration   5: 57.748 ns/op
+# Warmup Iteration   6: 74.006 ns/op
+Iteration   1: 54.356 ns/op
+Iteration   2: 66.230 ns/op
+Iteration   3: 56.684 ns/op
+Iteration   4: 67.064 ns/op
+Iteration   5: 54.886 ns/op
+Iteration   6: 62.156 ns/op
+Iteration   7: 47.154 ns/op
+Iteration   8: 50.834 ns/op
+
+
+Result "lab.StructureBench.drain":
+  N = 16
+  mean =     55.168 ±(99.9%) 6.797 ns/op
+
+  Histogram, ns/op:
+    [40.000, 42.500) = 0 
+    [42.500, 45.000) = 1 
+    [45.000, 47.500) = 1 
+    [47.500, 50.000) = 1 
+    [50.000, 52.500) = 3 
+    [52.500, 55.000) = 2 
+    [55.000, 57.500) = 4 
+    [57.500, 60.000) = 0 
+    [60.000, 62.500) = 2 
+    [62.500, 65.000) = 0 
+    [65.000, 67.500) = 2 
+
+  Percentiles, ns/op:
+      p(0.0000) =     43.258 ns/op
+     p(50.0000) =     55.377 ns/op
+     p(90.0000) =     66.480 ns/op
+     p(95.0000) =     67.064 ns/op
+     p(99.0000) =     67.064 ns/op
+     p(99.9000) =     67.064 ns/op
+     p(99.9900) =     67.064 ns/op
+     p(99.9990) =     67.064 ns/op
+     p(99.9999) =     67.064 ns/op
+    p(100.0000) =     67.064 ns/op
+
+
+# Run complete. Total time: 00:03:32
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                        (kind)   (size)  Mode  Cnt    Score    Error  Units
+StructureBench.drain      PriorityQueue   100000    ss   16  143.886 ±  6.012  ns/op
+StructureBench.drain      PriorityQueue  1000000    ss   16  387.341 ± 22.167  ns/op
+StructureBench.drain      PriorityQueue  2000000    ss   16  475.012 ± 18.160  ns/op
+StructureBench.drain     TreeMapBuckets   100000    ss   16   51.149 ±  2.503  ns/op
+StructureBench.drain     TreeMapBuckets  1000000    ss   16   46.394 ±  6.288  ns/op
+StructureBench.drain     TreeMapBuckets  2000000    ss   16   30.960 ±  2.697  ns/op
+StructureBench.drain        HashedWheel   100000    ss   16   44.067 ±  6.308  ns/op
+StructureBench.drain        HashedWheel  1000000    ss   16   40.767 ±  5.571  ns/op
+StructureBench.drain        HashedWheel  2000000    ss   16   42.860 ±  5.762  ns/op
+StructureBench.drain  HierarchicalWheel   100000    ss   16   58.985 ±  5.590  ns/op
+StructureBench.drain  HierarchicalWheel  1000000    ss   16   55.935 ±  7.701  ns/op
+StructureBench.drain  HierarchicalWheel  2000000    ss   16   55.168 ±  6.797  ns/op
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.add
+# Parameters: (kind = TreeMapBuckets, size = 2000000, times = hours)
+
+# Run progress: 0.00% complete, ETA 00:00:00
+# Fork: 1 of 2
+# Warmup Iteration   1: 369.836 ns/op
+# Warmup Iteration   2: 356.306 ns/op
+# Warmup Iteration   3: 324.274 ns/op
+# Warmup Iteration   4: 288.200 ns/op
+# Warmup Iteration   5: 279.244 ns/op
+# Warmup Iteration   6: 289.008 ns/op
+Iteration   1: 271.604 ns/op
+Iteration   2: 268.850 ns/op
+Iteration   3: 270.300 ns/op
+Iteration   4: 268.686 ns/op
+Iteration   5: 261.820 ns/op
+Iteration   6: 268.764 ns/op
+Iteration   7: 265.618 ns/op
+Iteration   8: 262.544 ns/op
+
+# Run progress: 25.00% complete, ETA 00:00:41
+# Fork: 2 of 2
+# Warmup Iteration   1: 332.610 ns/op
+# Warmup Iteration   2: 327.406 ns/op
+# Warmup Iteration   3: 316.216 ns/op
+# Warmup Iteration   4: 275.538 ns/op
+# Warmup Iteration   5: 279.196 ns/op
+# Warmup Iteration   6: 280.256 ns/op
+Iteration   1: 276.658 ns/op
+Iteration   2: 297.904 ns/op
+Iteration   3: 277.496 ns/op
+Iteration   4: 278.144 ns/op
+Iteration   5: 268.816 ns/op
+Iteration   6: 265.596 ns/op
+Iteration   7: 268.530 ns/op
+Iteration   8: 256.196 ns/op
+
+
+Result "lab.StructureBench.add":
+  N = 16
+  mean =    270.470 ±(99.9%) 9.495 ns/op
+
+  Histogram, ns/op:
+    [250.000, 255.000) = 0 
+    [255.000, 260.000) = 1 
+    [260.000, 265.000) = 2 
+    [265.000, 270.000) = 7 
+    [270.000, 275.000) = 2 
+    [275.000, 280.000) = 3 
+    [280.000, 285.000) = 0 
+    [285.000, 290.000) = 0 
+    [290.000, 295.000) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =    256.196 ns/op
+     p(50.0000) =    268.790 ns/op
+     p(90.0000) =    284.072 ns/op
+     p(95.0000) =    297.904 ns/op
+     p(99.0000) =    297.904 ns/op
+     p(99.9000) =    297.904 ns/op
+     p(99.9900) =    297.904 ns/op
+     p(99.9990) =    297.904 ns/op
+     p(99.9999) =    297.904 ns/op
+    p(100.0000) =    297.904 ns/op
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.20.1, OpenJDK 64-Bit Server VM, 17.0.20.1+1
+# VM invoker: /opt/java/openjdk/bin/java
+# VM options: -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 6 iterations, single-shot each
+# Measurement: 8 iterations, single-shot each
+# Timeout: 10 min per iteration
+# Threads: 1 thread
+# Benchmark mode: Single shot invocation time
+# Benchmark: lab.StructureBench.cancelMany
+# Parameters: (kind = TreeMapBuckets, size = 2000000, times = hours)
+
+# Run progress: 50.00% complete, ETA 00:00:27
+# Fork: 1 of 2
+# Warmup Iteration   1: 537.752 ns/op
+# Warmup Iteration   2: 400.198 ns/op
+# Warmup Iteration   3: 384.708 ns/op
+# Warmup Iteration   4: 334.610 ns/op
+# Warmup Iteration   5: 329.674 ns/op
+# Warmup Iteration   6: 398.140 ns/op
+Iteration   1: 327.922 ns/op
+Iteration   2: 368.838 ns/op
+Iteration   3: 359.458 ns/op
+Iteration   4: 340.444 ns/op
+Iteration   5: 330.372 ns/op
+Iteration   6: 340.432 ns/op
+Iteration   7: 324.876 ns/op
+Iteration   8: 323.666 ns/op
+
+# Run progress: 75.00% complete, ETA 00:00:13
+# Fork: 2 of 2
+# Warmup Iteration   1: 535.076 ns/op
+# Warmup Iteration   2: 396.318 ns/op
+# Warmup Iteration   3: 374.204 ns/op
+# Warmup Iteration   4: 336.842 ns/op
+# Warmup Iteration   5: 325.476 ns/op
+# Warmup Iteration   6: 326.286 ns/op
+Iteration   1: 329.488 ns/op
+Iteration   2: 332.494 ns/op
+Iteration   3: 328.556 ns/op
+Iteration   4: 335.508 ns/op
+Iteration   5: 338.576 ns/op
+Iteration   6: 330.864 ns/op
+Iteration   7: 323.332 ns/op
+Iteration   8: 327.100 ns/op
+
+
+Result "lab.StructureBench.cancelMany":
+  N = 16
+  mean =    335.120 ±(99.9%) 12.910 ns/op
+
+  Histogram, ns/op:
+    [320.000, 325.000) = 3 
+    [325.000, 330.000) = 4 
+    [330.000, 335.000) = 3 
+    [335.000, 340.000) = 2 
+    [340.000, 345.000) = 2 
+    [345.000, 350.000) = 0 
+    [350.000, 355.000) = 0 
+    [355.000, 360.000) = 1 
+    [360.000, 365.000) = 0 
+
+  Percentiles, ns/op:
+      p(0.0000) =    323.332 ns/op
+     p(50.0000) =    330.618 ns/op
+     p(90.0000) =    362.272 ns/op
+     p(95.0000) =    368.838 ns/op
+     p(99.0000) =    368.838 ns/op
+     p(99.9000) =    368.838 ns/op
+     p(99.9900) =    368.838 ns/op
+     p(99.9990) =    368.838 ns/op
+     p(99.9999) =    368.838 ns/op
+    p(100.0000) =    368.838 ns/op
+
+
+# Run complete. Total time: 00:00:54
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                          (kind)   (size)  (times)  Mode  Cnt    Score    Error  Units
+StructureBench.add         TreeMapBuckets  2000000    hours    ss   16  270.470 ±  9.495  ns/op
+StructureBench.cancelMany  TreeMapBuckets  2000000    hours    ss   16  335.120 ± 12.910  ns/op

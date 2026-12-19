@@ -1,0 +1,13 @@
+== disk cham (3.000 luot doc moi giay, bo nho dem 256 MB), 4 cau quet chay song song
+    câu "giá lệch" mất 26,367 ms
+quét mỗi 1,000 ms, 300 deal đặt sát giờ: trễ trung vị 622 ms, p99 1,279 ms, lớn nhất 1,279 ms
+    câu "giá lệch" mất 18,477 ms
+quét mỗi 1,000 ms, 300 deal đặt sát giờ: trễ trung vị 302 ms, p99 564 ms, lớn nhất 1,564 ms
+    câu "giá lệch" mất 17,781 ms
+quét mỗi 1,000 ms, 300 deal đặt sát giờ: trễ trung vị 43 ms, p99 2,619 ms, lớn nhất 2,619 ms
+    câu "giá lệch" mất 17,976 ms
+quét mỗi 100 ms, 300 deal đặt sát giờ: trễ trung vị 53 ms, p99 1,772 ms, lớn nhất 1,772 ms
+    câu "giá lệch" mất 18,978 ms
+quét mỗi 100 ms, 300 deal đặt sát giờ: trễ trung vị 57 ms, p99 1,754 ms, lớn nhất 1,754 ms
+    câu "giá lệch" mất 18,173 ms
+quét mỗi 100 ms, 300 deal đặt sát giờ: trễ trung vị 54 ms, p99 2,224 ms, lớn nhất 2,224 ms

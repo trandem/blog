@@ -1,0 +1,32 @@
+== may dev
+giá lệch, MySQL tự chọn index lượt đầu    3,260.4 ms | các lượt sau: trung vị      346.1 ms (min 326.7, max 387.8) | tìm thấy 0
++----+-------------+-------+------------+--------+----------------------+--------------------+---------+-------------------+--------+----------+-------------+
+| id | select_type | table | partitions | type   | possible_keys        | key                | key_len | ref               | rows   | filtered | Extra       |
++----+-------------+-------+------------+--------+----------------------+--------------------+---------+-------------------+--------+----------+-------------+
+|  1 | SIMPLE      | d     | NULL       | ref    | idx_status_product   | idx_status_product | 42      | const             | 413382 |   100.00 | Using index |
+|  1 | SIMPLE      | p     | NULL       | eq_ref | PRIMARY,idx_id_price | PRIMARY            | 8       | demo.d.product_id |      1 |    90.00 | Using where |
++----+-------------+-------+------------+--------+----------------------+--------------------+---------+-------------------+--------+----------+-------------+
++----+-------------+-------+------------+------+--------------------+--------------------+---------+-------------------+--------+----------+--------------------------+
+| id | select_type | table | partitions | type | possible_keys      | key                | key_len | ref               | rows   | filtered | Extra                    |
++----+-------------+-------+------------+------+--------------------+--------------------+---------+-------------------+--------+----------+--------------------------+
+|  1 | SIMPLE      | d     | NULL       | ref  | idx_status_product | idx_status_product | 42      | const             | 413382 |   100.00 | Using index              |
+|  1 | SIMPLE      | p     | NULL       | ref  | idx_id_price       | idx_id_price       | 8       | demo.d.product_id |      1 |    90.00 | Using where; Using index |
++----+-------------+-------+------------+------+--------------------+--------------------+---------+-------------------+--------+----------+--------------------------+
+giá lệch, MySQL tự chọn index lượt đầu    2,603.7 ms | các lượt sau: trung vị      354.0 ms (min 335.7, max 428.9) | tìm thấy 0
+giá lệch, ép dùng idx_id_price lượt đầu      751.9 ms | các lượt sau: trung vị      388.0 ms (min 384.1, max 395.1) | tìm thấy 0
+== disk cham: bo nho dem 256 MB, 3.000 luot doc moi giay
+giá lệch, MySQL tự chọn index lượt đầu   16,068.2 ms | các lượt sau: trung vị   12,987.8 ms (min 12,870.3, max 12,999.6) | tìm thấy 0
++----+-------------+-------+------------+--------+----------------------+--------------------+---------+-------------------+--------+----------+-------------+
+| id | select_type | table | partitions | type   | possible_keys        | key                | key_len | ref               | rows   | filtered | Extra       |
++----+-------------+-------+------------+--------+----------------------+--------------------+---------+-------------------+--------+----------+-------------+
+|  1 | SIMPLE      | d     | NULL       | ref    | idx_status_product   | idx_status_product | 42      | const             | 413382 |   100.00 | Using index |
+|  1 | SIMPLE      | p     | NULL       | eq_ref | PRIMARY,idx_id_price | PRIMARY            | 8       | demo.d.product_id |      1 |    90.00 | Using where |
++----+-------------+-------+------------+--------+----------------------+--------------------+---------+-------------------+--------+----------+-------------+
++----+-------------+-------+------------+------+--------------------+--------------------+---------+-------------------+--------+----------+--------------------------+
+| id | select_type | table | partitions | type | possible_keys      | key                | key_len | ref               | rows   | filtered | Extra                    |
++----+-------------+-------+------------+------+--------------------+--------------------+---------+-------------------+--------+----------+--------------------------+
+|  1 | SIMPLE      | d     | NULL       | ref  | idx_status_product | idx_status_product | 42      | const             | 413382 |   100.00 | Using index              |
+|  1 | SIMPLE      | p     | NULL       | ref  | idx_id_price       | idx_id_price       | 8       | demo.d.product_id |      1 |    90.00 | Using where; Using index |
++----+-------------+-------+------------+------+--------------------+--------------------+---------+-------------------+--------+----------+--------------------------+
+giá lệch, MySQL tự chọn index lượt đầu   16,072.2 ms | các lượt sau: trung vị   12,998.2 ms (min 12,955.2, max 13,105.9) | tìm thấy 0
+giá lệch, ép dùng idx_id_price lượt đầu    1,667.0 ms | các lượt sau: trung vị      523.8 ms (min 497.9, max 579.7) | tìm thấy 0

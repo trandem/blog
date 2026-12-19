@@ -1,0 +1,4 @@
+nạp 2 triệu lịch theo pipeline 1.000 lệnh: 6105 ms, 102 byte mỗi lịch
+thêm 1 lịch: trung vị 95 us, p99 158 us | hủy 1 lịch: trung vị 94 us, p99 154 us
+lấy 100,000 lịch đến hạn theo lô 500: 137 ms, 200 lượt gọi
+hỏi khi không có gì đến hạn: trung vị 98 us

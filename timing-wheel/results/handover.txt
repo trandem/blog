@@ -1,0 +1,42 @@
+== tắt êm ở T-900 ms
+[A] T-889 ms: đã trả lease
+[B] T-317 ms: thành leader, đối soát thấy 100,000 sản phẩm quá giờ trong 361 ms
+[B] T+10,113 ms: đổi trạng thái 100,000 deal, lô cuối commit sau T 4,132 ms, bỏ 0 phiếu vì không phải l
+[A] T+10,141 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leade
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0
+== tắt êm ở T-700 ms
+[A] T-690 ms: đã trả lease
+[B] T-284 ms: thành leader, đối soát thấy 100,000 sản phẩm quá giờ trong 304 ms
+[A] T+10,167 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leade
+[B] T+10,194 ms: đổi trạng thái 100,000 deal, lô cuối commit sau T 4,248 ms, bỏ 0 phiếu vì không phải l
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0
+== tắt êm ở T-500 ms
+[A] T-487 ms: đã trả lease
+[B] T-124 ms: thành leader, đối soát thấy 100,000 sản phẩm quá giờ trong 285 ms
+[A] T+10,100 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leade
+[B] T+10,189 ms: đổi trạng thái 100,000 deal, lô cuối commit sau T 4,478 ms, bỏ 0 phiếu vì không phải l
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0
+== tắt êm ở T-300 ms
+[A] T-290 ms: đã trả lease
+[B] T+791 ms: thành leader, đối soát thấy 100,000 sản phẩm quá giờ trong 266 ms
+[B] T+10,100 ms: đổi trạng thái 100,000 deal, lô cuối commit sau T 4,860 ms, bỏ 100,000 phiếu vì không ph
+[A] T+10,112 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leade
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0
+== tắt êm ở T-100 ms
+[A] T-89 ms: đã trả lease
+[B] T+390 ms: thành leader, đối soát thấy 100,000 sản phẩm quá giờ trong 293 ms
+[A] T+10,023 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leade
+[B] T+10,077 ms: đổi trạng thái 100,000 deal, lô cuối commit sau T 4,623 ms, bỏ 100,000 phiếu vì không ph
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0
+== tắt êm ở T0 ms
+[A] T+10 ms: đã trả lease
+[B] T+646 ms: thành leader, đối soát thấy 100,000 sản phẩm quá giờ trong 280 ms
+[A] T+10,038 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leade
+[B] T+10,154 ms: đổi trạng thái 100,000 deal, lô cuối commit sau T 4,705 ms, bỏ 100,000 phiếu vì không ph
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0
+== tắt êm ở T100 ms
+[A] T+549 ms: đã trả lease
+[B] T+855 ms: thành leader, đối soát thấy 92,000 sản phẩm quá giờ trong 275 ms
+[A] T+10,060 ms: đổi trạng thái 8,000 deal, lô cuối commit sau T 540 ms, bỏ 92,000 phiếu vì không phải 
+[B] T+10,167 ms: đổi trạng thái 92,000 deal, lô cuối commit sau T 4,441 ms, bỏ 100,000 phiếu vì không ph�
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0

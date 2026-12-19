@@ -1,0 +1,13 @@
+Bản đầu tiên của Instance tìm việc dở dang bằng điều kiện start_at < NOW(). NOW() của MySQL bỏ phần lẻ của giây, nên lên thay trong cùng giây với giờ hẹn thì câu query trả về rỗng.
+Lượt dưới đây mất 83.500 deal. Bản hiện tại lấy dư 2 giây về phía tương lai (start_at <= NOW() + INTERVAL 2 SECOND) và đặt lại phiếu cho sản phẩm chưa tới giờ.
+
+== term
+[A] T-35,130 ms: nạp 1,800,000 lịch trong 2,402 ms
+[A] T-35,109 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-28,132 ms: nạp 1,800,000 lịch trong 2,492 ms
+[A] T+700 ms: gặp sự cố: term
+[A] T+898 ms: đã trả lease
+[B] T+924 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T+25,104 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 0 ms, 0 lô đang xử lý chưa xong
+[A] T+25,111 ms: đổi trạng thái 16,500 deal, lô cuối commit sau T 888 ms, bỏ 83,500 phiếu vì không phải leader | lô chờ lâu nhất 592 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 16,500/100.000 | số lần đổi trạng thái ghi trong audit 16,500, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 678 ms

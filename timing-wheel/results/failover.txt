@@ -1,0 +1,189 @@
+== none
+[A] T-35,147 ms: nạp 1,800,000 lịch trong 2,533 ms
+[A] T-35,124 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 3 ms
+[B] T-28,383 ms: nạp 1,800,000 lịch trong 2,389 ms
+[A] T+701 ms: gặp sự cố: none
+[B] T+25,058 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 0 ms, 0 lô đang xử lý chưa xong
+[A] T+25,094 ms: đổi trạng thái 100,000 deal, lô cuối commit sau T 4,211 ms, bỏ 0 phiếu vì không phải leader | lô chờ lâu nhất 680 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 4,033 ms
+== term
+[A] T-34,774 ms: nạp 1,800,000 lịch trong 2,401 ms
+[A] T-34,749 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 2 ms
+[B] T-27,814 ms: nạp 1,800,000 lịch trong 2,423 ms
+[A] T+700 ms: gặp sự cố: term
+[A] T+1,036 ms: đã trả lease
+[B] T+1,576 ms: thành leader, đối soát thấy 85,000 sản phẩm quá giờ trong 336 ms
+[B] T+25,020 ms: đổi trạng thái 85,000 deal, lô cuối commit sau T 4,808 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 536 ms, 0 lô đang xử lý chưa xong
+[A] T+25,067 ms: đổi trạng thái 15,000 deal, lô cuối commit sau T 1,028 ms, bỏ 85,000 phiếu vì không phải leader | lô chờ lâu nhất 772 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 4,663 ms
+== kill
+[A] T-34,832 ms: nạp 1,800,000 lịch trong 2,517 ms
+[A] T-34,807 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-28,020 ms: nạp 1,800,000 lịch trong 2,424 ms
+[A] T+700 ms: gặp sự cố: kill
+[B] T+6,322 ms: thành leader, đối soát thấy 92,000 sản phẩm quá giờ trong 283 ms
+[B] T+25,015 ms: đổi trạng thái 92,000 deal, lô cuối commit sau T 9,933 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 578 ms, 0 lô đang xử lý chưa xong
+bash: line 1:  2196 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=25000 -cp target/lab.jar lab.Instance run A 5000 1797289001000 kill 700
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 9,759 ms
+== restart
+[A] T-34,816 ms: nạp 1,800,000 lịch trong 2,584 ms
+[A] T-34,791 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[A] T+701 ms: gặp sự cố: kill
+bash: line 1:  2363 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=25000 -cp target/lab.jar lab.Instance run A 5000 1797289071000 kill 700
+[A] T+3,717 ms: nạp 1,792,000 lịch trong 2,397 ms
+[A] T+4,011 ms: thành leader, đối soát thấy 92,000 sản phẩm quá giờ trong 271 ms
+[A] T+25,137 ms: đổi trạng thái 92,000 deal, lô cuối commit sau T 7,614 ms, bỏ 92,000 phiếu vì không phải leader | lô chờ lâu nhất 522 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 7,409 ms
+== stop
+[A] T-34,509 ms: nạp 1,800,000 lịch trong 2,576 ms
+[A] T-34,484 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-27,705 ms: nạp 1,800,000 lịch trong 2,460 ms
+[A] T+700 ms: gặp sự cố: stop
+[B] T+5,696 ms: thành leader, đối soát thấy 92,000 sản phẩm quá giờ trong 343 ms
+[A] T+25,120 ms: đổi trạng thái 16,000 deal, lô cuối commit sau T 15,801 ms, bỏ 84,000 phiếu vì không phải leader | lô chờ lâu nhất 15,276 ms, 0 lô đang xử lý chưa xong
+[B] T+25,136 ms: đổi trạng thái 84,000 deal, lô cuối commit sau T 18,901 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 10,157 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 18,778 ms
+== lost
+[A] T-34,825 ms: nạp 1,800,000 lịch trong 2,490 ms
+[A] T-34,798 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 2 ms
+[B] T-27,957 ms: nạp 1,800,000 lịch trong 2,428 ms
+[A] T+701 ms: gặp sự cố: lost
+[B] T+6,382 ms: thành leader, đối soát thấy 92,500 sản phẩm quá giờ trong 273 ms
+[B] T+65,111 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 0 ms, 16 lô đang xử lý chưa xong
+bash: line 1:  2696 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=65000 -cp target/lab.jar lab.Instance run A 5000 1797289211000 lost 700
+sau cùng: đúng trạng thái và giá 7,500/100.000 | số lần đổi trạng thái ghi trong audit 7,500, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 159 ms
+== lost, wait_timeout = 10 giay
+[A] T-34,651 ms: nạp 1,800,000 lịch trong 2,464 ms
+[A] T-34,625 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-27,691 ms: nạp 1,800,000 lịch trong 2,481 ms
+[A] T+699 ms: gặp sự cố: lost
+[B] T+6,658 ms: thành leader, đối soát thấy 92,000 sản phẩm quá giờ trong 290 ms
+[B] T+65,166 ms: đổi trạng thái 92,000 deal, lô cuối commit sau T 14,292 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 4,696 ms, 0 lô đang xử lý chưa xong
+bash: line 1:  2861 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=65000 -Dsession=wait_timeout=10 -cp target/lab.jar lab.Instance run A 5000 1797289319000 lost 700
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 14,109 ms
+== none
+[A] T-34,645 ms: nạp 1,800,000 lịch trong 2,581 ms
+[A] T-34,619 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-27,820 ms: nạp 1,800,000 lịch trong 2,463 ms
+[A] T+700 ms: gặp sự cố: none
+[B] T+25,013 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 0 ms, 0 lô đang xử lý chưa xong
+[A] T+25,193 ms: đổi trạng thái 100,000 deal, lô cuối commit sau T 4,102 ms, bỏ 0 phiếu vì không phải leader | lô chờ lâu nhất 578 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 3,905 ms
+== term
+[A] T-34,725 ms: nạp 1,800,000 lịch trong 2,592 ms
+[A] T-34,696 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 3 ms
+[B] T-27,966 ms: nạp 1,800,000 lịch trong 2,454 ms
+[A] T+702 ms: gặp sự cố: term
+[A] T+970 ms: đã trả lease
+[B] T+1,421 ms: thành leader, đối soát thấy 83,500 sản phẩm quá giờ trong 325 ms
+[B] T+25,073 ms: đổi trạng thái 83,500 deal, lô cuối commit sau T 4,782 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 552 ms, 0 lô đang xử lý chưa xong
+[A] T+25,119 ms: đổi trạng thái 16,500 deal, lô cuối commit sau T 961 ms, bỏ 83,500 phiếu vì không phải leader | lô chờ lâu nhất 579 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 4,672 ms
+== kill
+[A] T-34,822 ms: nạp 1,800,000 lịch trong 2,520 ms
+[A] T-34,799 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-27,977 ms: nạp 1,800,000 lịch trong 2,423 ms
+[A] T+700 ms: gặp sự cố: kill
+[B] T+6,311 ms: thành leader, đối soát thấy 90,500 sản phẩm quá giờ trong 228 ms
+[B] T+25,064 ms: đổi trạng thái 90,500 deal, lô cuối commit sau T 9,626 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 491 ms, 0 lô đang xử lý chưa xong
+bash: line 1:  3362 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=25000 -cp target/lab.jar lab.Instance run A 5000 1797289569000 kill 700
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 9,532 ms
+== restart
+[A] T-34,982 ms: nạp 1,800,000 lịch trong 2,532 ms
+[A] T-34,955 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[A] T+700 ms: gặp sự cố: kill
+bash: line 1:  3531 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=25000 -cp target/lab.jar lab.Instance run A 5000 1797289639000 kill 700
+[A] T+3,788 ms: nạp 1,792,000 lịch trong 2,482 ms
+[A] T+4,218 ms: thành leader, đối soát thấy 92,000 sản phẩm quá giờ trong 409 ms
+[A] T+25,007 ms: đổi trạng thái 92,000 deal, lô cuối commit sau T 7,722 ms, bỏ 92,000 phiếu vì không phải leader | lô chờ lâu nhất 535 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 7,589 ms
+== stop
+[A] T-34,983 ms: nạp 1,800,000 lịch trong 2,517 ms
+[A] T-34,961 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-28,087 ms: nạp 1,800,000 lịch trong 2,483 ms
+[A] T+701 ms: gặp sự cố: stop
+[B] T+6,257 ms: thành leader, đối soát thấy 90,500 sản phẩm quá giờ trong 275 ms
+[A] T+25,114 ms: đổi trạng thái 16,723 deal, lô cuối commit sau T 15,786 ms, bỏ 83,277 phiếu vì không phải leader | lô chờ lâu nhất 15,338 ms, 0 lô đang xử lý chưa xong
+[B] T+25,150 ms: đổi trạng thái 83,277 deal, lô cuối commit sau T 17,020 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 9,532 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 16,890 ms
+== lost
+[A] T-34,550 ms: nạp 1,800,000 lịch trong 2,527 ms
+[A] T-34,522 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-27,713 ms: nạp 1,800,000 lịch trong 2,461 ms
+[A] T+700 ms: gặp sự cố: lost
+[B] T+5,641 ms: thành leader, đối soát thấy 92,000 sản phẩm quá giờ trong 291 ms
+[B] T+65,145 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 0 ms, 16 lô đang xử lý chưa xong
+bash: line 1:  3865 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=65000 -cp target/lab.jar lab.Instance run A 5000 1797289779000 lost 700
+sau cùng: đúng trạng thái và giá 8,000/100.000 | số lần đổi trạng thái ghi trong audit 8,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 135 ms
+== lost, wait_timeout = 10 giay
+[A] T-35,415 ms: nạp 1,800,000 lịch trong 2,476 ms
+[A] T-35,393 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-28,492 ms: nạp 1,800,000 lịch trong 2,423 ms
+[A] T+700 ms: gặp sự cố: lost
+[B] T+5,859 ms: thành leader, đối soát thấy 92,000 sản phẩm quá giờ trong 285 ms
+[B] T+65,163 ms: đổi trạng thái 92,000 deal, lô cuối commit sau T 11,427 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 5,568 ms, 0 lô đang xử lý chưa xong
+bash: line 1:  4032 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=65000 -Dsession=wait_timeout=10 -cp target/lab.jar lab.Instance run A 5000 1797289888000 lost 700
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 10,695 ms
+== none
+[A] T-34,895 ms: nạp 1,800,000 lịch trong 2,487 ms
+[A] T-34,867 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-27,955 ms: nạp 1,800,000 lịch trong 2,485 ms
+[A] T+702 ms: gặp sự cố: none
+[B] T+25,102 ms: đổi trạng thái 0 deal, lô cuối commit sau T 0 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 0 ms, 0 lô đang xử lý chưa xong
+[A] T+25,147 ms: đổi trạng thái 100,000 deal, lô cuối commit sau T 4,034 ms, bỏ 0 phiếu vì không phải leader | lô chờ lâu nhất 752 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 3,873 ms
+== term
+[A] T-34,742 ms: nạp 1,800,000 lịch trong 2,570 ms
+[A] T-34,712 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-28,090 ms: nạp 1,800,000 lịch trong 2,311 ms
+[A] T+700 ms: gặp sự cố: term
+[A] T+949 ms: đã trả lease
+[B] T+1,239 ms: thành leader, đối soát thấy 86,000 sản phẩm quá giờ trong 277 ms
+[A] T+25,107 ms: đổi trạng thái 14,000 deal, lô cuối commit sau T 940 ms, bỏ 86,000 phiếu vì không phải leader | lô chờ lâu nhất 730 ms, 0 lô đang xử lý chưa xong
+[B] T+25,143 ms: đổi trạng thái 86,000 deal, lô cuối commit sau T 4,452 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 501 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 4,339 ms
+== kill
+[A] T-34,923 ms: nạp 1,800,000 lịch trong 2,472 ms
+[A] T-34,902 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-28,036 ms: nạp 1,800,000 lịch trong 2,438 ms
+[A] T+700 ms: gặp sự cố: kill
+[B] T+6,274 ms: thành leader, đối soát thấy 92,000 sản phẩm quá giờ trong 252 ms
+[B] T+25,199 ms: đổi trạng thái 92,000 deal, lô cuối commit sau T 9,861 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 508 ms, 0 lô đang xử lý chưa xong
+bash: line 1:  4528 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=25000 -cp target/lab.jar lab.Instance run A 5000 1797290138000 kill 700
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 9,700 ms
+== restart
+[A] T-34,869 ms: nạp 1,800,000 lịch trong 2,382 ms
+[A] T-34,848 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[A] T+701 ms: gặp sự cố: kill
+bash: line 1:  4694 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=25000 -cp target/lab.jar lab.Instance run A 5000 1797290208000 kill 700
+[A] T+3,656 ms: nạp 1,795,982 lịch trong 2,351 ms
+[A] T+3,950 ms: thành leader, đối soát thấy 95,982 sản phẩm quá giờ trong 275 ms
+[A] T+25,076 ms: đổi trạng thái 95,982 deal, lô cuối commit sau T 7,636 ms, bỏ 95,982 phiếu vì không phải leader | lô chờ lâu nhất 496 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 7,520 ms
+== stop
+[A] T-34,875 ms: nạp 1,800,000 lịch trong 2,426 ms
+[A] T-34,847 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-27,947 ms: nạp 1,800,000 lịch trong 2,417 ms
+[A] T+711 ms: gặp sự cố: stop
+[B] T+6,393 ms: thành leader, đối soát thấy 95,000 sản phẩm quá giờ trong 276 ms
+[B] T+25,086 ms: đổi trạng thái 89,000 deal, lô cuối commit sau T 10,361 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 9,408 ms, 0 lô đang xử lý chưa xong
+[A] T+25,129 ms: đổi trạng thái 11,000 deal, lô cuối commit sau T 15,796 ms, bỏ 87,500 phiếu vì không phải leader | lô chờ lâu nhất 15,763 ms, 0 lô đang xử lý chưa xong
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 10,287 ms
+== lost
+[A] T-34,873 ms: nạp 1,800,000 lịch trong 2,418 ms
+[A] T-34,847 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-27,907 ms: nạp 1,800,000 lịch trong 2,439 ms
+[A] T+700 ms: gặp sự cố: lost
+[B] T+6,466 ms: thành leader, đối soát thấy 92,000 sản phẩm quá giờ trong 313 ms
+[B] T+65,152 ms: đổi trạng thái 13,500 deal, lô cuối commit sau T 7,127 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 412 ms, 16 lô đang xử lý chưa xong
+bash: line 1:  5028 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=65000 -cp target/lab.jar lab.Instance run A 5000 1797290348000 lost 700
+sau cùng: đúng trạng thái và giá 21,500/100.000 | số lần đổi trạng thái ghi trong audit 21,500, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 7,076 ms
+== lost, wait_timeout = 10 giay
+[A] T-35,179 ms: nạp 1,800,000 lịch trong 2,385 ms
+[A] T-35,157 ms: thành leader, đối soát thấy 0 sản phẩm quá giờ trong 1 ms
+[B] T-28,202 ms: nạp 1,800,000 lịch trong 2,414 ms
+[A] T+700 ms: gặp sự cố: lost
+[B] T+6,168 ms: thành leader, đối soát thấy 94,000 sản phẩm quá giờ trong 312 ms
+[B] T+65,056 ms: đổi trạng thái 94,000 deal, lô cuối commit sau T 14,695 ms, bỏ 100,000 phiếu vì không phải leader | lô chờ lâu nhất 5,130 ms, 0 lô đang xử lý chưa xong
+bash: line 1:  5193 Killed                  java -Dstdout.encoding=UTF-8 -Xmx700m -Dlive=65000 -Dsession=wait_timeout=10 -cp target/lab.jar lab.Instance run A 5000 1797290457000 lost 700
+sau cùng: đúng trạng thái và giá 100,000/100.000 | số lần đổi trạng thái ghi trong audit 100,000, deal bị đổi từ hai lần trở lên 0 | deal cuối cùng đổi sau T 14,492 ms

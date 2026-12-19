@@ -1,0 +1,43 @@
+Benchmark                      (kind)   (size)  (times)  Mode  Cnt     Score    Error  Units
+StructureBench.add      PriorityQueue   100000   spread    ss   16    58.237 ± 22.955  ns/op
+StructureBench.add      PriorityQueue  1000000   spread    ss   16    81.337 ±  4.328  ns/op
+StructureBench.add      PriorityQueue  2000000   spread    ss   16    85.669 ±  5.031  ns/op
+StructureBench.add     TreeMapBuckets   100000   spread    ss   16   537.764 ± 13.862  ns/op
+StructureBench.add     TreeMapBuckets  1000000   spread    ss   16  1031.507 ± 34.928  ns/op
+StructureBench.add     TreeMapBuckets  2000000   spread    ss   16  1118.873 ± 29.109  ns/op
+StructureBench.add        HashedWheel   100000   spread    ss   16    14.429 ±  3.081  ns/op
+StructureBench.add        HashedWheel  1000000   spread    ss   16    11.197 ±  1.558  ns/op
+StructureBench.add        HashedWheel  2000000   spread    ss   16    11.796 ±  0.673  ns/op
+StructureBench.add  HierarchicalWheel   100000   spread    ss   16    12.878 ±  2.942  ns/op
+StructureBench.add  HierarchicalWheel  1000000   spread    ss   16    12.586 ±  2.701  ns/op
+StructureBench.add  HierarchicalWheel  2000000   spread    ss   16    10.280 ±  0.674  ns/op
+Benchmark                             (kind)   (size)  (times)  Mode  Cnt     Score    Error  Units
+StructureBench.cancelMany     TreeMapBuckets   100000   spread    ss   16   540.416 ± 31.443  ns/op
+StructureBench.cancelMany     TreeMapBuckets  1000000   spread    ss   16  1199.538 ± 17.442  ns/op
+StructureBench.cancelMany     TreeMapBuckets  2000000   spread    ss   16  1273.046 ± 24.483  ns/op
+StructureBench.cancelMany        HashedWheel   100000   spread    ss   16    26.828 ±  1.355  ns/op
+StructureBench.cancelMany        HashedWheel  1000000   spread    ss   16   177.943 ±  4.326  ns/op
+StructureBench.cancelMany        HashedWheel  2000000   spread    ss   16   216.087 ±  6.446  ns/op
+StructureBench.cancelMany  HierarchicalWheel   100000   spread    ss   16    25.523 ±  0.974  ns/op
+StructureBench.cancelMany  HierarchicalWheel  1000000   spread    ss   16   182.392 ± 10.761  ns/op
+StructureBench.cancelMany  HierarchicalWheel  2000000   spread    ss   16   218.298 ±  7.237  ns/op
+Benchmark                        (kind)   (size)  (times)  Mode  Cnt       Score      Error  Units
+StructureBench.cancelFew  PriorityQueue   100000   spread    ss   16   16007.469 ±  921.553  ns/op
+StructureBench.cancelFew  PriorityQueue  1000000   spread    ss   16   91187.688 ± 2984.267  ns/op
+StructureBench.cancelFew  PriorityQueue  2000000   spread    ss   16  184843.594 ± 6654.576  ns/op
+Benchmark                        (kind)   (size)  Mode  Cnt    Score    Error  Units
+StructureBench.drain      PriorityQueue   100000    ss   16  143.886 ±  6.012  ns/op
+StructureBench.drain      PriorityQueue  1000000    ss   16  387.341 ± 22.167  ns/op
+StructureBench.drain      PriorityQueue  2000000    ss   16  475.012 ± 18.160  ns/op
+StructureBench.drain     TreeMapBuckets   100000    ss   16   51.149 ±  2.503  ns/op
+StructureBench.drain     TreeMapBuckets  1000000    ss   16   46.394 ±  6.288  ns/op
+StructureBench.drain     TreeMapBuckets  2000000    ss   16   30.960 ±  2.697  ns/op
+StructureBench.drain        HashedWheel   100000    ss   16   44.067 ±  6.308  ns/op
+StructureBench.drain        HashedWheel  1000000    ss   16   40.767 ±  5.571  ns/op
+StructureBench.drain        HashedWheel  2000000    ss   16   42.860 ±  5.762  ns/op
+StructureBench.drain  HierarchicalWheel   100000    ss   16   58.985 ±  5.590  ns/op
+StructureBench.drain  HierarchicalWheel  1000000    ss   16   55.935 ±  7.701  ns/op
+StructureBench.drain  HierarchicalWheel  2000000    ss   16   55.168 ±  6.797  ns/op
+Benchmark                          (kind)   (size)  (times)  Mode  Cnt    Score    Error  Units
+StructureBench.add         TreeMapBuckets  2000000    hours    ss   16  270.470 ±  9.495  ns/op
+StructureBench.cancelMany  TreeMapBuckets  2000000    hours    ss   16  335.120 ± 12.910  ns/op
