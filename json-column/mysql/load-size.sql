@@ -1,0 +1,15 @@
+set session cte_max_recursion_depth=1000000;
+create table m(i int primary key); insert into m with recursive r as (select 1 i union all select i+1 from r where i<100000) select i from r;
+create table p_core(id bigint primary key, shop_id int, category_id int, status varchar(20), price decimal(12,2), created_at datetime);
+insert into p_core select i,i mod 50,i mod 200,elt(i mod 2+1,'ACTIVE','DRAFT'),((i*7919) mod 1000000)/100,'2026-01-01'+interval i minute from m where i<=10000;
+create table p03(id bigint primary key, shop_id int, category_id int, status varchar(20), price decimal(12,2), created_at datetime, attributes json);
+create table p35 like p03; create table p10 like p03;
+set @d="insert into T select c.*, json_object('brand',elt(c.id mod 4+1,'Samsung','Apple','Xiaomi','Oppo'),'ram',cast(elt(c.id mod 4+1,4,6,8,12) as signed),'views',1000,'specs',(select json_arrayagg(json_object('code',concat('attr_',j.i),'label',concat('Thuoc tinh ',j.i),'value',concat('Gia tri ',left(md5(concat(c.id,'-',j.i)),8)))) from m j where j.i<=K)) from p_core c";
+set @s=replace(replace(@d,'into T','into p03'),'<=K','<=2'); prepare x from @s; execute x;
+set @s=replace(replace(@d,'into T','into p35'),'<=K','<=47'); prepare x from @s; execute x;
+set @s=replace(replace(@d,'into T','into p10'),'<=K','<=143'); prepare x from @s; execute x;
+create table short_col(id bigint primary key, brand varchar(30), color varchar(30), ram int, storage int, battery int, weight int, origin varchar(10), warranty int);
+insert into short_col select i,elt(i mod 4+1,'Samsung','Apple','Xiaomi','Oppo'),elt(i mod 3+1,'Den','Trang','Xanh'),4+(i mod 4)*4,64*(1+i mod 4),4000+i mod 1000,150+i mod 100,elt(i mod 3+1,'VN','CN','KR'),12 from m;
+create table short_json(id bigint primary key, attributes json);
+insert into short_json select id,json_object('brand',brand,'color',color,'ram',ram,'storage',storage,'battery',battery,'weight',weight,'origin',origin,'warranty',warranty) from short_col;
+analyze table p_core,p03,p35,p10,short_col,short_json;

@@ -1,0 +1,19 @@
+=== 1. Doc san pham: EAV (3 bang gia tri) so voi mot cot jsonb. 20.000 san pham, 30 thuoc tinh
+ doc_van_ban | doc_luu 
+-------------+---------
+         824 |     922
+(1 row)
+
+       cach       | 1 san pham (buffer) | 20 san pham (buffer) 
+------------------+---------------------+----------------------
+ EAV, ghi mot lan |                  11 |                  223
+ EAV, bo sung dan |                  39 |                  780
+ Mot cot jsonb    |                   3 |                   60
+(3 rows)
+
+    cach    | pg_size_pretty 
+------------+----------------
+ EAV 3 bang | 53 MB
+ jsonb      | 20 MB
+(2 rows)
+

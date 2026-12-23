@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:18.6
+    environment:
+      POSTGRES_PASSWORD: lab
+    command: postgres -c shared_buffers=128MB -c jit=off -c autovacuum=off -c max_parallel_workers_per_gather=0 -c synchronous_commit=off -c max_wal_size=4GB -c checkpoint_timeout=1h
+    mem_limit: 500m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 1s
+      retries: 60
+  mysql:
+    image: mysql:8.0.41
+    environment:
+      MYSQL_ROOT_PASSWORD: lab
+      MYSQL_DATABASE: lab
+    command: --innodb-flush-log-at-trx-commit=2 --sync-binlog=0 --innodb-buffer-pool-size=256M --innodb-buffer-pool-dump-at-shutdown=OFF --innodb-buffer-pool-load-at-startup=OFF
+    mem_limit: 750m
+    healthcheck:
+      test: ["CMD", "mysql", "-h127.0.0.1", "-uroot", "-plab", "-e", "select 1"]
+      interval: 2s
+      retries: 60
+  mongo:
+    image: mongo:8.0
+    command: --wiredTigerCacheSizeGB 0.25
+    mem_limit: 500m
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 2s
+      retries: 60

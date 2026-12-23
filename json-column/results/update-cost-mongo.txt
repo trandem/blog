@@ -1,0 +1,21 @@
+version 8.0.40
+p4 bson tb 4074
+p10 bson tb 10436
+p100 bson tb 106906
+p4 | $set views | oplog/update | 316 | journal payload/update | 445 | journal ghi/update | 512 | modify/update | 1.00 | file du lieu/update (sau checkpoint) | 8663
+p10 | $set views | oplog/update | 317 | journal payload/update | 446 | journal ghi/update | 512 | modify/update | 1.00 | file du lieu/update (sau checkpoint) | 13025
+p100 | $set views | oplog/update | 318 | journal payload/update | 447 | journal ghi/update | 512 | modify/update | 1.00 | file du lieu/update (sau checkpoint) | 119050
+p10 | $set status dai hon | oplog/update | 329 | journal payload/update | 458 | journal ghi/update | 512 | modify/update | 1.00 | file du lieu/update (sau checkpoint) | 12841
+p100 | $set status dai hon | oplog/update | 330 | journal payload/update | 459 | journal ghi/update | 512 | modify/update | 1.00 | file du lieu/update (sau checkpoint) | 161321
+p10 | replaceOne ca document | oplog/update | 10716 | journal payload/update | 5696 | journal ghi/update | 5761 | modify/update | 1.00 | file du lieu/update (sau checkpoint) | 17674
+p100 | replaceOne ca document | oplog/update | 107187 | journal payload/update | 51680 | journal ghi/update | 51779 | modify/update | 1.00 | file du lieu/update (sau checkpoint) | 219709
+p10 | 200 lan $set views tren CUNG document | oplog/update | 317 | journal payload/update | 446 | journal ghi/update | 512 | modify/update | 1.00 | file du lieu/update (sau checkpoint) | 2150
+== Doc 1 document theo _id, cache lanh: trung binh 10 id cach xa nhau
+p4 block/document 1.1 byte doc/document 47104 page vao cache/document 1.1 overflow pages 0
+p10 block/document 1.2 byte doc/document 41370 page vao cache/document 1.2 overflow pages 0
+p100 block/document 1.8 byte doc/document 57754 page vao cache/document 1.8 overflow pages 0
+
+real	0m54.749s
+user	0m0.692s
+sys	0m2.259s
+

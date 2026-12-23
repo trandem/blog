@@ -1,0 +1,64 @@
+=== 5. Planner doan so dong: 200.000 san pham
+        dieu_kien        | uoc_luong | thuc_te |   node   
+-------------------------+-----------+---------+----------
+ cot brand = Samsung     |     99660 |  100086 | Seq Scan
+ JSON brand = Samsung    |      1000 |  100086 | Seq Scan
+ JSON sku = SKU-777      |      1000 |       1 | Seq Scan
+ JSON ram >= 8           |     66667 |   39803 | Seq Scan
+ JSON key go sai IS NULL |      1000 |  200000 | Seq Scan
+ JSON @> brand Samsung   |    107071 |  100086 | Seq Scan
+(6 rows)
+
+          cau          | uoc_luong | thuc_te |    node     | buffer 
+-----------------------+-----------+---------+-------------+--------
+ JOIN 3 dieu kien JSON |         1 |   24910 | Nested Loop | 104640
+(1 row)
+
+               cau               | uoc_luong | thuc_te |   node    | buffer 
+---------------------------------+-----------+---------+-----------+--------
+ sau CREATE STATISTICS + ANALYZE |     25413 |   24910 | Hash Join |   6082
+(1 row)
+
+=== 6. Index: kich thuoc va cau WHERE nao dung duoc
+             t             | pg_size_pretty 
+---------------------------+----------------
+ bang phone                | 39 MB
+ B-tree (attributes->>sku) | 6168 kB
+ GIN jsonb_ops ca document | 33 MB
+(3 rows)
+
+-- ->> khi chi co GIN:
+                         QUERY PLAN                         
+------------------------------------------------------------
+ Seq Scan on phone
+   Filter: ((attributes ->> 'sku'::text) = 'SKU-777'::text)
+(2 rows)
+
+-- @> khi co GIN:
+                           QUERY PLAN                            
+-----------------------------------------------------------------
+ Bitmap Heap Scan on phone
+   Recheck Cond: (attributes @> '{"sku": "SKU-777"}'::jsonb)
+   ->  Bitmap Index Scan on i_gin
+         Index Cond: (attributes @> '{"sku": "SKU-777"}'::jsonb)
+(4 rows)
+
+-- khoang gia tri khi chi co GIN:
+                        QUERY PLAN                        
+----------------------------------------------------------
+ Seq Scan on phone
+   Filter: (((attributes ->> 'ram'::text))::integer >= 8)
+(2 rows)
+
+         t          | pg_size_pretty 
+--------------------+----------------
+ GIN jsonb_path_ops | 26 MB
+(1 row)
+
+-- ->> khi co expression index:
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ Index Scan using i_expr on phone
+   Index Cond: ((attributes ->> 'sku'::text) = 'SKU-777'::text)
+(2 rows)
+

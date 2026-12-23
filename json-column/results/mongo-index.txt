@@ -1,0 +1,3 @@
+lab> tag=7, 20 san pham moi nhat | LIMIT <- FETCH <- IXSCAN | tra ve 20 | key quet 20 | document doc 20
+lab> wildcard: pin >= 5990 | FETCH <- IXSCAN | tra ve 330 | key quet 330 | document doc 330
+lab> wildcard: pin >= 5990 va brand | FETCH <- IXSCAN | tra ve 66 | key quet 330 | document doc 330

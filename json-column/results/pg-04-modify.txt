@@ -1,0 +1,34 @@
+=== 7. HOT update khi sua views trong JSON, 1.000 san pham (document ~0,3 KB, fillfactor 50)
+ pg_stat_force_next_flush 
+--------------------------
+ 
+(1 row)
+
+ relname |                 cach                  | n_tup_upd | n_tup_hot_upd 
+---------+---------------------------------------+-----------+---------------
+ h1      | khong index tren JSON                 |      1000 |          1000
+ h2      | expression index (attributes->>brand) |      1000 |             0
+ h3      | cot STORED brand + index              |      1000 |          1000
+(3 rows)
+
+=== 8. Mang lon dan: noi 2.000 lan doi gia vao mang trong JSON so voi bang con
+WARNING:  WAL mang trong JSON: 30 MB, bang con: 573 kB
+ document_cuoi_byte 
+--------------------
+             144019
+(1 row)
+
+=== 9. Cac bay khong bao loi
+               bay               | count 
+---------------------------------+-------
+ CHECK de lot key go sai         |     1
+ <> ACTIVE bo sot dong thieu key |     0
+ IS DISTINCT FROM                |     1
+ @> {} khop moi dong             |     2
+(4 rows)
+
+            bay             | ca_cot_thanh_null 
+----------------------------+-------------------
+ jsonb_set voi tham so NULL | t
+(1 row)
+

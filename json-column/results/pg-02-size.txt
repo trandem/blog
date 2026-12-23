@@ -1,0 +1,32 @@
+=== 2. Cot JSON lam bang chinh to ra: 10.000 san pham
+  bang  | bang_chinh | ca_toast | sum_price_buffer | select_sao_0_dong | select_sao_20_dong 
+--------+------------+----------+------------------+-------------------+--------------------
+ p_core | 672 kB     | 712 kB   |               84 |                84 |                  9
+ p03    | 3200 kB    | 3240 kB  |              400 |               400 |                 40
+ p35    | 11 MB      | 11 MB    |             1429 |              1429 |                138
+ p10    | 912 kB     | 29 MB    |              114 |               114 |                 76
+(4 rows)
+
+  t  | van_ban | luu  
+-----+---------+------
+ p03 |     203 |  247
+ p35 |    3609 |  990
+ p10 |   10993 | 2643
+(3 rows)
+
+=== 3. Ten key lap lai o tung dong: 100.000 san pham, 8 thuoc tinh ngan
+     t      |  bang   | byte_moi_dong 
+------------+---------+---------------
+ short_col  | 7480 kB |            76
+ short_json | 21 MB   |           215
+(2 rows)
+
+=== 4. Moi ->> mot lan detoast (10.000 document ~10 KB)
+           cau            | buffer 
+--------------------------+--------
+ chi doc id               |    114
+ 1 truong ->>             |  32205
+ 3 truong ->>             |  96387
+ 3 truong jsonb_to_record |  32205
+(4 rows)
+

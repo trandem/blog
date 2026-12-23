@@ -1,0 +1,37 @@
++-----------+
+| version() |
++-----------+
+| 8.0.41    |
++-----------+
++------+----------+
+| t    | nhi_phan |
++------+----------+
+| p4   |     4124 |
+| p10  |    10544 |
+| p100 |   109118 |
++------+----------+
++----------+----------------------------------------+-----------------+-------------------+
+| doc_size | thao_tac                               | redo_moi_update | binlog_moi_update |
++----------+----------------------------------------+-----------------+-------------------+
+| p4       | JSON_SET views, binlog mac dinh        |            9561 |              8565 |
+| p10      | JSON_SET views, binlog mac dinh        |             676 |             21401 |
+| p100     | JSON_SET views, binlog mac dinh        |             739 |            218551 |
+| p10      | ORM ghi ca document (SET doc=...)      |           13818 |             21401 |
+| p100     | ORM ghi ca document (SET doc=...)      |          117800 |            218551 |
+| p10      | JSON_SET status dai hon                |           13892 |             21408 |
+| p100     | JSON_SET status dai hon                |          117762 |            218558 |
+| p10      | views la cot thuong                    |             428 |             21415 |
+| p100     | views la cot thuong                    |             509 |            218565 |
+| p4       | JSON_SET views, PARTIAL_JSON + MINIMAL |            8945 |               308 |
+| p10      | JSON_SET views, PARTIAL_JSON + MINIMAL |             613 |               309 |
+| p100     | JSON_SET views, PARTIAL_JSON + MINIMAL |             632 |               310 |
++----------+----------------------------------------+-----------------+-------------------+
+== Doc 1 document theo id, cache lanh: trung binh 10 id cach xa nhau (page 16 KB tu dia)
+p4	1.4
+p10	1.4
+p100	7.4
+
+real	1m14.765s
+user	0m1.615s
+sys	0m3.985s
+

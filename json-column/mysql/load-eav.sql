@@ -1,0 +1,13 @@
+set session cte_max_recursion_depth=1000000;
+create table n(i int primary key); insert into n with recursive r as (select 1 i union all select i+1 from r where i<200000) select i from r;
+create table av(product_id bigint, attribute_id int, value varchar(255), primary key(product_id,attribute_id));
+create table ai(product_id bigint, attribute_id int, value int, primary key(product_id,attribute_id));
+create table ad(product_id bigint, attribute_id int, value decimal(12,2), primary key(product_id,attribute_id));
+create table av2 like av; create table ai2 like ai; create table ad2 like ad;
+insert into av select p.i,a.i,concat('Gia tri ',left(md5(concat(p.i,'-',a.i)),12)) from n p join n a on a.i<=18 where p.i<=20000 order by p.i,a.i;
+insert into ai select p.i,a.i,(p.i*a.i) mod 1000 from n p join n a on a.i between 19 and 26 where p.i<=20000 order by p.i,a.i;
+insert into ad select p.i,a.i,((p.i*a.i) mod 100000)/100 from n p join n a on a.i between 27 and 30 where p.i<=20000 order by p.i,a.i;
+insert into av2 select * from av order by attribute_id,product_id; insert into ai2 select * from ai order by attribute_id,product_id; insert into ad2 select * from ad order by attribute_id,product_id;
+create table product_doc(product_id bigint primary key, doc json);
+insert into product_doc select product_id, json_objectagg(concat('attr_',attribute_id),v) from (select product_id,attribute_id,cast(json_quote(value) as json) v from av union all select product_id,attribute_id,cast(value as json) from ai union all select product_id,attribute_id,cast(value as json) from ad) x group by product_id;
+analyze table av,ai,ad,av2,ai2,ad2,product_doc;

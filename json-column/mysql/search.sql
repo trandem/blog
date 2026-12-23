@@ -1,0 +1,14 @@
+select '=== 5. MySQL: index tren mot key trong JSON' as '';
+select '-- Danh index thang len cot JSON (loi mong doi):' as '';
+create index i_bad on phone(attributes);
+select '-- Functional index thieu COLLATE: tao duoc nhung khong dung duoc' as '';
+create index i_wrong on phone((cast(attributes->>'$.sku' as char(30))));
+explain select id from phone where attributes->>'$.sku'='SKU-777';
+drop index i_wrong on phone;
+select '-- Functional index co COLLATE utf8mb4_bin' as '';
+create index i_ok on phone((cast(attributes->>'$.sku' as char(30)) collate utf8mb4_bin));
+explain select id from phone where attributes->>'$.sku'='SKU-777';
+select '=== 9. MySQL: cac bay khong bao loi' as '';
+drop table if exists t9; create table t9(id int primary key, attributes json); insert into t9 values (1,'{"status":null}'),(2,'{}'),(3,'{"status":"ACTIVE"}');
+select id, attributes->>'$.status' gia_tri, attributes->>'$.status' is null la_null from t9;
+select cast('0.1234567890123456789' as json) so_thap_phan_dai, cast('{"price": 19990000.10}' as json) gia;
