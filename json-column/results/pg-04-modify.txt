@@ -1,4 +1,4 @@
-=== 7. HOT update khi sua views trong JSON, 1.000 san pham (document ~0,3 KB, fillfactor 50)
+=== 7. HOT update khi sua views trong JSON, 1.000 san pham (document ~0,1 KB, fillfactor 50)
  pg_stat_force_next_flush 
 --------------------------
  

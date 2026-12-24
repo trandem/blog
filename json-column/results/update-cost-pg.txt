@@ -1,0 +1,64 @@
+                                                      version                                                       
+--------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+== Kich thuoc nhi phan trung binh va kich thuoc sau nen/luu
+  t   |  luu  | van_ban 
+------+-------+---------
+ p4   |  1955 |    3907
+ p10  |  4743 |    9997
+ p100 | 45676 |  101527
+(3 rows)
+
+== Doc 1 document theo id (buffer 8 KB)
+ p4
+
+ Index Scan using p4_pkey on p4 (actual rows=1.00 loops=1)
+   Index Cond: (id = 500)
+   Index Searches: 1
+   Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=8
+ Serialization: output=4kB  format=text
+
+ p10
+
+ Index Scan using p10_pkey on p10 (actual rows=1.00 loops=1)
+   Index Cond: (id = 500)
+   Index Searches: 1
+   Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=3
+ Serialization: output=10kB  format=text
+   Buffers: shared hit=4
+
+ p100
+
+ Index Scan using p100_pkey on p100 (actual rows=1.00 loops=1)
+   Index Cond: (id = 500)
+   Index Searches: 1
+   Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=3
+ Serialization: output=100kB  format=text
+   Buffers: shared hit=8
+
+== WAL moi lan UPDATE (byte), da qua luot lam nong
+ doc_size |       thao_tac       | wal_moi_update 
+----------+----------------------+----------------
+ p4       | sua views trong JSON |            417
+ p10      | sua views trong JSON |           5579
+ p100     | sua views trong JSON |          50463
+ p4       | status dai hon       |            232
+ p10      | status dai hon       |           5583
+ p100     | status dai hon       |          50473
+ p10      | views la cot thuong  |            227
+ p100     | views la cot thuong  |            227
+(8 rows)
+
+== 200 lan sua views tren CUNG mot document ~10 KB: byte ghi file du lieu sau checkpoint
+ WAL tong |  1156456
+
+ file du lieu (buffer 8KB) |             112 |   917504
+
